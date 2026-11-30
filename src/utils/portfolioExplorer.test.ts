@@ -43,10 +43,9 @@ import {
 } from './inquiryValidation';
 import {
   INQUIRY_RECIPIENT_EMAIL,
-  isValidWebhookDestinationUrl,
-  processServerInquirySubmission,
-  resetInquiryServerStoresForTesting,
 } from './inquirySubmission';
+import { isValidWebhookDestinationUrl } from '../server/inquiryDelivery.ts';
+import { processServerInquirySubmission, resetInquiryServerStoresForTesting } from '../server/inquirySubmission.ts';
 import { createAppServer } from '../../server';
 
 function runPortfolioExplorerTests() {
@@ -932,7 +931,7 @@ async function runInquiryAndFinderTests() {
   const unconfiguredRes = await processServerInquirySubmission(
     validPayload,
     '10.0.0.2',
-    {}
+    undefined
   );
   assert.equal(unconfiguredRes.httpStatus, 200);
   assert.equal(unconfiguredRes.body.ok, true);
@@ -953,7 +952,7 @@ async function runInquiryAndFinderTests() {
   const duplicateRes = await processServerInquirySubmission(
     validPayload,
     '10.0.0.2',
-    {}
+    undefined
   );
   assert.equal(duplicateRes.httpStatus, 200);
   assert.equal(duplicateRes.body.inquiryId, unconfiguredRes.body.inquiryId);
@@ -966,12 +965,10 @@ async function runInquiryAndFinderTests() {
     },
     '10.0.0.3',
     {
-      customYilleeAdapter: {
-        async createLeadFromInquiry(record) {
-          assert.equal(record.contactEmail, 'alex@georgiou.gr');
-          assert.equal(record.referenceProjectId, 'adaptivelab');
-          return { delivered: true, externalId: 'yillee-lead-999' };
-        },
+      async accept(record) {
+        assert.equal(record.contactEmail, 'alex@georgiou.gr');
+        assert.equal(record.referenceProjectId, 'adaptivelab');
+        return { state: 'delivered', inquiryId: record.inquiryId, createdAt: record.createdAt };
       },
     }
   );
@@ -992,7 +989,7 @@ async function runInquiryAndFinderTests() {
         idempotencyKey: `rl-key-${i}-${Date.now()}`,
       },
       rateLimitIp,
-      {}
+      undefined
     );
     assert.equal(r.httpStatus, 200);
   }
@@ -1002,7 +999,7 @@ async function runInquiryAndFinderTests() {
       idempotencyKey: `rl-key-9-${Date.now()}`,
     },
     rateLimitIp,
-    {}
+    undefined
   );
   assert.equal(ninthAttempt.httpStatus, 429);
   assert.equal(ninthAttempt.body.ok, false);

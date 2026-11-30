@@ -371,14 +371,19 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
         company: draft.company || undefined,
         phone: draft.phone || undefined,
         consentVersion: CONSENT_VERSION,
+        language,
         privacyConsentAccepted: draft.privacyConsentAccepted,
         marketingConsentAccepted: draft.marketingConsentAccepted,
         websiteHoneypot: draft.websiteHoneypot || undefined,
       });
 
       if (!response.ok && response.errors) {
-        setErrors(response.errors);
-        setIsSubmitting(false);
+        setErrors({
+          ...response.errors,
+          form: response.errors.general || (language === 'el'
+            ? 'Ελέγξτε τα στοιχεία του αιτήματος.'
+            : 'Please review the inquiry details.'),
+        });
         return;
       }
 
@@ -390,7 +395,6 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
               ? 'Παρουσιάστηκε σφάλμα κατά την υποβολή.'
               : 'An error occurred while submitting your inquiry.'),
         });
-        setIsSubmitting(false);
         return;
       }
 
@@ -470,6 +474,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
 
   // Post-Submission Confirmation View
   if (submissionResult) {
+    const isQueued = submissionResult.deliveryStatus === 'queued';
     const isAutoDelivered =
       submissionResult.delivered &&
       submissionResult.deliveryStatus === 'delivered';
@@ -498,6 +503,8 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                   ? language === 'el'
                     ? 'Ευχαριστούμε που επικοινωνήσατε μαζί μας. Το αίτημά σας παρελήφθη.'
                     : 'Thanks for reaching out. Your project inquiry has been received.'
+                  : isQueued
+                  ? (language === 'el' ? 'Το αίτημά σας αποθηκεύτηκε' : 'Inquiry saved for delivery')
                   : language === 'el'
                   ? 'Το αίτημά σας είναι έτοιμο για αποστολή'
                   : 'Your Project Inquiry Is Ready to Send'}
@@ -508,8 +515,12 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
           <p className="type-body text-[#5A5D65] dark:text-[#A1A4AE] mb-6">
             {isAutoDelivered
               ? language === 'el'
-                ? `Η ομάδα μας στο ${CONTACT_EMAILS.general} έλαβε τις λεπτομέρειες του έργου σας και θα σας απαντήσει εντός 1–2 εργάσιμων ημερών.`
-                : `Our team at ${CONTACT_EMAILS.general} has received your structured project brief and will respond within 1–2 business days.`
+                ? `Η ομάδα μας έλαβε τις λεπτομέρειες του έργου σας και θα σας απαντήσει εντός 1–2 εργάσιμων ημερών.`
+                : `Our team has received your project brief and will respond within 1–2 business days.`
+              : isQueued
+              ? (language === 'el'
+                ? 'Το αίτημά σας έχει αποθηκευτεί και θα προωθηθεί αυτόματα στην ομάδα μας.'
+                : 'Your inquiry is saved and will be forwarded automatically. You can keep the reference above.')
               : submissionResult.message}
           </p>
 

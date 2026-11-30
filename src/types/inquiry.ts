@@ -59,6 +59,7 @@ export type InquiryEntrySource =
   | 'rainbyte-orb';
 
 export type InquiryDeliveryStatus =
+  | 'queued'
   | 'delivered'
   | 'unconfigured'
   | 'rate_limited'

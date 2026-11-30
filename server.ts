@@ -7,55 +7,28 @@ import express, {
 } from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  INQUIRY_RECIPIENT_EMAIL,
-  isValidWebhookDestinationUrl,
-  processServerInquirySubmission,
-} from './src/utils/inquirySubmission.ts';
+import { INQUIRY_RECIPIENT_EMAIL } from './src/utils/inquirySubmission.ts';
+import { processServerInquirySubmission } from './src/server/inquirySubmission.ts';
+import { loadInquiryDelivery, type InquiryDelivery } from './src/server/inquiryDelivery.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-/**
- * Computes an HMAC-SHA256 signature (`v1=<hex>`) over `<timestamp>.<payloadJson>`
- * for authenticated Yillee CRM webhook ingestion.
- */
-function signWebhookPayload(
-  payloadJson: string,
-  secret: string,
-  timestamp: string
-): string {
-  const hmac = crypto.createHmac('sha256', secret);
-  hmac.update(`${timestamp}.${payloadJson}`);
-  return `v1=${hmac.digest('hex')}`;
-}
-
-/**
- * Extracts the non-spoofable client IP address behind the single trusted Nginx / Cloud Run reverse proxy hop.
- */
-function resolveTrustedClientIp(req: Request): string {
-  const realIp = req.headers['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim()) {
-    return realIp.trim();
-  }
-  if (req.ip) {
-    return req.ip;
-  }
-  return req.socket.remoteAddress || 'anonymous';
-}
-
 export async function createAppServer(options?: {
   isProduction?: boolean;
   mountViteInDev?: boolean;
+  inquiryDelivery?: InquiryDelivery;
 }) {
   const isProduction =
     options?.isProduction ?? process.env.NODE_ENV === 'production';
   const mountViteInDev = options?.mountViteInDev ?? !isProduction;
 
+  const delivery = options?.inquiryDelivery ?? loadInquiryDelivery(isProduction);
   const app = express();
   app.disable('x-powered-by');
-  // Trust the single local Nginx / Cloud Run reverse proxy hop
-  app.set('trust proxy', 1);
+  const proxyHops = Number(process.env.INQUIRY_TRUST_PROXY_HOPS || 0);
+  if (!Number.isSafeInteger(proxyHops) || proxyHops < 0) throw new Error('Invalid inquiry proxy hop count.');
+  app.set('trust proxy', proxyHops);
 
   // Apply strict no-store and nosniff headers to all /api/* routes
   app.use('/api', (_req: Request, res: Response, next: NextFunction) => {
@@ -105,20 +78,11 @@ export async function createAppServer(options?: {
 
   // Inquiry delivery status check endpoint (never exposes secrets)
   app.get('/api/inquiries/status', (_req: Request, res: Response) => {
-    const yilleeConfigured = isValidWebhookDestinationUrl(
-      process.env.YILLEE_CRM_WEBHOOK_URL
-    );
-    const emailConfigured = isValidWebhookDestinationUrl(
-      process.env.INQUIRY_WEBHOOK_URL
-    );
     res.status(200).json({
       ok: true,
       recipientEmail: INQUIRY_RECIPIENT_EMAIL,
-      automatedDeliveryConfigured: yilleeConfigured || emailConfigured,
-      channels: {
-        yilleeCrm: yilleeConfigured,
-        emailNotification: emailConfigured,
-      },
+      automatedDeliveryConfigured: Boolean(delivery),
+      channels: { yilleeCrm: Boolean(delivery), emailNotification: false },
     });
   });
 
@@ -130,20 +94,28 @@ export async function createAppServer(options?: {
     });
   });
 
-  // Main project inquiry submission endpoint
   app.post('/api/inquiries', async (req: Request, res: Response) => {
-    const clientIp = resolveTrustedClientIp(req);
-
-    const result = await processServerInquirySubmission(req.body, clientIp, {
-      yilleeWebhookUrl: process.env.YILLEE_CRM_WEBHOOK_URL?.trim(),
-      yilleeApiKey: process.env.YILLEE_CRM_API_KEY?.trim(),
-      yilleeWebhookSecret: process.env.YILLEE_CRM_WEBHOOK_SECRET?.trim(),
-      emailWebhookUrl: process.env.INQUIRY_WEBHOOK_URL?.trim(),
-      emailWebhookSecret: process.env.INQUIRY_WEBHOOK_SECRET?.trim(),
-      signPayloadFn: signWebhookPayload,
-    });
-
+    if (!req.is('application/json')) {
+      res.status(415).json({ ok: false, message: 'Content-Type must be application/json.' });
+      return;
+    }
+    const result = await processServerInquirySubmission(req.body, req.ip || 'anonymous', delivery);
+    if (result.retryAfterSeconds) res.setHeader('Retry-After', result.retryAfterSeconds);
     res.status(result.httpStatus).json(result.body);
+  });
+
+  app.post('/api/internal/inquiries/drain', async (req: Request, res: Response) => {
+    if (!delivery || !(await delivery.authorizeDrain(req.get('authorization')))) {
+      res.sendStatus(401);
+      return;
+    }
+    try {
+      await delivery.drain();
+      res.sendStatus(204);
+    } catch {
+      console.error(JSON.stringify({ event: 'inquiry_drain_interrupted' }));
+      res.sendStatus(503);
+    }
   });
 
   app.all('/api/inquiries', (_req: Request, res: Response) => {
