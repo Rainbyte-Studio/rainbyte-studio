@@ -1,0 +1,83 @@
+export type ProjectCategoryKey = 'web' | 'branding' | 'applications' | 'interactive';
+
+export type ProjectCategory = 'all' | ProjectCategoryKey;
+
+export type ImportStatus = 'verified' | 'pending' | 'manual_asset_needed';
+
+export type ProjectVisibility = 'published' | 'draft';
+
+export type Language = 'en' | 'el';
+
+export interface LocalizedProjectContent {
+  subtitle: string;
+  categoryLabel: string;
+  overview: string;
+  clientContext: string;
+  creativeObjective?: string;
+  designApproach?: string;
+  deliverables: string[];
+  servicesProvided: string[];
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: ProjectCategoryKey;
+  categories?: ProjectCategoryKey[];
+  categoryLabel: string;
+  year?: string;
+  client: string;
+  location: string;
+  behanceUrl: string;
+  projectUrl?: string;
+  featured: boolean;
+  visibility: ProjectVisibility;
+  published: boolean;
+  importStatus: ImportStatus;
+  sourceAttribution: string;
+  coverImage?: string;
+  galleryImages: string[];
+  overview: string;
+  clientContext: string;
+  challenge?: string;
+  solution?: string;
+  deliverables: string[];
+  technologies: string[];
+  themeColor: string;
+  artKey?: string;
+  el?: LocalizedProjectContent;
+}
+
+export interface RelatedProjectLink {
+  id: string;
+  title: string;
+  categoryLabel: string;
+}
+
+export interface ServiceDetail {
+  id: string;
+  number: string;
+  title: string;
+  headline: string;
+  description: string;
+  capabilities: string[];
+  clientValue: string;
+  deliverables: string[];
+  technologies: string[];
+  idealFor: string;
+  ctaLabel: string;
+  relatedProjects: RelatedProjectLink[];
+  capabilityNote?: string;
+}
+
+export interface ContactFormData {
+  name: string;
+  email: string;
+  service: string;
+  budget: string;
+  message: string;
+  website?: string; // honeypot
+  mathAnswer: string;
+}

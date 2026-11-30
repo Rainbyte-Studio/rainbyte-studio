@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rainbyte Studio — Creative & Digital Development</title>
+    <meta name="description" content="Rainbyte Studio is an independent creative and digital development studio based in Greece. Crafting digital products, brand identities, and interactive web experiences." />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rainbyte.studio" />
+    <meta property="og:title" content="Rainbyte Studio — Creative & Digital Development" />
+    <meta property="og:description" content="Independent creative & digital development studio based in Greece. Specializing in Web Design, Brand Identity, Web Applications & Interactive Experiences." />
+    <meta property="og:site_name" content="Rainbyte Studio" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rainbyte Studio — Creative & Digital Development" />
+    <meta name="twitter:description" content="Independent creative & digital development studio based in Greece. Specializing in Web Design, Brand Identity, Web Applications & Interactive Experiences." />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://rainbyte.studio" />
+
+    <!-- Theme Color Metadata -->
+    <meta name="theme-color" content="#F7F7F8" id="theme-color-meta" />
+
+    <!-- Fonts: Space Grotesk (Display 400, 500, 600, 700) + Manrope (Body & Greek Display Fallback 400, 500, 600, 700) + JetBrains Mono (Tabular) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Prevent Theme Flash on Load -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rainbyte-theme') || 'system';
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved === 'system' && systemDark);
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+            root.style.colorScheme = 'light';
+          }
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#101113' : '#F7F7F8');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Rainbyte Studio",
+      "url": "https://rainbyte.studio",
+      "email": "hello@rainbyte.studio",
+      "sameAs": [
+        "https://www.behance.net/nkalogerogiannis"
+      ],
+      "description": "An independent creative & digital studio in Greece building brands, websites, applications, games and interactive experiences.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Athens",
+        "addressCountry": "GR"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "hello@rainbyte.studio",
+          "contactType": "sales",
+          "availableLanguage": ["English", "Greek"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "help@rainbyte.studio",
+          "contactType": "customer support",
+          "availableLanguage": ["English", "Greek"]
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Nikos Kalogerogiannis",
+        "email": "hello@rainbyte.studio"
+      },
+      "knowsAbout": [
+        "Web Design & Development",
+        "Branding & Visual Identity",
+        "Digital Products & Applications",
+        "Games & Interactive Experiences",
+        "Digital Strategy & Growth",
+        "Hosting & Technical Support"
+      ]
+    }
+    </script>
+  </head>
+  <body class="bg-[#F7F7F8] dark:bg-[#101113] text-[#17181B] dark:text-[#F5F5F7] antialiased selection:bg-[#0066DD] selection:text-white dark:selection:bg-[#0A84FF] dark:selection:text-[#101113] min-h-screen transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

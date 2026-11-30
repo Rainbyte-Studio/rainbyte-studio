@@ -1,0 +1,6 @@
+{
+  "name": "Rainbyte Studio",
+  "description": "Independent creative and digital development studio based in Greece, combining design, strategy, and technology across web design & development, brand identity, digital products, and interactive experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
