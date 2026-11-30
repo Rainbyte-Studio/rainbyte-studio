@@ -631,7 +631,7 @@ export function validateFullInquiryPayload(
   errors: Record<string, string>;
   sanitized?: InquirySubmissionRequest;
 } {
-  if (!rawPayload || typeof rawPayload !== 'object') {
+  if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
     return {
       valid: false,
       errors: { general: ERROR_MESSAGES[language].general },
@@ -640,6 +640,20 @@ export function validateFullInquiryPayload(
 
   const payload = rawPayload as Partial<InquirySubmissionRequest>;
   const lang: Language = payload.language === 'el' ? 'el' : language;
+
+  const stringFields = [
+    'idempotencyKey', 'projectDescription', 'referenceUrl', 'desiredOutcomes',
+    'contactName', 'contactEmail', 'company', 'phone', 'referenceProjectId',
+    'budgetRange', 'timeline', 'source', 'projectOrigin',
+  ] as const;
+  const finder = payload.serviceFinderAnswers;
+  if (stringFields.some((field) => payload[field] !== undefined && typeof payload[field] !== 'string') ||
+      (payload.selectedServices !== undefined && !Array.isArray(payload.selectedServices)) ||
+      (finder !== undefined && (!finder || typeof finder !== 'object' || Array.isArray(finder) ||
+        (finder.needs !== undefined && !Array.isArray(finder.needs)) ||
+        (finder.priorities !== undefined && !Array.isArray(finder.priorities))))) {
+    return { valid: false, errors: { general: ERROR_MESSAGES[lang].general } };
+  }
 
   const publishedIds: Set<string> = Array.isArray(publishedProjectsOrIds)
     ? new Set(
@@ -671,7 +685,7 @@ export function validateFullInquiryPayload(
       contactEmail: payload.contactEmail || '',
       company: payload.company,
       phone: payload.phone,
-      privacyConsentAccepted: Boolean(payload.privacyConsentAccepted),
+      privacyConsentAccepted: payload.privacyConsentAccepted === true,
     },
     lang
   );
@@ -685,9 +699,7 @@ export function validateFullInquiryPayload(
 
   const idempotencyKey = (payload.idempotencyKey || '').trim();
   if (
-    !idempotencyKey ||
-    idempotencyKey.length < 6 ||
-    idempotencyKey.length > 128
+    !/^[a-zA-Z0-9_-]{6,128}$/.test(idempotencyKey)
   ) {
     errors.general = ERROR_MESSAGES[lang].general;
   }
@@ -725,11 +737,10 @@ export function validateFullInquiryPayload(
     ...(payload.serviceFinderAnswers
       ? {
           serviceFinderAnswers: {
-            needs: (payload.serviceFinderAnswers.needs || []).slice(0, 7),
-            priorities: (payload.serviceFinderAnswers.priorities || []).slice(
-              0,
-              7
-            ),
+            needs: (payload.serviceFinderAnswers.needs || [])
+              .filter((value) => FINDER_NEED_OPTIONS.some((option) => option.id === value)).slice(0, 7),
+            priorities: (payload.serviceFinderAnswers.priorities || [])
+              .filter((value) => FINDER_PRIORITY_OPTIONS.some((option) => option.id === value)).slice(0, 7),
           },
         }
       : {}),

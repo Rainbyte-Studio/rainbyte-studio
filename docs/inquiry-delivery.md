@@ -1,0 +1,21 @@
+# Website inquiry delivery
+
+The Express backend validates the request and commits it to the website's Firestore outbox. It attempts delivery immediately and returns 200 only after a matching Yillee acknowledgement. HTTP 202 means the request is saved for automatic retry. HTTP 502 identifies a saved inquiry whose delivery requires intervention, and HTTP 503 means receipt could not be confirmed. Retrying with identical details and the same key is safe after an ambiguous response. HTTP 409 means the key is already bound to different details. HTTP 422 reports validation errors and HTTP 429 includes Retry-After.
+
+## Staging and release
+
+1. Verify the target Yillee workspace and deploy the compatible receiver to staging. Use its existing POST /api/v1/webhooks/rainbyte-inquiries route. Configure Yillee's RAINBYTE_WORKSPACE_ID and two distinct runtime credentials, YILLEE_CRM_API_KEY and YILLEE_CRM_WEBHOOK_SECRET. Each credential must be at least 32 characters.
+2. Select a website-owned Cloud Firestore Native mode database and populate INQUIRY_FIRESTORE_PROJECT_ID and INQUIRY_FIRESTORE_DATABASE_ID. Verify there is no client read or write access to the outbox. Use a dedicated Cloud Run service identity with only the data access needed on this database. The website identity needs no access to Yillee's database.
+3. Use the Cloud Run service identity for ADC and narrowly scoped Secret Manager access for runtime credentials. Set YILLEE_CRM_WEBHOOK_URL to the receiver's HTTPS URL and inject the matching credentials at runtime. Install from package-lock.json with npm ci, build with npm run build, and run npm start on a supported Node runtime with TypeScript type stripping, such as Node 24 or newer. Verify the ingress topology before setting INQUIRY_TRUST_PROXY_HOPS. On a public deployment use an edge rate limit where available, because the application's limiter is per instance.
+4. Schedule an authenticated POST every minute to /api/internal/inquiries/drain. Configure the job to attach a Google OIDC token for a dedicated service account. Set INQUIRY_DRAIN_SERVICE_ACCOUNT to that account's email and INQUIRY_DRAIN_AUDIENCE to the job's exact OIDC audience. The route verifies Google's signature, audience, verified email and exact account match. The website remains publicly accessible. Give the Scheduler account Cloud Run Invoker if the chosen target ingress requires it. Configure the runtime and job deadlines above the worker's eight-second HTTP deadline plus datastore overhead.
+5. Verify a synthetic browser submission in staging and correlate its reference with the Lead and studio notification. Simulate CRM downtime, then verify that the scheduled retry delivers the same inquiry after recovery. Confirm notification preferences and portal isolation before the production release.
+
+## Recovery and retention
+
+The worker leases up to ten due documents per invocation. Failed claims can be reclaimed after 60 seconds. Network failures, HTTP 408, 425, 429 and 5xx, and invalid acknowledgements retry with jittered exponential backoff. An inquiry receives at most 12 delivery attempts. Keep the scheduler and retry queue monitored. Structured outcome logs include a reference, attempt count and operational code.
+
+After a confirmed delivery the website removes the inquiry payload and retains a minimal retry record. Terminal failures retain the payload for restricted investigation. Terminal documents carry an expiresAt timestamp set to 30 days. Confirm that period with the studio and enable a Firestore TTL policy on inquiry_outbox.expiresAt. TTL does not replace monitoring for pending or failed entries.
+
+For a recoverable exhausted or permanent failure, fix the cause first. An authorized operator can requeue the original failed document by setting state to queued, attempts to 0 and dueAt to the current Unix time in milliseconds, and removing failureCode and expiresAt. Preserve its record, ID and fingerprint. Requeue only terminal documents after any in-flight request window has passed. The stable key protects against duplicates if Yillee committed before returning a response.
+
+All seven delivery settings may be empty for preview. In that mode the existing visitor-initiated contact email fallback is available. There is no automated email delivery.
