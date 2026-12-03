@@ -276,6 +276,12 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               </a>
             )}
           </div>
+
+          {project.status === 'beta' && project.betaSignupUrl && (
+            <p className="mt-3 type-body-sm text-[#5A5D65] dark:text-[#A1A4AE] max-w-[58ch]">
+              {productCopy.betaNote}
+            </p>
+          )}
         </motion.div>
 
         {/* Demo / Screenshots switch (live-demo products with approved screenshots) */}

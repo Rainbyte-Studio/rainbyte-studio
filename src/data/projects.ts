@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/yillee',
     galleryImages: [],
     overview:
-      'Yillee brings clients, leads, quotes, projects, websites and recurring service renewals into one calm workspace. It is designed for web studios and digital agencies that manage ongoing client relationships as well as one-off projects. Yillee is currently in beta.',
+      'Yillee brings clients, leads, quotes, projects, websites and recurring service renewals into one calm workspace. It is designed for web studios and digital agencies that manage ongoing client relationships as well as one-off projects. Yillee is currently in private beta, with access through a waitlist.',
     clientContext:
       'An in-house product designed and developed by Rainbyte Studio, shaped by the everyday operations of a studio that builds, hosts and maintains websites for its clients.',
     challenge:
@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
       subtitle: 'Ένα ήρεμο CRM για web studios και ψηφιακές agencies',
       categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Το Yillee συγκεντρώνει πελάτες, leads, προσφορές, έργα, ιστοσελίδες και επαναλαμβανόμενες ανανεώσεις υπηρεσιών σε έναν ήρεμο χώρο εργασίας. Είναι σχεδιασμένο για web studios και ψηφιακές agencies που διαχειρίζονται τόσο συνεχείς συνεργασίες όσο και μεμονωμένα έργα. Το Yillee βρίσκεται σε beta.',
+        'Το Yillee συγκεντρώνει πελάτες, leads, προσφορές, έργα, ιστοσελίδες και επαναλαμβανόμενες ανανεώσεις υπηρεσιών σε έναν ήρεμο χώρο εργασίας. Είναι σχεδιασμένο για web studios και ψηφιακές agencies που διαχειρίζονται τόσο συνεχείς συνεργασίες όσο και μεμονωμένα έργα. Το Yillee βρίσκεται σε ιδιωτική beta, με πρόσβαση μέσω λίστας αναμονής.',
       clientContext:
         'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, με αφετηρία την καθημερινή λειτουργία ενός studio που κατασκευάζει, φιλοξενεί και συντηρεί ιστοσελίδες για τους πελάτες του.',
       creativeObjective:
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/heyroq',
     galleryImages: [],
     overview:
-      'Heyroq is a social, location-based discovery platform. People explore places, hidden gems and community pins on an interactive map, and share the spots worth remembering with others. The platform is currently in beta.',
+      'Heyroq is a social, location-based discovery platform. People explore places, hidden gems and community pins on an interactive map, and share the spots worth remembering with others. The platform is currently in private beta, with access through a waitlist.',
     clientContext:
       'An in-house product designed and developed by Rainbyte Studio, exploring how a map can become a shared, community-made guide rather than a list of search results.',
     challenge:
@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
       subtitle: 'Κοινωνική ανακάλυψη τόπων και κρυμμένων θησαυρών πάνω στον χάρτη',
       categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Το Heyroq είναι μια κοινωνική πλατφόρμα ανακάλυψης βασισμένη στην τοποθεσία. Οι χρήστες εξερευνούν τόπους, κρυμμένους θησαυρούς και pins της κοινότητας σε έναν διαδραστικό χάρτη και μοιράζονται τα σημεία που αξίζει να θυμούνται. Η πλατφόρμα βρίσκεται σε beta.',
+        'Το Heyroq είναι μια κοινωνική πλατφόρμα ανακάλυψης βασισμένη στην τοποθεσία. Οι χρήστες εξερευνούν τόπους, κρυμμένους θησαυρούς και pins της κοινότητας σε έναν διαδραστικό χάρτη και μοιράζονται τα σημεία που αξίζει να θυμούνται. Η πλατφόρμα βρίσκεται σε ιδιωτική beta, με πρόσβαση μέσω λίστας αναμονής.',
       clientContext:
         'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, διερευνώντας πώς ένας χάρτης μπορεί να γίνει ένας κοινός οδηγός φτιαγμένος από την κοινότητα και όχι μια λίστα αποτελεσμάτων αναζήτησης.',
       creativeObjective:
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/alongby',
     galleryImages: [],
     overview:
-      'Alongby is a curated, managed marketplace for digital and creative work. Clients describe their project once; suitable professionals are invited, and the client compares a short list of tailored quotes instead of dozens of pitches. Alongby is currently in beta.',
+      'Alongby is a curated, managed marketplace for digital and creative work. Clients describe their project once; suitable professionals are invited, and the client compares a short list of tailored quotes instead of dozens of pitches. Alongby is currently in private beta, with access through a waitlist.',
     clientContext:
       'An in-house product designed and developed by Rainbyte Studio, drawing on the studio’s own experience of how clients look for, brief and work with digital and creative professionals.',
     challenge:
@@ -181,7 +181,7 @@ export const PROJECTS: Project[] = [
       subtitle: 'Ένα επιμελημένο marketplace που ενώνει πελάτες με ψηφιακούς και δημιουργικούς επαγγελματίες',
       categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Το Alongby είναι ένα επιμελημένο, διαχειριζόμενο marketplace για ψηφιακά και δημιουργικά έργα. Ο πελάτης περιγράφει το έργο του μία φορά, προσκαλούνται κατάλληλοι επαγγελματίες και συγκρίνει μια σύντομη λίστα από εξατομικευμένες προσφορές αντί για δεκάδες προτάσεις. Το Alongby βρίσκεται σε beta.',
+        'Το Alongby είναι ένα επιμελημένο, διαχειριζόμενο marketplace για ψηφιακά και δημιουργικά έργα. Ο πελάτης περιγράφει το έργο του μία φορά, προσκαλούνται κατάλληλοι επαγγελματίες και συγκρίνει μια σύντομη λίστα από εξατομικευμένες προσφορές αντί για δεκάδες προτάσεις. Το Alongby βρίσκεται σε ιδιωτική beta, με πρόσβαση μέσω λίστας αναμονής.',
       clientContext:
         'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, με βάση την εμπειρία του studio για το πώς οι πελάτες αναζητούν, ενημερώνουν και συνεργάζονται με ψηφιακούς και δημιουργικούς επαγγελματίες.',
       creativeObjective:
