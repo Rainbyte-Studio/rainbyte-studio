@@ -167,10 +167,12 @@ export const ProjectQuickViewModal: React.FC<ProjectQuickViewModalProps> = ({
               <span className="type-meta">{project.location}</span>
             </div>
 
-            <h2 className="type-h2 text-[#17181B] dark:text-[#F5F5F7] mb-2">
-              {project.title}
-              <ProjectStatusBadge project={project} className="ml-3 align-middle -translate-y-1" />
-            </h2>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+              <h2 className="type-h2 text-[#17181B] dark:text-[#F5F5F7]">
+                {project.title}
+              </h2>
+              <ProjectStatusBadge project={project} />
+            </div>
 
             <p className="type-body text-[#17181B] dark:text-[#F5F5F7] font-medium mb-3">
               {subtitle}

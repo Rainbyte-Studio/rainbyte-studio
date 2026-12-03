@@ -3,18 +3,40 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { GlassNavbar, RainbyteOrb } from './components/glass';
 import { ContactCTA } from './components/ContactCTA';
 import { Footer } from './components/Footer';
 import { HomeView } from './views/HomeView';
-import { WorkView } from './views/WorkView';
-import { ServicesView } from './views/ServicesView';
-import { StudioView } from './views/StudioView';
-import { ContactView } from './views/ContactView';
-import { ProjectDetailView } from './views/ProjectDetailView';
+
+// Route views other than Home are code-split; each loads on first visit and
+// all are prefetched once the browser is idle so navigation stays instant.
+const loadWorkView = () => import('./views/WorkView').then((m) => ({ default: m.WorkView }));
+const loadServicesView = () =>
+  import('./views/ServicesView').then((m) => ({ default: m.ServicesView }));
+const loadStudioView = () => import('./views/StudioView').then((m) => ({ default: m.StudioView }));
+const loadContactView = () =>
+  import('./views/ContactView').then((m) => ({ default: m.ContactView }));
+const loadProjectDetailView = () =>
+  import('./views/ProjectDetailView').then((m) => ({ default: m.ProjectDetailView }));
+
+const WorkView = lazy(loadWorkView);
+const ServicesView = lazy(loadServicesView);
+const StudioView = lazy(loadStudioView);
+const ContactView = lazy(loadContactView);
+const ProjectDetailView = lazy(loadProjectDetailView);
+
+const prefetchRouteViews = () => {
+  [loadWorkView, loadProjectDetailView, loadServicesView, loadStudioView, loadContactView].forEach(
+    (load) => load().catch(() => undefined)
+  );
+};
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-[70vh]" aria-busy="true" />
+);
 import { ProjectCategory } from './types/portfolio';
 import { InquiryLaunchContext } from './types/inquiry';
 import { getRouteMeta } from './seo/routeMeta';
@@ -165,6 +187,20 @@ const AppShell: React.FC = () => {
     applyRouteMeta(getRouteMeta(routePath, language));
   }, [currentView, activeProjectId, language]);
 
+  // Prefetch the code-split views once the page is idle.
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    if (w.requestIdleCallback) {
+      w.requestIdleCallback(prefetchRouteViews, { timeout: 4000 });
+    } else {
+      const timer = window.setTimeout(prefetchRouteViews, 2500);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, []);
+
   const handleWorkCategoryChange = useCallback(
     (nextCategory: ProjectCategory) => {
       setWorkFilter(nextCategory);
@@ -292,6 +328,7 @@ const AppShell: React.FC = () => {
 
       {/* Main View Area */}
       <main className="flex-1">
+        <Suspense fallback={<RouteFallback />}>
         {currentView === 'home' && (
           <HomeView
             onNavigate={handleNavigate}
@@ -332,6 +369,7 @@ const AppShell: React.FC = () => {
             onStartInquiry={handleStartInquiry}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Centralized Route-Contextual Contact CTA (rendered once per non-contact view) */}

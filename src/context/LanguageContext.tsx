@@ -15,17 +15,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'el') {
-      return saved;
+    try {
+      // Storage access can throw (blocked cookies/site data, some private modes).
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'el') {
+        return saved;
+      }
+    } catch {
+      // Fall back to English.
     }
     return 'en';
   });
 
   useEffect(() => {
+    // Set the document language first so it never depends on storage access.
+    document.documentElement.lang = language === 'el' ? 'el' : 'en';
     try {
       window.localStorage.setItem(STORAGE_KEY, language);
-      document.documentElement.lang = language === 'el' ? 'el' : 'en';
     } catch {
       // ignore storage errors
     }
