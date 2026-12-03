@@ -677,7 +677,14 @@ export function parseExplorerRoute(
 
   if (rawPath.startsWith('project/') || rawPath.startsWith('work/')) {
     const prefix = rawPath.startsWith('project/') ? 'project/' : 'work/';
-    const idOrSlug = decodeURIComponent(rawPath.slice(prefix.length).trim());
+    let idOrSlug: string;
+    try {
+      idOrSlug = decodeURIComponent(rawPath.slice(prefix.length).trim());
+    } catch {
+      // Malformed percent-encoding (e.g. "%E0%A4%A"): treat as an unknown
+      // project so the router falls back to Work instead of crashing.
+      idOrSlug = '';
+    }
     const matched = publishedProjects.find(
       (p) => p.id === idOrSlug || p.slug === idOrSlug
     );

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, test (with Firestore emulator) and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # The Firestore emulator needs a Java runtime.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run lint
+
+      - name: Sitemap is up to date
+        run: |
+          npm run seo:sitemap
+          # lastmod changes daily; compare everything else.
+          if git diff -U0 public/sitemap.xml | grep -E '^[+-] ' | grep -v '<lastmod>'; then
+            echo "public/sitemap.xml is out of date: run npm run seo:sitemap" && exit 1
+          fi
+          git checkout -- public/sitemap.xml
+
+      # Runs both suites against a local emulator only (demo- project, no
+      # credentials, no real Firestore or CRM). The delivery suite must not skip.
+      - name: Tests with Firestore emulator
+        run: |
+          npx --yes firebase-tools@15 emulators:exec \
+            --config .github/firebase.emulators.json \
+            --only firestore \
+            --project demo-yillee-test \
+            "bash -o pipefail -c 'npm test 2>&1 | tee test-output.txt'"
+          if ! grep -q '^# skipped 0' test-output.txt; then
+            echo "Delivery suite was skipped; the emulator did not start correctly." && exit 1
+          fi
+
+      - name: Build
+        run: npm run build

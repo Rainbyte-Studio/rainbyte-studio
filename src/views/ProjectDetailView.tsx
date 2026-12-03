@@ -195,10 +195,12 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <span className="type-meta">{project.location}</span>
           </div>
 
-          <h1 className="type-display-lg text-[#17181B] dark:text-[#F5F5F7] mb-5 sm:mb-6">
-            {project.title}
-            <ProjectStatusBadge project={project} className="ml-4 align-middle -translate-y-2" />
-          </h1>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5 sm:mb-6">
+            <h1 className="type-display-lg text-[#17181B] dark:text-[#F5F5F7]">
+              {project.title}
+            </h1>
+            <ProjectStatusBadge project={project} />
+          </div>
 
           <p className="type-body-lg text-[#5A5D65] dark:text-[#A1A4AE] max-w-[58ch]">
             {subtitle}

@@ -1025,7 +1025,25 @@ async function runSeoAndProductFeatureTests() {
     'Demo CTA must reuse existing inquiry sources (CRM contract unchanged)'
   );
 
-  console.log('All SEO, redirect, pause-control and product feature tests passed (6 suites).');
+  // S7. Regressions reproduced 2026-12-03
+  for (const [pathname, hash] of [
+    ['/project/%E0%A4%A', ''],
+    ['/work/%E0%A4%A', ''],
+    ['/', '#/project/%E0%A4%A'],
+  ]) {
+    const parsed = parseExplorerRoute(pathname, '', hash, PROJECTS);
+    assert.equal(parsed.view, 'work', `Malformed route ${pathname}${hash} must fall back to Work`);
+    assert.equal(parsed.projectId, undefined);
+  }
+  const languageSource = read('src/context/LanguageContext.tsx');
+  const getItemIdx = languageSource.indexOf('localStorage.getItem');
+  const tryIdx = languageSource.lastIndexOf('try {', getItemIdx);
+  assert.ok(
+    getItemIdx > 0 && tryIdx > 0 && getItemIdx - tryIdx < 200,
+    'LanguageContext must read localStorage inside try/catch (blocked storage must not blank the page)'
+  );
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (7 suites).');
 }
 
 runPortfolioExplorerTests();

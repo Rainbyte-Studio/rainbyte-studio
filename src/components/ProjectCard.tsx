@@ -141,20 +141,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           {/* Project Title: Space Grotesk Medium (.type-h3) */}
-          <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] group-hover:text-[#0066DD] dark:group-hover:text-[#64AAFF] transition-colors mb-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect(project.id);
-              }}
-              aria-label={`${workCopy.viewProjectLabel}: ${project.title}`}
-              className="text-left cursor-pointer focus-visible:outline-none"
-            >
-              {project.title}
-            </button>
-            <ProjectStatusBadge project={project} className="ml-2.5 align-middle -translate-y-0.5" />
-          </h3>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-2">
+            <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] group-hover:text-[#0066DD] dark:group-hover:text-[#64AAFF] transition-colors">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(project.id);
+                }}
+                aria-label={`${workCopy.viewProjectLabel}: ${project.title}`}
+                className="text-left cursor-pointer focus-visible:outline-none"
+              >
+                {project.title}
+              </button>
+            </h3>
+            <ProjectStatusBadge project={project} />
+          </div>
 
           {/* Subtitle / Overview: Manrope Regular (.type-body-sm) */}
           <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE] line-clamp-2 max-w-[64ch]">
