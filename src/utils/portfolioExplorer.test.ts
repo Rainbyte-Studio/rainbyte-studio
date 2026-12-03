@@ -1024,10 +1024,14 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(detailSource.includes('project.betaSignupUrl'), 'Join the beta must link to betaSignupUrl');
   assert.ok(!detailSource.includes('betaPrefill'), 'Join the beta must not open the inquiry wizard');
   assert.ok(!read('src/types/inquiry.ts').includes('prefillDescription'));
+  // Owner confirmed 2026-12-03: every product's own site takes beta sign-ups.
+  const expectedBetaUrls: Record<string, string> = {
+    yillee: 'https://yillee.com/#early-access',
+    heyroq: 'https://heyroq.com',
+    alongby: 'https://alongby.com',
+  };
   for (const pub of PUBLISHED_PROJECTS) {
-    if (pub.betaSignupUrl) {
-      assert.ok(pub.betaSignupUrl.startsWith('https://'), `${pub.id} betaSignupUrl must be https`);
-    }
+    assert.equal(pub.betaSignupUrl, expectedBetaUrls[pub.id], `${pub.id} betaSignupUrl`);
   }
 
   // S7. Regressions reproduced 2026-12-03
