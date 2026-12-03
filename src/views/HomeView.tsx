@@ -10,6 +10,7 @@ import { SITE_CONTENT } from '../data/content';
 import { useLanguage } from '../context/LanguageContext';
 import { Project } from '../types/portfolio';
 import { InquiryLaunchContext } from '../types/inquiry';
+import { ProductShowcase } from '../components/ProductShowcase';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectQuickViewModal } from '../components/ProjectQuickViewModal';
 import { GlassButton, GlassPanel } from '../components/glass';
@@ -124,50 +125,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 min-w-0"
           >
-            <div
-              onClick={() => onNavigate('project', 'playlab')}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onNavigate('project', 'playlab');
-                }
-              }}
-              aria-label={`${copy.hero.featuredLabel}: ${copy.hero.featuredCardTitle}`}
-              className="group relative h-[320px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-black/[0.08] dark:border-white/[0.12] hover:border-[#0066DD]/40 dark:hover:border-[#64AAFF]/45 shadow-2xl cursor-pointer bg-white dark:bg-[#1A1B1E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
-            >
-              <img
-                src="/assets/projects/playlab/cover.png"
-                alt={`${copy.hero.featuredCardTitle} — Rainbyte Studio`}
-                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-
-              {/* Subtle Bottom Contrast Scrim for Overlay Readability */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/40 via-black/10 to-transparent"
-              />
-
-              {/* Floating Liquid Glass Caption Bar */}
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 sm:p-4 rounded-2xl liquid-glass-pill flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#5A5D65] dark:text-[#A1A4AE] mb-0.5">
-                    <span className="type-meta-category text-[#0066DD] dark:text-[#64AAFF]">
-                      {copy.hero.featuredLabel}
-                    </span>
-                    <span aria-hidden="true" className="type-meta">·</span>
-                    <span className="type-meta">playlab.gr</span>
-                  </div>
-                  <div className="type-h4 text-[#17181B] dark:text-[#F5F5F7] truncate sm:whitespace-normal">
-                    {copy.hero.featuredCardTitle}
-                  </div>
-                </div>
-                <span className="w-9 h-9 rounded-full bg-[#0066DD] text-white dark:bg-[#0A84FF] dark:text-[#101113] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </div>
-            </div>
+            <ProductShowcase
+              projects={PUBLISHED_PROJECTS}
+              featuredLabel={copy.hero.featuredLabel}
+              groupLabel={copy.hero.featuredCardTitle}
+              onOpenProject={(id) => onNavigate('project', id)}
+            />
           </motion.div>
         </div>
 

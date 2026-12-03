@@ -47,6 +47,11 @@ export interface Project {
   technologies: string[];
   themeColor: string;
   artKey?: string;
+  /**
+   * 'live-demo' marks in-house products whose public visual is a code-driven
+   * animated preview (keyed by artKey) instead of uploaded images.
+   */
+  mediaKind?: 'image' | 'live-demo';
   el?: LocalizedProjectContent;
 }
 

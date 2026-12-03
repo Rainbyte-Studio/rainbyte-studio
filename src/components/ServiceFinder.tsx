@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PUBLISHED_PROJECTS } from '../data/projects';
+import { ProjectMediaArt } from './ProjectMediaArt';
 import {
   FinderNeedId,
   FinderPriorityId,
@@ -569,12 +570,16 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({
                       >
                         <div>
                           <div className="aspect-16/10 bg-[#EFEFF2] dark:bg-[#141518] overflow-hidden relative">
-                            <img
-                              src={project.coverImage}
-                              alt={project.title}
-                              loading="lazy"
-                              className="w-full h-full object-cover"
-                            />
+                            {project.coverImage ? (
+                              <img
+                                src={project.coverImage}
+                                alt={project.title}
+                                loading="lazy"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <ProjectMediaArt project={project} variant="card" />
+                            )}
                           </div>
                           <div className="p-4">
                             <span className="type-meta-category text-[#0066DD] dark:text-[#64AAFF] block mb-1">

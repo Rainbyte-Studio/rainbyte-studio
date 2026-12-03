@@ -76,7 +76,7 @@ export const WorkView: React.FC<WorkViewProps> = ({
 
   const filterTabs: { id: ProjectCategory; label: string; count: number }[] =
     useMemo(
-      () => [
+      () => ([
         {
           id: 'all',
           label: copy.filters.all,
@@ -102,7 +102,9 @@ export const WorkView: React.FC<WorkViewProps> = ({
           label: copy.filters.interactive,
           count: getCategoryCount(PUBLISHED_PROJECTS, 'interactive'),
         },
-      ],
+      ] as { id: ProjectCategory; label: string; count: number }[]).filter(
+        (tab) => tab.id === 'all' || tab.count > 0
+      ),
       [copy.filters]
     );
 

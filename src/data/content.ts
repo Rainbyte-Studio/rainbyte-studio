@@ -381,8 +381,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'We bring design, strategy and development together to create distinctive brands, thoughtful digital products and meaningful interactive experiences.',
         primaryCta: 'Explore Our Work',
         secondaryCta: 'Start a Project',
-        featuredLabel: 'Featured Project',
-        featuredCardTitle: 'PlayLab — Web Design',
+        featuredLabel: 'Featured Product',
+        featuredCardTitle: 'Products designed and built by Rainbyte Studio',
       },
       disciplinesStrip: [
         {
@@ -415,7 +415,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         eyebrow: 'Selected Work',
         heading: 'Selected work. Different challenges. Distinctive solutions.',
         description:
-          'Explore a collection of branding, websites, applications and interactive experiences, each shaped by its own audience, objectives and creative direction.',
+          'Digital products we design and build in-house, from studio operations to social discovery. Each one is shaped around a real workflow and its own audience. Watch them in action below.',
         viewAllCta: 'Explore Full Portfolio',
       },
       capabilities: {
@@ -591,7 +591,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       eyebrow: 'Portfolio Archive',
       heading: 'Selected work. Different challenges. Distinctive solutions.',
       description:
-        'Explore a collection of branding, websites, applications, and games & interactive experiences, each shaped by its own audience, objectives and creative direction.',
+        'Digital products we design and build in-house, from studio operations to social discovery. Each one is shaped around a real workflow and its own audience. Watch them in action below.',
       behanceArchiveLabel: 'View Behance Portfolio',
       filters: {
         all: 'All Projects',
@@ -833,8 +833,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'Συνδυάζουμε τον σχεδιασμό, τη στρατηγική και την ανάπτυξη κώδικα για να δημιουργήσουμε ξεχωριστά brands, προσεγμένα ψηφιακά προϊόντα και ουσιαστικές διαδραστικές εμπειρίες.',
         primaryCta: 'Δείτε τα Έργα μας',
         secondaryCta: 'Ξεκινήστε ένα Έργο',
-        featuredLabel: 'Επιλεγμένο Έργο',
-        featuredCardTitle: 'PlayLab — Σχεδιασμός Ιστοσελίδας',
+        featuredLabel: 'Επιλεγμένο Προϊόν',
+        featuredCardTitle: 'Προϊόντα που σχεδίασε και ανέπτυξε το Rainbyte Studio',
       },
       disciplinesStrip: [
         {
@@ -867,7 +867,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         eyebrow: 'Επιλεγμένα Έργα',
         heading: 'Επιλεγμένα έργα. Διαφορετικές προκλήσεις. Ξεχωριστές λύσεις.',
         description:
-          'Εξερευνήστε μια συλλογή από οπτικές ταυτότητες, ιστοσελίδες, εφαρμογές και διαδραστικές εμπειρίες, καθεμία διαμορφωμένη γύρω από το δικό της κοινό, τους στόχους και τη δημιουργική της κατεύθυνση.',
+          'Ψηφιακά προϊόντα που σχεδιάζουμε και αναπτύσσουμε εσωτερικά, από τη λειτουργία ενός studio έως την κοινωνική ανακάλυψη τόπων. Καθένα διαμορφώνεται γύρω από μια πραγματική ανάγκη και το δικό του κοινό. Δείτε τα σε λειτουργία παρακάτω.',
         viewAllCta: 'Δείτε Όλο το Portfolio',
       },
       capabilities: {
@@ -1043,7 +1043,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       eyebrow: 'Αρχείο Έργων',
       heading: 'Επιλεγμένα έργα. Διαφορετικές προκλήσεις. Ξεχωριστές λύσεις.',
       description:
-        'Εξερευνήστε μια συλλογή από οπτικές ταυτότητες, ιστοσελίδες, εφαρμογές, παιχνίδια και διαδραστικές εμπειρίες, καθεμία διαμορφωμένη γύρω από το δικό της κοινό, τους στόχους και τη δημιουργική της κατεύθυνση.',
+        'Ψηφιακά προϊόντα που σχεδιάζουμε και αναπτύσσουμε εσωτερικά, από τη λειτουργία ενός studio έως την κοινωνική ανακάλυψη τόπων. Καθένα διαμορφώνεται γύρω από μια πραγματική ανάγκη και το δικό του κοινό. Δείτε τα σε λειτουργία παρακάτω.',
       behanceArchiveLabel: 'Προφίλ στο Behance',
       filters: {
         all: 'Όλα τα έργα',

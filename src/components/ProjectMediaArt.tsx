@@ -2,6 +2,7 @@ import React from 'react';
 import { Project } from '../types/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONTENT } from '../data/content';
+import { ProductDemo, hasProductDemo } from './demos/ProductDemo';
 
 interface ProjectMediaArtProps {
   artKey?: string;
@@ -12,11 +13,18 @@ interface ProjectMediaArtProps {
 }
 
 export const ProjectMediaArt: React.FC<ProjectMediaArtProps> = ({
+  artKey,
   project,
   variant = 'card',
   className = '',
 }) => {
   const { language } = useLanguage();
+  const demoKey = artKey || project?.artKey;
+
+  if (hasProductDemo(demoKey)) {
+    return <ProductDemo productKey={demoKey} variant={variant} className={className} />;
+  }
+
   const detailCopy = SITE_CONTENT[language].projectDetail;
 
   const categoryLabel =

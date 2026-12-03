@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_EMAILS, PUBLISHED_PROJECTS } from '../data/projects';
+import { ProjectThumbnail } from './ProjectThumbnail';
 import {
   BudgetRangeId,
   InquiryLaunchContext,
@@ -714,10 +715,9 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
       {referenceProject && (
         <div className="mb-6 p-4 rounded-2xl bg-[#0066DD]/[0.06] dark:bg-[#0A84FF]/[0.10] border border-[#0066DD]/25 dark:border-[#64AAFF]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <img
-              src={referenceProject.coverImage}
-              alt={referenceProject.title}
-              className="w-14 h-10 rounded-lg object-cover border border-black/[0.08] dark:border-white/[0.10] shrink-0"
+            <ProjectThumbnail
+              project={referenceProject}
+              className="w-14 h-10 rounded-lg border border-black/[0.08] dark:border-white/[0.10] shrink-0"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
@@ -796,10 +796,9 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                       : 'bg-white dark:bg-[#1A1B1E] border-black/[0.08] dark:border-white/[0.10] hover:border-[#0066DD]/40'
                   }`}
                 >
-                  <img
-                    src={proj.coverImage}
-                    alt={proj.title}
-                    className="w-10 h-8 rounded object-cover shrink-0"
+                  <ProjectThumbnail
+                    project={proj}
+                    className="w-10 h-8 rounded shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-[#17181B] dark:text-[#F5F5F7] truncate">

@@ -8,6 +8,7 @@ import {
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
 } from '../data/projects';
+import type { Project } from '../types/portfolio';
 import { SITE_CONTENT } from '../data/content';
 import {
   auditPortfolioAssets,
@@ -49,340 +50,172 @@ import { processServerInquirySubmission, resetInquiryServerStoresForTesting } fr
 import { createAppServer } from '../../server';
 
 function runPortfolioExplorerTests() {
+  // Synthetic draft record. The public catalog currently holds no drafts, so
+  // this fixture keeps the draft/published separation guarantees under test.
+  const draftFixture: Project = {
+    ...PROJECTS[0],
+    id: 'draft-fixture',
+    slug: 'draft-fixture',
+    title: 'Draft Fixture',
+    subtitle: 'Unpublished record used only by tests',
+    visibility: 'draft',
+    published: false,
+    importStatus: 'manual_asset_needed',
+    featured: false,
+    coverImage: undefined,
+    galleryImages: [],
+    artKey: undefined,
+    mediaKind: undefined,
+  };
+  const CATALOG: Project[] = [...PROJECTS, draftFixture];
+
   // 1. Portfolio Data Integrity & Draft / Published Separation
-  assert.equal(
-    PROJECTS.length,
-    16,
-    'Expected all 16 portfolio records to be preserved in PROJECTS'
+  assert.deepEqual(
+    PROJECTS.map((p) => p.id),
+    ['yillee', 'heyroq', 'alongby'],
+    'Portfolio must contain exactly Yillee, Heyroq and Alongby'
   );
-  assert.equal(
-    PUBLISHED_PROJECTS.length,
-    14,
-    'Expected 14 published projects in PUBLISHED_PROJECTS'
-  );
-  assert.equal(
-    getPublishedProjects(PROJECTS).length,
-    14,
-    'getPublishedProjects(PROJECTS) must return 14 published projects'
-  );
+  assert.equal(PUBLISHED_PROJECTS.length, 3, 'Expected 3 published projects');
+  assert.equal(getPublishedProjects(CATALOG).length, 3);
+  assert.equal(isProjectPublished(draftFixture), false);
+  assert.ok(!getPublishedProjects(CATALOG).some((p) => p.id === 'draft-fixture'));
 
-  const nafsi = PROJECTS.find((p) => p.id === 'nafsi-shipyard');
-  const creativePencil = PROJECTS.find((p) => p.id === 'creative-pencil');
-  assert.ok(nafsi, 'NAFSI Shipyard record must remain preserved in PROJECTS');
-  assert.ok(
-    creativePencil,
-    'Creative Pencil record must remain preserved in PROJECTS'
-  );
-  assert.equal(nafsi.visibility, 'draft');
-  assert.equal(nafsi.published, false);
-  assert.equal(isProjectPublished(nafsi), false);
-  assert.ok(nafsi.overview.length > 0 && nafsi.behanceUrl.length > 0);
-
-  assert.equal(creativePencil.visibility, 'draft');
-  assert.equal(creativePencil.published, false);
-  assert.equal(isProjectPublished(creativePencil), false);
-  assert.ok(
-    creativePencil.overview.length > 0 && creativePencil.behanceUrl.length > 0
-  );
-
-  // Verify neither draft project is in PUBLISHED_PROJECTS
-  assert.ok(!PUBLISHED_PROJECTS.some((p) => p.id === 'nafsi-shipyard'));
-  assert.ok(!PUBLISHED_PROJECTS.some((p) => p.id === 'creative-pencil'));
-
-  // Verify all 14 published projects have real cover images and visibility === 'published'
   for (const pub of PUBLISHED_PROJECTS) {
     assert.equal(pub.visibility, 'published');
     assert.equal(pub.published, true);
     assert.equal(isProjectPublished(pub), true);
-    assert.ok(pub.coverImage, `Published project ${pub.id} must have a coverImage`);
+    assert.equal(pub.mediaKind, 'live-demo', `${pub.id} must use a live demo`);
+    assert.equal(pub.artKey, pub.id, `${pub.id} demo key must match its id`);
+    assert.equal(pub.coverImage, undefined, `${pub.id} must not reference a cover file`);
+    assert.equal(pub.galleryImages.length, 0);
+    assert.equal(pub.client, 'Rainbyte Studio', `${pub.id} is an in-house product`);
+    assert.equal(pub.featured, true);
   }
 
-  // Verify the 4 projects with real covers and empty galleries remain published
-  const singleVisualIds = [
-    'the-lock-game',
-    'adaptiveclima',
-    'stelios-makris-photography',
-    'manolias-art',
-  ];
-  for (const id of singleVisualIds) {
-    const found = PUBLISHED_PROJECTS.find((p) => p.id === id);
-    assert.ok(found, `Expected ${id} to remain published`);
-    assert.equal(found.galleryImages.length, 0);
+  // Old portfolio entries must not survive anywhere in the catalog
+  for (const removedId of ['playlab', 'physiathlon', 'agricare', 'nafsi-shipyard', 'creative-pencil']) {
+    assert.ok(!PROJECTS.some((p) => p.id === removedId), `${removedId} must be removed`);
   }
 
-  const playlab = PUBLISHED_PROJECTS.find((p) => p.id === 'playlab');
-  assert.ok(playlab, 'PlayLab project must exist in PUBLISHED_PROJECTS');
-  assert.equal(playlab.title, 'PlayLab', 'Project title must be PlayLab');
+  const yillee = PUBLISHED_PROJECTS.find((p) => p.id === 'yillee')!;
+  const heyroq = PUBLISHED_PROJECTS.find((p) => p.id === 'heyroq')!;
+  const alongby = PUBLISHED_PROJECTS.find((p) => p.id === 'alongby')!;
 
   // 2. Dynamic Multi-Category Mapping & Counts (Published Projects Only)
-  assert.equal(getCategoryCount(PROJECTS, 'all'), 14);
-  assert.equal(getCategoryCount(PROJECTS, 'web'), 7);
-  assert.equal(getCategoryCount(PROJECTS, 'branding'), 9);
-  assert.equal(getCategoryCount(PROJECTS, 'applications'), 1);
-  assert.equal(getCategoryCount(PROJECTS, 'interactive'), 1);
-
-  assert.equal(getCategoryCount(PUBLISHED_PROJECTS, 'all'), 14);
-  assert.equal(getCategoryCount(PUBLISHED_PROJECTS, 'web'), 7);
-  assert.equal(getCategoryCount(PUBLISHED_PROJECTS, 'branding'), 9);
-  assert.equal(getCategoryCount(PUBLISHED_PROJECTS, 'applications'), 1);
-  assert.equal(getCategoryCount(PUBLISHED_PROJECTS, 'interactive'), 1);
-
-  const adaptiveLab = PUBLISHED_PROJECTS.find((p) => p.id === 'adaptivelab')!;
-  assert.deepEqual(getProjectCategories(adaptiveLab), ['web', 'branding']);
+  assert.equal(getCategoryCount(CATALOG, 'all'), 3);
+  assert.equal(getCategoryCount(CATALOG, 'applications'), 3);
+  assert.equal(getCategoryCount(CATALOG, 'web'), 1);
+  assert.equal(getCategoryCount(CATALOG, 'interactive'), 1);
+  assert.equal(getCategoryCount(CATALOG, 'branding'), 0);
+  assert.deepEqual(getProjectCategories(alongby), ['applications', 'web']);
+  assert.deepEqual(getProjectCategories(heyroq), ['applications', 'interactive']);
 
   // 3. Filtering & Bilingual Search (Excludes Draft Projects)
-  const brandingResults = filterAndSearchProjects(PROJECTS, 'branding', '');
-  assert.equal(brandingResults.length, 9);
-  assert.ok(brandingResults.some((p) => p.id === 'agricare'));
-  assert.ok(brandingResults.some((p) => p.id === 'adaptivelab'));
-  assert.ok(!brandingResults.some((p) => p.id === 'creative-pencil'));
+  assert.equal(filterAndSearchProjects(CATALOG, 'applications', '').length, 3);
+  assert.equal(filterAndSearchProjects(CATALOG, 'all', 'draft fixture').length, 0);
 
-  // Searching for draft project titles must return 0 public matches
-  const nafsiSearch = filterAndSearchProjects(PROJECTS, 'all', 'nafsi');
-  assert.ok(!nafsiSearch.some((p) => p.id === 'nafsi-shipyard'));
-  const pencilSearch = filterAndSearchProjects(
-    PROJECTS,
-    'all',
-    'creative pencil'
-  );
-  assert.equal(pencilSearch.length, 0);
+  const yilleeSearch = filterAndSearchProjects(CATALOG, 'all', '   YiLLeE   ');
+  assert.equal(yilleeSearch.length, 1);
+  assert.equal(yilleeSearch[0].id, 'yillee');
 
-  const playlabSearch = filterAndSearchProjects(PROJECTS, 'all', 'playlab');
-  assert.equal(playlabSearch.length, 1);
-  assert.equal(playlabSearch[0].id, 'playlab');
+  const whitespaceOnlySearch = filterAndSearchProjects(CATALOG, 'web', '    ');
+  assert.equal(whitespaceOnlySearch.length, 1);
 
-  // Mixed case & whitespace padding
-  const paddedMixedSearch = filterAndSearchProjects(
-    PROJECTS,
-    'all',
-    '   PlAyLaB   '
-  );
-  assert.equal(paddedMixedSearch.length, 1);
-  assert.equal(paddedMixedSearch[0].id, 'playlab');
-
-  // Whitespace-only query returns all published category items
-  const whitespaceOnlySearch = filterAndSearchProjects(PROJECTS, 'web', '    ');
-  assert.equal(whitespaceOnlySearch.length, 7);
-
-  // Special character query handles safely without regex errors
-  const specialCharsSearch = filterAndSearchProjects(
-    PROJECTS,
-    'all',
-    '[(*+?^$\\.|)]'
-  );
+  const specialCharsSearch = filterAndSearchProjects(CATALOG, 'all', '[(*+?^$\\.|)]');
   assert.equal(specialCharsSearch.length, 0);
 
-  // Greek accent-insensitive search for "παιχνιδια" (matches "Παιχνίδια")
-  const greekGameSearch = filterAndSearchProjects(PROJECTS, 'all', 'παιχνιδια');
+  // Greek accent-insensitive search for "χαρτη" (matches "χάρτη" in Heyroq)
+  const greekMapSearch = filterAndSearchProjects(CATALOG, 'all', 'χαρτη');
   assert.ok(
-    greekGameSearch.some((p) => p.id === 'the-lock-game'),
-    'Greek search without accents should match The Lock. The Game.'
+    greekMapSearch.some((p) => p.id === 'heyroq'),
+    'Greek search without accents should match Heyroq'
   );
 
-  // Combined category + search
-  const combinedMatch = filterAndSearchProjects(
-    PROJECTS,
-    'branding',
-    'scrabble'
-  );
+  const combinedMatch = filterAndSearchProjects(CATALOG, 'web', 'marketplace');
   assert.equal(combinedMatch.length, 1);
-  assert.equal(combinedMatch[0].id, 'konstantina-mamali');
-
-  const noMatch = filterAndSearchProjects(
-    PROJECTS,
-    'interactive',
-    'shipyard'
-  );
-  assert.equal(noMatch.length, 0);
+  assert.equal(combinedMatch[0].id, 'alongby');
+  assert.equal(filterAndSearchProjects(CATALOG, 'interactive', 'renewals').length, 0);
 
   // 4. Deterministic Related Projects (Never Recommends Draft Projects)
   for (const project of PUBLISHED_PROJECTS) {
-    const related = getRelatedProjects(project, PROJECTS, 3);
-    assert.ok(related.length <= 3, 'Should return at most 3 related projects');
-    assert.ok(
-      related.every((r) => r.project.id !== project.id),
-      'Related projects must exclude the current project'
-    );
-    assert.ok(
-      related.every((r) => isProjectPublished(r.project)),
-      'Related projects must never include draft projects'
-    );
-    const uniqueIds = new Set(related.map((r) => r.project.id));
-    assert.equal(
-      uniqueIds.size,
-      related.length,
-      'Related projects must not contain duplicates'
-    );
+    const related = getRelatedProjects(project, CATALOG, 3);
+    assert.ok(related.length <= 2, 'At most the two other products can be related');
+    assert.ok(related.every((r) => r.project.id !== project.id));
+    assert.ok(related.every((r) => isProjectPublished(r.project)));
+    assert.equal(new Set(related.map((r) => r.project.id)).size, related.length);
   }
 
-  // Verify adaptiveLab relates strongly to adaptiveLab Logo Design & adaptiveClima
-  const adaptiveLabRelated = getRelatedProjects(adaptiveLab, PROJECTS, 3);
-  assert.ok(
-    adaptiveLabRelated.some((r) => r.project.id === 'adaptivelab-logo-design'),
-    'adaptiveLab should recommend adaptiveLab Logo Design'
-  );
-  assert.ok(
-    adaptiveLabRelated.some((r) => r.project.id === 'adaptiveclima'),
-    'adaptiveLab should recommend adaptiveClima'
-  );
-
-  // Verify NEMEP Shipyard relates to NEMEP Shipyard Logo Design and never NAFSI Shipyard
-  const nemepWeb = PUBLISHED_PROJECTS.find((p) => p.id === 'nemep-shipyard')!;
-  const nemepRelated = getRelatedProjects(nemepWeb, PROJECTS, 3);
-  assert.ok(
-    nemepRelated.some((r) => r.project.id === 'nemep-shipyard-logo-design'),
-    'NEMEP Shipyard should recommend NEMEP Shipyard Logo Design'
-  );
-  assert.ok(
-    !nemepRelated.some((r) => r.project.id === 'nafsi-shipyard'),
-    'NEMEP Shipyard must not recommend draft project NAFSI Shipyard'
-  );
-
   // 5. Next / Previous Navigation (Published Projects Only)
-  const firstNav = getAdjacentProjects(PUBLISHED_PROJECTS[0].id, PROJECTS);
+  const firstNav = getAdjacentProjects(PUBLISHED_PROJECTS[0].id, CATALOG);
   assert.equal(firstNav.currentIndex, 0);
-  assert.equal(firstNav.total, 14);
-  assert.equal(
-    firstNav.previous.id,
-    PUBLISHED_PROJECTS[PUBLISHED_PROJECTS.length - 1].id
-  );
+  assert.equal(firstNav.total, 3);
+  assert.equal(firstNav.previous.id, PUBLISHED_PROJECTS[2].id);
   assert.equal(firstNav.next.id, PUBLISHED_PROJECTS[1].id);
-
   for (const pub of PUBLISHED_PROJECTS) {
-    const nav = getAdjacentProjects(pub.id, PROJECTS);
-    assert.equal(nav.total, 14);
-    assert.ok(isProjectPublished(nav.previous));
-    assert.ok(isProjectPublished(nav.next));
-    assert.notEqual(nav.previous.id, 'nafsi-shipyard');
-    assert.notEqual(nav.previous.id, 'creative-pencil');
-    assert.notEqual(nav.next.id, 'nafsi-shipyard');
-    assert.notEqual(nav.next.id, 'creative-pencil');
+    const nav = getAdjacentProjects(pub.id, CATALOG);
+    assert.equal(nav.total, 3);
+    assert.notEqual(nav.previous.id, 'draft-fixture');
+    assert.notEqual(nav.next.id, 'draft-fixture');
   }
 
   // 6. URL State Parsing, Draft Route Blocking & In-Page Anchor Immunity
-  const parsedBranding = parseExplorerRoute(
-    '/work',
-    '?category=branding',
-    '',
-    PROJECTS
-  );
-  assert.equal(parsedBranding.view, 'work');
-  assert.equal(parsedBranding.category, 'branding');
-  assert.equal(parsedBranding.search, '');
+  const parsedApps = parseExplorerRoute('/work', '?category=applications', '', CATALOG);
+  assert.equal(parsedApps.view, 'work');
+  assert.equal(parsedApps.category, 'applications');
+  assert.equal(parsedApps.search, '');
 
-  const parsedSearch = parseExplorerRoute(
-    '/work',
-    '?search=playlab',
-    '',
-    PROJECTS
-  );
-  assert.equal(parsedSearch.view, 'work');
+  const parsedSearch = parseExplorerRoute('/work', '?search=heyroq', '', CATALOG);
   assert.equal(parsedSearch.category, 'all');
-  assert.equal(parsedSearch.search, 'playlab');
+  assert.equal(parsedSearch.search, 'heyroq');
 
-  const parsedInvalidCategory = parseExplorerRoute(
-    '/work',
-    '?category=nonexistent',
-    '',
-    PROJECTS
+  assert.equal(
+    parseExplorerRoute('/work', '?category=nonexistent', '', CATALOG).category,
+    'all'
   );
-  assert.equal(parsedInvalidCategory.category, 'all');
 
-  const parsedProject = parseExplorerRoute(
-    '/project/playlab',
-    '',
-    '',
-    PROJECTS
-  );
-  assert.equal(parsedProject.view, 'project');
-  assert.equal(parsedProject.projectId, 'playlab');
+  for (const id of ['yillee', 'heyroq', 'alongby']) {
+    const parsedProject = parseExplorerRoute(`/project/${id}`, '', '', CATALOG);
+    assert.equal(parsedProject.view, 'project');
+    assert.equal(parsedProject.projectId, id);
+  }
 
-  // Direct URLs to draft projects must be blocked and resolve to `/work`
-  const draftRoute1 = parseExplorerRoute(
-    '/project/nafsi-shipyard',
-    '',
-    '',
-    PROJECTS
-  );
-  assert.equal(draftRoute1.view, 'work');
-  assert.equal(draftRoute1.projectId, undefined);
-
-  const draftRoute2 = parseExplorerRoute(
-    '/work/nafsi-shipyard',
-    '',
-    '',
-    PROJECTS
-  );
-  assert.equal(draftRoute2.view, 'work');
-  assert.equal(draftRoute2.projectId, undefined);
-
-  const draftRoute3 = parseExplorerRoute(
-    '/project/creative-pencil',
-    '',
-    '',
-    PROJECTS
-  );
-  assert.equal(draftRoute3.view, 'work');
-  assert.equal(draftRoute3.projectId, undefined);
-
-  const draftRoute4 = parseExplorerRoute(
-    '/work/creative-pencil',
-    '',
-    '',
-    PROJECTS
-  );
-  assert.equal(draftRoute4.view, 'work');
-  assert.equal(draftRoute4.projectId, undefined);
-
-  const draftHashRoute = parseExplorerRoute(
-    '/',
-    '',
-    '#/project/nafsi-shipyard',
-    PROJECTS
-  );
+  // Removed and draft projects must resolve to `/work`
+  for (const blocked of ['/project/draft-fixture', '/work/draft-fixture', '/project/playlab', '/work/agricare']) {
+    const route = parseExplorerRoute(blocked, '', '', CATALOG);
+    assert.equal(route.view, 'work', `${blocked} must fall back to Work`);
+    assert.equal(route.projectId, undefined);
+  }
+  const draftHashRoute = parseExplorerRoute('/', '', '#/project/draft-fixture', CATALOG);
   assert.equal(draftHashRoute.view, 'work');
   assert.equal(draftHashRoute.projectId, undefined);
 
-  // Hash-based route support (e.g. #/work?category=interactive)
-  const parsedHashRoute = parseExplorerRoute(
-    '/',
-    '',
-    '#/work?category=interactive',
-    PROJECTS
-  );
+  const parsedHashRoute = parseExplorerRoute('/', '', '#/work?category=interactive', CATALOG);
   assert.equal(parsedHashRoute.view, 'work');
   assert.equal(parsedHashRoute.category, 'interactive');
 
-  // In-page anchor hash must NOT clobber current pathname/query
   const parsedInPageAnchorOnWork = parseExplorerRoute(
     '/work',
-    '?category=branding',
+    '?category=applications',
     '#site-footer',
-    PROJECTS
+    CATALOG
   );
   assert.equal(parsedInPageAnchorOnWork.view, 'work');
-  assert.equal(parsedInPageAnchorOnWork.category, 'branding');
+  assert.equal(parsedInPageAnchorOnWork.category, 'applications');
 
-  const parsedInPageAnchorOnContact = parseExplorerRoute(
-    '/contact',
-    '',
-    '#contact-form-section',
-    PROJECTS
+  assert.equal(
+    parseExplorerRoute('/contact', '', '#contact-form-section', CATALOG).view,
+    'contact'
   );
-  assert.equal(parsedInPageAnchorOnContact.view, 'contact');
 
   assert.equal(
     buildExplorerUrl('work', { category: 'branding', search: '' }),
     '/work?category=branding'
   );
   assert.equal(
-    buildExplorerUrl('work', { category: 'all', search: 'playlab' }),
-    '/work?search=playlab'
+    buildExplorerUrl('work', { category: 'all', search: 'yillee' }),
+    '/work?search=yillee'
   );
-  assert.equal(
-    buildExplorerUrl('work', { category: 'all', search: '' }),
-    '/work'
-  );
+  assert.equal(buildExplorerUrl('work', { category: 'all', search: '' }), '/work');
 
   // 7. Editorial Grid Layout Span Balance (Desktop 12-col & Tablet 2-col)
   for (let total = 1; total <= 16; total++) {
@@ -401,99 +234,63 @@ function runPortfolioExplorerTests() {
   }
 
   // 8. Artwork-Aware Cover & Gallery Fit Classes
-  const agricare = PUBLISHED_PROJECTS.find((p) => p.id === 'agricare')!;
-  const theLockGame = PUBLISHED_PROJECTS.find((p) => p.id === 'the-lock-game')!;
-  assert.equal(
-    getProjectCoverFitClass(adaptiveLab),
-    'object-cover object-center'
-  );
-  assert.equal(getProjectCoverFitClass(agricare), 'object-cover object-center');
-  assert.equal(
-    getProjectCoverFitClass(theLockGame),
-    'object-cover object-center'
-  );
-  assert.ok(
-    getGalleryImageFitClass(
-      agricare,
-      '/assets/projects/agricare/logo_primary.png'
-    ).includes('object-contain'),
-    'Square logo gallery plate should use object-contain to prevent logo clipping'
-  );
-  assert.equal(
-    getGalleryImageFitClass(
-      playlab,
-      '/assets/projects/playlab/screenshot_001.png'
-    ),
-    'object-cover object-top'
-  );
-  assert.equal(
-    getGalleryImageFitClass(
-      adaptiveLab,
-      '/assets/projects/adaptivelab/gallery_01.jpg'
-    ),
-    'object-cover object-center'
-  );
+  for (const pub of PUBLISHED_PROJECTS) {
+    assert.ok(getProjectCoverFitClass(pub).includes('object-'));
+  }
 
-  // 9. Internal Portfolio Asset Integrity Audit (COMPLETE / PARTIAL / PLACEHOLDER ONLY / BROKEN)
-  const assetAudits = auditPortfolioAssets(PROJECTS);
-  assert.equal(assetAudits.length, 16);
-
-  const brokenProjects = assetAudits.filter((a) => a.status === 'BROKEN');
-  assert.equal(
-    brokenProjects.length,
-    0,
-    `Expected 0 BROKEN projects, found: ${brokenProjects
-      .map((b) => b.projectId)
-      .join(', ')}`
-  );
-
-  const completeProjects = assetAudits.filter((a) => a.status === 'COMPLETE');
-  const partialProjects = assetAudits.filter((a) => a.status === 'PARTIAL');
-  const placeholderProjects = assetAudits.filter(
-    (a) => a.status === 'PLACEHOLDER ONLY'
-  );
-
-  assert.equal(completeProjects.length, 10, 'Expected 10 COMPLETE projects');
-  assert.equal(partialProjects.length, 4, 'Expected 4 PARTIAL projects');
-  assert.equal(
-    placeholderProjects.length,
-    2,
-    'Expected 2 PLACEHOLDER ONLY draft projects'
+  // 9. Internal Portfolio Asset Integrity Audit
+  const assetAudits = auditPortfolioAssets(CATALOG);
+  assert.equal(assetAudits.length, 4);
+  assert.equal(assetAudits.filter((a) => a.status === 'BROKEN').length, 0);
+  assert.deepEqual(
+    assetAudits.filter((a) => a.status === 'LIVE DEMO').map((a) => a.projectId),
+    ['yillee', 'heyroq', 'alongby']
   );
   assert.deepEqual(
-    placeholderProjects.map((p) => p.projectId),
-    ['nafsi-shipyard', 'creative-pencil']
+    assetAudits.filter((a) => a.status === 'PLACEHOLDER ONLY').map((a) => a.projectId),
+    ['draft-fixture']
+  );
+  assert.ok(auditPortfolioAssets(PUBLISHED_PROJECTS).every((a) => a.isVisuallyVerified));
+
+  // A live demo without a demo key, or a verified record without visuals, is BROKEN
+  assert.equal(
+    auditProjectAssets({ ...yillee, artKey: undefined }).status,
+    'BROKEN',
+    'Live demo records require an artKey'
+  );
+  assert.equal(
+    auditProjectAssets({ ...yillee, mediaKind: undefined }).status,
+    'BROKEN',
+    'Verified records without images must be marked as live demos'
   );
 
-  // All published projects must be visually verified (COMPLETE or PARTIAL)
-  const publishedAudits = auditPortfolioAssets(PUBLISHED_PROJECTS);
-  assert.equal(publishedAudits.length, 14);
-  assert.ok(publishedAudits.every((a) => a.isVisuallyVerified));
-
-  // Verify NEMEP Shipyard and NEMEP Shipyard Logo Design are both COMPLETE and have distinct cover files
-  const nemepWebAudit = auditProjectAssets(
-    PUBLISHED_PROJECTS.find((p) => p.id === 'nemep-shipyard')!
-  );
-  const nemepLogoAudit = auditProjectAssets(
-    PUBLISHED_PROJECTS.find((p) => p.id === 'nemep-shipyard-logo-design')!
-  );
-  assert.equal(nemepWebAudit.status, 'COMPLETE');
-  assert.equal(nemepLogoAudit.status, 'COMPLETE');
-
-  // 10. Verified Disk Asset Integrity, Zero Developer Messages in Public UI & Bilingual Completeness
+  // 10. Live Demo Wiring, Zero Developer Messages in Public UI & Bilingual Completeness
   const publicDir = path.resolve(process.cwd(), 'public');
   const srcDir = path.resolve(process.cwd(), 'src');
 
-  const nemepWebCoverSize = fs.statSync(
-    path.join(publicDir, '/assets/projects/nemep/cover.jpg')
-  ).size;
-  const nemepLogoCoverSize = fs.statSync(
-    path.join(publicDir, '/assets/projects/nemep-logo/cover.jpg')
-  ).size;
-  assert.notEqual(
-    nemepWebCoverSize,
-    nemepLogoCoverSize,
-    'NEMEP Shipyard web cover and NEMEP Logo Design cover must be distinct image files'
+  const demoSource = fs.readFileSync(
+    path.join(srcDir, 'components/demos/ProductDemo.tsx'),
+    'utf8'
+  );
+  for (const pub of PUBLISHED_PROJECTS) {
+    assert.ok(
+      demoSource.includes(`'${pub.artKey}'`),
+      `ProductDemo must implement a demo for ${pub.artKey}`
+    );
+  }
+  assert.ok(demoSource.includes('useReducedMotion'), 'Demos must respect reduced motion');
+  assert.ok(demoSource.includes('IntersectionObserver'), 'Demos must pause off-screen');
+  assert.ok(
+    demoSource.includes('Example data') && demoSource.includes('Ενδεικτικά δεδομένα'),
+    'Demos must be labelled as example data in both languages'
+  );
+  assert.ok(
+    !fs.existsSync(path.join(publicDir, 'assets/projects')),
+    'Removed portfolio assets must not remain in public/'
+  );
+  assert.ok(
+    !fs.readFileSync(path.join(srcDir, 'views/HomeView.tsx'), 'utf8').includes('playlab'),
+    'Home must not reference removed projects'
   );
 
   const forbiddenPublicStrings = [
@@ -513,6 +310,8 @@ function runPortfolioExplorerTests() {
     path.join(srcDir, 'components/ProjectCard.tsx'),
     path.join(srcDir, 'components/ProjectQuickViewModal.tsx'),
     path.join(srcDir, 'components/ProjectMediaArt.tsx'),
+    path.join(srcDir, 'components/demos/ProductDemo.tsx'),
+    path.join(srcDir, 'components/ProductShowcase.tsx'),
     path.join(srcDir, 'views/ProjectDetailView.tsx'),
     path.join(srcDir, 'views/WorkView.tsx'),
     path.join(srcDir, 'views/HomeView.tsx'),
@@ -531,15 +330,15 @@ function runPortfolioExplorerTests() {
     }
   }
 
-  for (const project of PROJECTS) {
+  for (const project of CATALOG) {
     const audit = auditProjectAssets(project);
     if (audit.hasRealCover) {
       assert.ok(project.coverImage);
-      const coverDiskPath = path.join(publicDir, project.coverImage);
       assert.ok(
-        fs.existsSync(coverDiskPath),
+        fs.existsSync(path.join(publicDir, project.coverImage)),
         `Missing cover image on disk for ${project.id}: ${project.coverImage}`
       );
+    } else if (audit.status === 'LIVE DEMO') {
       assert.equal(project.visibility, 'published');
       assert.equal(project.published, true);
     } else {
@@ -725,9 +524,15 @@ async function runInquiryAndFinderTests() {
   );
   assert.equal(gameRec.primaryService.serviceId, 'games-interactive');
   assert.ok(
-    gameRec.recommendedProjects.some((p) => p.id === 'the-lock-game'),
-    'Game recommendation should include The Lock. The Game.'
+    gameRec.recommendedProjects.some((p) => p.id === 'heyroq'),
+    'Interactive recommendation should include Heyroq'
   );
+  assert.ok(
+    appRec.recommendedProjects.length > 0 &&
+      appRec.recommendedProjects.every((p) => isProjectPublished(p)),
+    'App recommendation should surface published products'
+  );
+  assert.equal(appRec.recommendedProjects[0].id, 'yillee');
 
   // 12b. Multi-service matching
   const multiRec = computeServiceRecommendations(
@@ -766,16 +571,12 @@ async function runInquiryAndFinderTests() {
       'digital-strategy-growth',
       'hosting-maintenance-support',
     ],
-    PROJECTS,
+    [...PROJECTS, { ...PROJECTS[0], id: 'draft-fixture', visibility: 'draft', published: false }],
     16
   );
   assert.ok(
-    !allPossibleServiceCombos.some((p) => p.id === 'nafsi-shipyard'),
-    'Service Finder must never recommend draft project nafsi-shipyard'
-  );
-  assert.ok(
-    !allPossibleServiceCombos.some((p) => p.id === 'creative-pencil'),
-    'Service Finder must never recommend draft project creative-pencil'
+    !allPossibleServiceCombos.some((p) => p.id === 'draft-fixture'),
+    'Service Finder must never recommend draft projects'
   );
 
   // 12e. Dynamic priority suggestions
@@ -807,7 +608,7 @@ async function runInquiryAndFinderTests() {
     validateStep2Details({
       projectDescription:
         'We need a modern bilingual corporate website and custom booking flow.',
-      referenceUrl: 'https://playlab.gr',
+      referenceUrl: 'https://example.com',
       desiredOutcomes: 'Higher engagement and faster checkout',
     }).valid,
     true
@@ -847,21 +648,30 @@ async function runInquiryAndFinderTests() {
   );
 
   // Portfolio project service preselection ("Start a Similar Project")
-  const playlabProj = PUBLISHED_PROJECTS.find((p) => p.id === 'playlab')!;
-  const playlabServices = getServicesForProject(playlabProj);
-  assert.ok(playlabServices.includes('web-design-dev'));
+  const yilleeProj = PUBLISHED_PROJECTS.find((p) => p.id === 'yillee')!;
+  assert.ok(getServicesForProject(yilleeProj).includes('web-applications'));
 
-  const adaptiveClimaProj = PUBLISHED_PROJECTS.find(
-    (p) => p.id === 'adaptiveclima'
-  )!;
-  assert.ok(
-    getServicesForProject(adaptiveClimaProj).includes('web-applications')
+  const alongbyProj = PUBLISHED_PROJECTS.find((p) => p.id === 'alongby')!;
+  assert.ok(getServicesForProject(alongbyProj).includes('web-design-dev'));
+
+  const heyroqProj = PUBLISHED_PROJECTS.find((p) => p.id === 'heyroq')!;
+  assert.ok(getServicesForProject(heyroqProj).includes('games-interactive'));
+
+  // A published product is accepted as referenceProjectId
+  const payloadWithProductRef = validateFullInquiryPayload(
+    {
+      idempotencyKey: 'test-key-product-ref-001',
+      source: 'portfolio-project',
+      selectedServices: ['web-applications'],
+      referenceProjectId: 'yillee',
+      projectDescription: 'We would like a custom CRM similar to Yillee for our agency.',
+      contactName: 'Eleni Test',
+      contactEmail: 'eleni@example.com',
+      privacyConsentAccepted: true,
+    },
+    PUBLISHED_PROJECTS
   );
-
-  const lockGameProj = PUBLISHED_PROJECTS.find(
-    (p) => p.id === 'the-lock-game'
-  )!;
-  assert.ok(getServicesForProject(lockGameProj).includes('games-interactive'));
+  assert.equal(payloadWithProductRef.sanitized?.referenceProjectId, 'yillee');
 
   // Reference project validation strips draft project IDs
   const payloadWithDraftRef = validateFullInquiryPayload(
@@ -914,7 +724,7 @@ async function runInquiryAndFinderTests() {
       needs: ['new-website-ecommerce'],
       priorities: ['launch-new-idea'],
     },
-    referenceProjectId: 'adaptivelab',
+    referenceProjectId: 'yillee',
     projectDescription:
       'We are launching a new technology studio brand and need a custom web experience.',
     budgetRange: '5k-10k',
@@ -967,7 +777,7 @@ async function runInquiryAndFinderTests() {
     {
       async accept(record) {
         assert.equal(record.contactEmail, 'alex@georgiou.gr');
-        assert.equal(record.referenceProjectId, 'adaptivelab');
+        assert.equal(record.referenceProjectId, 'yillee');
         return { state: 'delivered', inquiryId: record.inquiryId, createdAt: record.createdAt };
       },
     }
