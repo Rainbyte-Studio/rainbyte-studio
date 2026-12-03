@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   LayoutGrid,
   Sparkles,
+  PlayCircle,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Project, ProjectCategory } from '../types/portfolio';
@@ -17,6 +18,8 @@ import { PUBLISHED_PROJECTS } from '../data/projects';
 import { SITE_CONTENT } from '../data/content';
 import { useLanguage } from '../context/LanguageContext';
 import { ProjectMediaArt } from '../components/ProjectMediaArt';
+import { ProjectStatusBadge } from '../components/ProjectStatusBadge';
+import { PRODUCT_COPY, getLocalizedCaseStudy } from '../data/productCopy';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectQuickViewModal } from '../components/ProjectQuickViewModal';
 import { GlassButton, GlassModal, GlassPanel } from '../components/glass';
@@ -44,6 +47,8 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 }) => {
   const { language } = useLanguage();
   const copy = SITE_CONTENT[language].projectDetail;
+  const productCopy = PRODUCT_COPY[language];
+  const [mediaView, setMediaView] = useState<'demo' | 'screenshots'>('demo');
   const shouldReduceMotion = useReducedMotion();
 
   const requestedPublishedProject = useMemo(
@@ -86,6 +91,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
     setCoverError(false);
     setSelectedGalleryImage(null);
     setQuickViewProject(null);
+    setMediaView('demo');
   }, [projectId, requestedPublishedProject, onNavigate]);
 
   const relatedMatches = useMemo(
@@ -103,6 +109,9 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
   }
 
   const hasRealCover = Boolean(project.coverImage && !coverError);
+  const isProduct = project.mediaKind === 'live-demo';
+  const hasScreenshots = isProduct && project.galleryImages.length > 0;
+  const caseStudy = getLocalizedCaseStudy(project, language);
 
   const localized = language === 'el' && project.el ? project.el : null;
   const categoryLabel = localized
@@ -188,6 +197,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
           <h1 className="type-display-lg text-[#17181B] dark:text-[#F5F5F7] mb-5 sm:mb-6">
             {project.title}
+            <ProjectStatusBadge project={project} className="ml-4 align-middle -translate-y-2" />
           </h1>
 
           <p className="type-body-lg text-[#5A5D65] dark:text-[#A1A4AE] max-w-[58ch]">
@@ -223,6 +233,35 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               <ArrowRight className="w-4 h-4 shrink-0" />
             </GlassButton>
 
+            {isProduct && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (onStartInquiry) {
+                    onStartInquiry({
+                      mode: 'inquiry',
+                      source: 'portfolio-project',
+                      referenceProjectId: project.id,
+                      preselectedServices: ['web-applications'],
+                      skipStep1IfPreselected: true,
+                      prefillDescription:
+                        project.status === 'beta'
+                          ? productCopy.betaPrefill(project.title)
+                          : productCopy.demoPrefill(project.title),
+                    });
+                  } else {
+                    onNavigate('contact');
+                  }
+                }}
+                className="type-button w-full sm:w-auto max-w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full liquid-glass-interactive text-[#17181B] dark:text-[#F5F5F7] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 text-xs sm:text-sm transition-colors text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+              >
+                <PlayCircle className="w-4 h-4 shrink-0" />
+                <span className="truncate">
+                  {project.status === 'beta' ? productCopy.joinBeta : productCopy.requestDemo}
+                </span>
+              </button>
+            )}
+
             {project.projectUrl && (
               <a
                 href={project.projectUrl}
@@ -232,7 +271,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               >
                 <Globe className="w-4 h-4 shrink-0" />
                 <span className="truncate">
-                  {copy.visitWebsiteLabel} (
+                  {isProduct ? productCopy.visitProduct : copy.visitWebsiteLabel} (
                   {new URL(project.projectUrl).hostname})
                 </span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -252,9 +291,41 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           </div>
         </motion.div>
 
+        {/* Demo / Screenshots switch (live-demo products with approved screenshots) */}
+        {hasScreenshots && (
+          <div
+            role="group"
+            aria-label={productCopy.mediaSwitchLabel}
+            className="inline-flex p-1 mb-4 rounded-full liquid-glass-pill"
+          >
+            {(['demo', 'screenshots'] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={mediaView === option}
+                onClick={() => setMediaView(option)}
+                className={`type-button min-h-[36px] px-4 rounded-full text-xs sm:text-sm cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF] ${
+                  mediaView === option
+                    ? 'bg-[#0066DD] text-white dark:bg-[#0A84FF] dark:text-[#101113]'
+                    : 'text-[#5A5D65] dark:text-[#A1A4AE]'
+                }`}
+              >
+                {option === 'demo' ? productCopy.viewDemo : productCopy.viewScreenshots}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Large Clear Hero Project Cover */}
         <div className="relative w-full h-[300px] sm:h-[460px] md:h-[580px] rounded-3xl overflow-hidden border border-black/[0.08] dark:border-white/[0.10] mb-14 sm:mb-16 shadow-xl bg-[#EFEFF2] dark:bg-[#141518] flex items-center justify-center">
-          {hasRealCover ? (
+          {hasScreenshots && mediaView === 'screenshots' ? (
+            <img
+              src={project.galleryImages[0]}
+              alt={`${project.title} — ${productCopy.viewScreenshots}`}
+              decoding="async"
+              className="w-full h-full object-contain"
+            />
+          ) : hasRealCover ? (
             <img
               src={project.coverImage}
               alt={`${project.title} — ${categoryLabel}`}
@@ -356,6 +427,22 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               </div>
             )}
 
+            {caseStudy.highlights.length > 0 && (
+              <div>
+                <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-3">
+                  {productCopy.highlightsHeading}
+                </h3>
+                <ul className="space-y-2.5 max-w-[65ch]">
+                  {caseStudy.highlights.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3 type-body text-[#5A5D65] dark:text-[#A1A4AE]">
+                      <span aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#0066DD] dark:bg-[#64AAFF] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Deliverables Checklist */}
             <div className="pt-8 border-t border-black/[0.08] dark:border-white/[0.10]">
               <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-5">
@@ -379,6 +466,34 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
 
           {/* Right Column: Verified Categories, Relevant Services & Original Links */}
           <div className="lg:col-span-4 min-w-0 space-y-6">
+            {(caseStudy.role || caseStudy.timeline || project.status) && (
+              <GlassPanel variant="surface" padding="md" rounded="3xl">
+                <h4 className="type-eyebrow text-[#5A5D65] dark:text-[#A1A4AE] mb-3.5">
+                  {productCopy.factsHeading}
+                </h4>
+                <dl className="space-y-3">
+                  {project.status && (
+                    <div className="flex items-center justify-between gap-3">
+                      <dt className="type-meta text-[#5A5D65] dark:text-[#A1A4AE]">{productCopy.statusPrefix}</dt>
+                      <dd><ProjectStatusBadge project={project} /></dd>
+                    </div>
+                  )}
+                  {caseStudy.role && (
+                    <div>
+                      <dt className="type-meta text-[#5A5D65] dark:text-[#A1A4AE]">{productCopy.roleLabel}</dt>
+                      <dd className="type-meta-category text-[#17181B] dark:text-[#F5F5F7]">{caseStudy.role}</dd>
+                    </div>
+                  )}
+                  {caseStudy.timeline && (
+                    <div>
+                      <dt className="type-meta text-[#5A5D65] dark:text-[#A1A4AE]">{productCopy.timelineLabel}</dt>
+                      <dd className="type-meta-category text-[#17181B] dark:text-[#F5F5F7]">{caseStudy.timeline}</dd>
+                    </div>
+                  )}
+                </dl>
+              </GlassPanel>
+            )}
+
             <GlassPanel variant="surface" padding="md" rounded="3xl">
               <h4 className="type-eyebrow text-[#5A5D65] dark:text-[#A1A4AE] mb-3.5">
                 {copy.categoriesHeading}

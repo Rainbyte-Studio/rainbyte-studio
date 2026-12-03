@@ -190,4 +190,6 @@ export interface InquiryLaunchContext {
   serviceFinderAnswers?: ServiceFinderAnswers;
   referenceProjectId?: string;
   skipStep1IfPreselected?: boolean;
+  /** Client-only starting text for the description field; the visitor can edit it. */
+  prefillDescription?: string;
 }

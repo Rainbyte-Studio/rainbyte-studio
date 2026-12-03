@@ -1,4 +1,4 @@
-import { Language } from '../types/portfolio';
+import type { Language } from '../types/portfolio.ts';
 
 export interface ContextualCtaContent {
   eyebrow: string;
@@ -300,9 +300,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'An independent creative & digital studio in Greece building brands, websites, applications, games and interactive experiences.',
       },
       work: {
-        title: 'Selected Work & Portfolio — Rainbyte Studio',
+        title: 'Work: Digital Products by Rainbyte Studio',
         description:
-          'Explore verified branding, web design, digital products, and games & interactive projects crafted by Rainbyte Studio.',
+          'Digital products designed and built in-house by Rainbyte Studio: Yillee, Heyroq and Alongby, each shown through an animated product preview.',
       },
       services: {
         title: 'Services: Web Design, Branding, Digital Products, Games & Interactive — Rainbyte Studio',
@@ -752,9 +752,9 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'Ανεξάρτητο δημιουργικό και ψηφιακό studio στην Ελλάδα που δημιουργεί brands, ιστοσελίδες, εφαρμογές, παιχνίδια και διαδραστικές εμπειρίες.',
       },
       work: {
-        title: 'Επιλεγμένα Έργα & Portfolio — Rainbyte Studio',
+        title: 'Έργα: Ψηφιακά Προϊόντα του Rainbyte Studio',
         description:
-          'Ανακαλύψτε επιβεβαιωμένα έργα branding, σχεδιασμού ιστοσελίδων, εφαρμογών, παιχνιδιών και διαδραστικών εμπειριών από το Rainbyte Studio.',
+          'Ψηφιακά προϊόντα που σχεδίασε και ανέπτυξε εσωτερικά το Rainbyte Studio: Yillee, Heyroq και Alongby, το καθένα με κινούμενη προεπισκόπηση.',
       },
       services: {
         title: 'Υπηρεσίες: Ιστοσελίδες, Branding, Εφαρμογές, Παιχνίδια & Interactive — Rainbyte Studio',

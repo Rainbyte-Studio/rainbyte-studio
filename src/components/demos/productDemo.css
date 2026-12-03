@@ -144,6 +144,13 @@
   to { clip-path: inset(0 0 0 0); }
 }
 
+/* Visitor paused the demos: freeze decorative CSS animations too. */
+.pd-paused *,
+.pd-paused *::before,
+.pd-paused *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pd-root *,
   .pd-root *::before,

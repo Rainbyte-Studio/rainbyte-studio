@@ -17,6 +17,8 @@ import { ContactView } from './views/ContactView';
 import { ProjectDetailView } from './views/ProjectDetailView';
 import { ProjectCategory } from './types/portfolio';
 import { InquiryLaunchContext } from './types/inquiry';
+import { getRouteMeta } from './seo/routeMeta';
+import { applyRouteMeta } from './seo/applyRouteMeta';
 import { PUBLISHED_PROJECTS } from './data/projects';
 import { SITE_CONTENT } from './data/content';
 import {
@@ -151,43 +153,16 @@ const AppShell: React.FC = () => {
     };
   }, []);
 
-  // Dynamically update document title & meta description for SEO
+  // Route-level SEO: title, description, canonical, Open Graph and JSON-LD.
+  // The server injects the same metadata for crawlers (see src/seo/routeMeta.ts).
   useEffect(() => {
-    const seoMap = SITE_CONTENT[language].seo;
-    let pageTitle = seoMap.home.title;
-    let pageDescription = seoMap.home.description;
-
-    if (currentView === 'work') {
-      pageTitle = seoMap.work.title;
-      pageDescription = seoMap.work.description;
-    } else if (currentView === 'services') {
-      pageTitle = seoMap.services.title;
-      pageDescription = seoMap.services.description;
-    } else if (currentView === 'studio') {
-      pageTitle = seoMap.studio.title;
-      pageDescription = seoMap.studio.description;
-    } else if (currentView === 'contact') {
-      pageTitle = seoMap.contact.title;
-      pageDescription = seoMap.contact.description;
-    } else if (currentView === 'project') {
-      const proj = PUBLISHED_PROJECTS.find((p) => p.id === activeProjectId);
-      if (proj) {
-        const cat =
-          language === 'el' && proj.el
-            ? proj.el.categoryLabel
-            : proj.categoryLabel;
-        const sub =
-          language === 'el' && proj.el ? proj.el.subtitle : proj.subtitle;
-        pageTitle = `${proj.title} — ${cat} | Rainbyte Studio`;
-        pageDescription = sub;
-      }
-    }
-
-    document.title = pageTitle;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', pageDescription);
-    }
+    const routePath =
+      currentView === 'project' && activeProjectId
+        ? `/project/${activeProjectId}`
+        : currentView === 'home'
+        ? '/'
+        : `/${currentView}`;
+    applyRouteMeta(getRouteMeta(routePath, language));
   }, [currentView, activeProjectId, language]);
 
   const handleWorkCategoryChange = useCallback(

@@ -17,7 +17,13 @@ export interface LocalizedProjectContent {
   designApproach?: string;
   deliverables: string[];
   servicesProvided: string[];
+  role?: string;
+  timeline?: string;
+  highlights?: string[];
 }
+
+/** Public product stage. Leave undefined when not confirmed by the owner. */
+export type ProjectStatus = 'live' | 'beta' | 'in-development';
 
 export interface Project {
   id: string;
@@ -52,6 +58,13 @@ export interface Project {
    * animated preview (keyed by artKey) instead of uploaded images.
    */
   mediaKind?: 'image' | 'live-demo';
+  /** Product stage badge (e.g. Beta). Shown only when set. */
+  status?: ProjectStatus;
+  /** Optional case-study facts; each renders only when provided. */
+  role?: string;
+  timeline?: string;
+  /** Key decisions / highlights for the case study. */
+  highlights?: string[];
   el?: LocalizedProjectContent;
 }
 

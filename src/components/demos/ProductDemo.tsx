@@ -15,6 +15,7 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import type { Language } from '../../types/portfolio';
 import './productDemo.css';
+import { DemoPlaybackButton, useDemosPaused } from './demoPlayback';
 
 /**
  * Code-driven, looping product previews for Rainbyte Studio's in-house
@@ -779,6 +780,8 @@ interface ProductDemoProps {
   className?: string;
   /** Called each time the demo completes a full loop. */
   onCycle?: () => void;
+  /** Render the in-frame pause/play control (off when a parent provides one). */
+  showControl?: boolean;
 }
 
 const STEPS: Record<ProductDemoKey, number[]> = {
@@ -799,9 +802,11 @@ export const ProductDemo: React.FC<ProductDemoProps> = ({
   variant = 'card',
   className = '',
   onCycle,
+  showControl = true,
 }) => {
   const { language } = useLanguage();
   const reduced = Boolean(useReducedMotion());
+  const paused = useDemosPaused();
   const hostRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -847,7 +852,7 @@ export const ProductDemo: React.FC<ProductDemoProps> = ({
 
   const phase = useDemoTimeline(
     STEPS[productKey],
-    visible && pageVisible,
+    visible && pageVisible && !paused,
     reduced,
     STATIC_PHASE[productKey],
     onCycle
@@ -857,11 +862,12 @@ export const ProductDemo: React.FC<ProductDemoProps> = ({
     productKey === 'yillee' ? YilleeDemo : productKey === 'heyroq' ? HeyroqDemo : AlongbyDemo;
 
   return (
+    <div className={`relative w-full h-full ${className}`}>
     <div
       ref={hostRef}
       role="img"
       aria-label={ARIA_LABEL[productKey][language]}
-      className={`pd-root pd-${productKey} text-left relative w-full h-full overflow-hidden select-none ${className}`}
+      className={`pd-root pd-${productKey} ${paused ? 'pd-paused' : ''} text-left relative w-full h-full overflow-hidden select-none`}
     >
       <div aria-hidden="true" className="pd-backdrop absolute inset-0" />
       <div
@@ -881,6 +887,10 @@ export const ProductDemo: React.FC<ProductDemoProps> = ({
           {EXAMPLE_LABEL[language]}
         </span>
       </div>
+    </div>
+    {showControl && !reduced && (
+      <DemoPlaybackButton className="absolute left-3 bottom-3 z-10" />
+    )}
     </div>
   );
 };
