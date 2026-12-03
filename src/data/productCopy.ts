@@ -13,10 +13,8 @@ export const PRODUCT_COPY = {
     viewScreenshots: 'Screenshots',
     mediaSwitchLabel: 'Choose preview',
     visitProduct: 'Visit product',
-    requestDemo: 'Request a demo',
     joinBeta: 'Join the beta',
-    demoPrefill: (title: string) => `I would like to request a demo of ${title}.`,
-    betaPrefill: (title: string) => `I would like to join the ${title} beta.`,
+    opensProductSite: '(opens the product site in a new tab)',
   },
   el: {
     status: { live: 'Σε λειτουργία', beta: 'Beta', 'in-development': 'Σε ανάπτυξη' } as Record<ProjectStatus, string>,
@@ -29,10 +27,8 @@ export const PRODUCT_COPY = {
     viewScreenshots: 'Στιγμιότυπα',
     mediaSwitchLabel: 'Επιλογή προεπισκόπησης',
     visitProduct: 'Δείτε το προϊόν',
-    requestDemo: 'Ζητήστε demo',
     joinBeta: 'Συμμετοχή στη beta',
-    demoPrefill: (title: string) => `Θα ήθελα να ζητήσω demo του ${title}.`,
-    betaPrefill: (title: string) => `Θα ήθελα να συμμετάσχω στη beta του ${title}.`,
+    opensProductSite: '(ανοίγει το site του προϊόντος σε νέα καρτέλα)',
   },
 } as const;
 
