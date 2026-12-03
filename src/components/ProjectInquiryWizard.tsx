@@ -132,7 +132,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
     selectedServices: initialSetup.initialServices,
     serviceFinderAnswers: launchContext?.serviceFinderAnswers,
     referenceProjectId: initialSetup.validRefId,
-    projectDescription: (launchContext?.prefillDescription || '').slice(0, 2000),
+    projectDescription: '',
     referenceUrl: '',
     desiredOutcomes: '',
     projectOrigin: initialSetup.savedDraft?.projectOrigin,

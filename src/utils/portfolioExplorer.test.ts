@@ -1013,17 +1013,22 @@ async function runSeoAndProductFeatureTests() {
   for (const lang of ['en', 'el'] as const) {
     const copy = PRODUCT_COPY[lang];
     for (const key of ['live', 'beta', 'in-development'] as const) assert.ok(copy.status[key]);
-    assert.ok(copy.requestDemo && copy.joinBeta && copy.viewScreenshots);
+    assert.ok(copy.joinBeta && copy.opensProductSite && copy.viewScreenshots);
   }
   const playback = read('src/components/demos/demoPlayback.tsx');
   assert.ok(playback.includes('aria-pressed') && playback.includes('Παύση'), 'Pause control must be accessible and bilingual');
   assert.ok(read('src/components/ProductShowcase.tsx').includes('DemoPlaybackButton'));
   assert.ok(read('src/components/demos/ProductDemo.tsx').includes('!paused'), 'Demos must stop when paused');
-  assert.ok(read('src/types/inquiry.ts').includes('prefillDescription'));
-  assert.ok(
-    !read('src/types/inquiry.ts').match(/'request-demo'|'join-beta'/),
-    'Demo CTA must reuse existing inquiry sources (CRM contract unchanged)'
-  );
+  // Beta sign-ups go to each product's own sign-up, never to the studio CRM.
+  const detailSource = read('src/views/ProjectDetailView.tsx');
+  assert.ok(detailSource.includes('project.betaSignupUrl'), 'Join the beta must link to betaSignupUrl');
+  assert.ok(!detailSource.includes('betaPrefill'), 'Join the beta must not open the inquiry wizard');
+  assert.ok(!read('src/types/inquiry.ts').includes('prefillDescription'));
+  for (const pub of PUBLISHED_PROJECTS) {
+    if (pub.betaSignupUrl) {
+      assert.ok(pub.betaSignupUrl.startsWith('https://'), `${pub.id} betaSignupUrl must be https`);
+    }
+  }
 
   // S7. Regressions reproduced 2026-12-03
   for (const [pathname, hash] of [

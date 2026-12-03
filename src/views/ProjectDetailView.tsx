@@ -235,33 +235,18 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               <ArrowRight className="w-4 h-4 shrink-0" />
             </GlassButton>
 
-            {isProduct && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onStartInquiry) {
-                    onStartInquiry({
-                      mode: 'inquiry',
-                      source: 'portfolio-project',
-                      referenceProjectId: project.id,
-                      preselectedServices: ['web-applications'],
-                      skipStep1IfPreselected: true,
-                      prefillDescription:
-                        project.status === 'beta'
-                          ? productCopy.betaPrefill(project.title)
-                          : productCopy.demoPrefill(project.title),
-                    });
-                  } else {
-                    onNavigate('contact');
-                  }
-                }}
-                className="type-button w-full sm:w-auto max-w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full liquid-glass-interactive text-[#17181B] dark:text-[#F5F5F7] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 text-xs sm:text-sm transition-colors text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            {project.status === 'beta' && project.betaSignupUrl && (
+              <a
+                href={project.betaSignupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-button w-full sm:w-auto max-w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full liquid-glass-interactive text-[#17181B] dark:text-[#F5F5F7] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 text-xs sm:text-sm transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
               >
                 <PlayCircle className="w-4 h-4 shrink-0" />
-                <span className="truncate">
-                  {project.status === 'beta' ? productCopy.joinBeta : productCopy.requestDemo}
-                </span>
-              </button>
+                <span className="truncate">{productCopy.joinBeta}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="sr-only">{productCopy.opensProductSite}</span>
+              </a>
             )}
 
             {project.projectUrl && (
