@@ -13,7 +13,9 @@ export const PRODUCT_COPY = {
     viewScreenshots: 'Screenshots',
     mediaSwitchLabel: 'Choose preview',
     visitProduct: 'Visit product',
-    joinBeta: 'Join the beta',
+    joinBeta: 'Join the waitlist',
+    betaNote:
+      'Private beta: new accounts join a waitlist and get access once approved.',
     opensProductSite: '(opens the product site in a new tab)',
   },
   el: {
@@ -27,7 +29,9 @@ export const PRODUCT_COPY = {
     viewScreenshots: 'Στιγμιότυπα',
     mediaSwitchLabel: 'Επιλογή προεπισκόπησης',
     visitProduct: 'Δείτε το προϊόν',
-    joinBeta: 'Συμμετοχή στη beta',
+    joinBeta: 'Εγγραφή στη λίστα αναμονής',
+    betaNote:
+      'Ιδιωτική beta: οι νέοι λογαριασμοί μπαίνουν σε λίστα αναμονής και αποκτούν πρόσβαση μετά από έγκριση.',
     opensProductSite: '(ανοίγει το site του προϊόντος σε νέα καρτέλα)',
   },
 } as const;

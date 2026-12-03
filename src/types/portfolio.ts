@@ -61,7 +61,7 @@ export interface Project {
   /** Product stage badge (e.g. Beta). Shown only when set. */
   status?: ProjectStatus;
   /**
-   * Where "Join the beta" sends visitors: the product's own sign-up or
+   * Where "Join the waitlist" sends visitors: the product's own sign-up or
    * waitlist page. Beta sign-ups never go through the studio inquiry/CRM.
    * The button is hidden until this is set.
    */

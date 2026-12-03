@@ -1014,6 +1014,9 @@ async function runSeoAndProductFeatureTests() {
     const copy = PRODUCT_COPY[lang];
     for (const key of ['live', 'beta', 'in-development'] as const) assert.ok(copy.status[key]);
     assert.ok(copy.joinBeta && copy.opensProductSite && copy.viewScreenshots);
+    // Private beta: the CTA and note must say access goes through a waitlist.
+    assert.ok(copy.betaNote, `${lang} beta note`);
+    assert.ok(/waitlist|λίστα αναμονής/i.test(copy.joinBeta + copy.betaNote), `${lang} beta copy must mention the waitlist`);
   }
   const playback = read('src/components/demos/demoPlayback.tsx');
   assert.ok(playback.includes('aria-pressed') && playback.includes('Παύση'), 'Pause control must be accessible and bilingual');
@@ -1022,6 +1025,7 @@ async function runSeoAndProductFeatureTests() {
   // Beta sign-ups go to each product's own sign-up, never to the studio CRM.
   const detailSource = read('src/views/ProjectDetailView.tsx');
   assert.ok(detailSource.includes('project.betaSignupUrl'), 'Join the beta must link to betaSignupUrl');
+  assert.ok(detailSource.includes('productCopy.betaNote'), 'Beta products must explain the private beta waitlist');
   assert.ok(!detailSource.includes('betaPrefill'), 'Join the beta must not open the inquiry wizard');
   assert.ok(!read('src/types/inquiry.ts').includes('prefillDescription'));
   // Owner confirmed 2026-12-03: every product's own site takes beta sign-ups.
