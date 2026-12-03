@@ -141,6 +141,7 @@ export type ProjectAssetStatus =
   | 'COMPLETE'
   | 'PARTIAL'
   | 'PLACEHOLDER ONLY'
+  | 'LIVE DEMO'
   | 'BROKEN';
 
 export type MissingAssetType =
@@ -165,6 +166,8 @@ export interface ProjectAssetAuditResult {
  * - COMPLETE: real cover image, real detail hero visual, and at least one real gallery image confirmed.
  * - PARTIAL: real cover image and real detail hero visual confirmed, but gallery images are missing.
  * - PLACEHOLDER ONLY: no real visuals available (`importStatus === 'manual_asset_needed'`).
+ * - LIVE DEMO: verified in-house product presented through a code-driven animated preview
+ *   (`mediaKind === 'live-demo'` with an `artKey`), with no uploaded images.
  * - BROKEN: marked verified without a valid real cover image or contains invalid asset paths.
  */
 export function auditProjectAssets(project: Project): ProjectAssetAuditResult {
@@ -198,6 +201,27 @@ export function auditProjectAssets(project: Project): ProjectAssetAuditResult {
   }
   if (!hasRealGallery) {
     missingAssets.push('gallery images');
+  }
+
+  const isLiveDemo =
+    project.mediaKind === 'live-demo' &&
+    Boolean(project.artKey) &&
+    project.importStatus === 'verified' &&
+    !project.coverImage &&
+    hasValidGalleryPaths;
+
+  if (isLiveDemo) {
+    return {
+      projectId: project.id,
+      title: project.title,
+      hasRealCover: false,
+      hasRealDetailHero: true,
+      hasRealGallery: false,
+      galleryCount: 0,
+      missingAssets: [],
+      status: 'LIVE DEMO',
+      isVisuallyVerified: true,
+    };
   }
 
   let status: ProjectAssetStatus;

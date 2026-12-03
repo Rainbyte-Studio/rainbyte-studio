@@ -238,15 +238,17 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
             )}
-            <a
-              href={project.behanceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="type-button w-full sm:w-auto max-w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full liquid-glass-interactive text-[#17181B] dark:text-[#F5F5F7] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 text-xs sm:text-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
-            >
-              <span className="truncate">{copy.behanceCaseStudyLabel}</span>
-              <ExternalLink className="w-4 h-4 shrink-0" />
-            </a>
+            {project.behanceUrl && (
+              <a
+                href={project.behanceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-button w-full sm:w-auto max-w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full liquid-glass-interactive text-[#17181B] dark:text-[#F5F5F7] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 text-xs sm:text-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+              >
+                <span className="truncate">{copy.behanceCaseStudyLabel}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            )}
           </div>
         </motion.div>
 
@@ -417,28 +419,30 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               </div>
             </GlassPanel>
 
-            <GlassPanel
-              variant="surface"
-              padding="md"
-              rounded="3xl"
-              className="space-y-4"
-            >
-              <div className="type-eyebrow text-[#5A5D65] dark:text-[#A1A4AE]">
-                {copy.authoritativeSourceHeading}
-              </div>
-              <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">
-                {copy.authoritativeSourceBody}
-              </p>
-              <a
-                href={project.behanceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="type-button w-full min-h-[44px] py-3 px-5 rounded-full bg-[#0066DD] text-white hover:bg-[#0055B8] dark:bg-[#0A84FF] dark:text-[#101113] dark:hover:bg-[#3399FF] text-xs flex items-center justify-center gap-2 transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            {project.behanceUrl && (
+              <GlassPanel
+                variant="surface"
+                padding="md"
+                rounded="3xl"
+                className="space-y-4"
               >
-                <span>{copy.openBehanceLabel}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </a>
-            </GlassPanel>
+                <div className="type-eyebrow text-[#5A5D65] dark:text-[#A1A4AE]">
+                  {copy.authoritativeSourceHeading}
+                </div>
+                <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">
+                  {copy.authoritativeSourceBody}
+                </p>
+                <a
+                  href={project.behanceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-button w-full min-h-[44px] py-3 px-5 rounded-full bg-[#0066DD] text-white hover:bg-[#0055B8] dark:bg-[#0A84FF] dark:text-[#101113] dark:hover:bg-[#3399FF] text-xs flex items-center justify-center gap-2 transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+                >
+                  <span>{copy.openBehanceLabel}</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </a>
+              </GlassPanel>
+            )}
           </div>
         </div>
 

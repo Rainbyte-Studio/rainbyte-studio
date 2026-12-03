@@ -16,911 +16,177 @@ export const LOGO_BLACK_PATH = '/assets/brand/rainbyte_logo_black.png';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'playlab',
-    slug: 'playlab',
-    title: 'PlayLab',
-    subtitle: 'Center for Children’s Creativity, Expression, and Entertainment web platform',
-    category: 'web',
-    categories: ['web'],
-    categoryLabel: 'Web Design & Development',
-    year: '2023',
-    client: 'PlayLab',
-    location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/162769499/PlayLab-Web-Design',
-    projectUrl: 'https://playlab.gr',
-    featured: true,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/playlab/ & Behance 162769499',
-    coverImage: '/assets/projects/playlab/cover.png',
-    galleryImages: [
-      '/assets/projects/playlab/screenshot_001.png',
-      '/assets/projects/playlab/screenshot_002.png',
-      '/assets/projects/playlab/screenshot_003.png',
-      '/assets/projects/playlab/screenshot_004.png',
-      '/assets/projects/playlab/screenshot_005.png',
-      '/assets/projects/playlab/screenshot_006.png',
-      '/assets/projects/playlab/screenshot_007.png',
-    ],
-    overview:
-      'The digital presence of PlayLab—a Center for Children’s Creativity, Expression, and Entertainment—combines visual warmth with clear editorial structure. The website serves as the primary digital gateway for an organization offering a structured creative curriculum for children aged ten months to twelve years.',
-    clientContext:
-      'PlayLab is an educational and creative center in Greece focused on helping children cultivate their innate talents through structured workshops, expressive play, and age-appropriate developmental programs.',
-    challenge:
-      'Create an inviting digital environment that captures childhood curiosity and creative energy while giving parents clear, trustworthy access to curriculum details, age groups, and enrollment information.',
-    solution:
-      'We designed a bright, structured interface with intuitive navigation across developmental stages, expressive visual storytelling, and responsive layouts that bridge playful aesthetics with institutional credibility.',
-    deliverables: [
-      'Information Architecture & Content Structure',
-      'Custom Responsive Web Design',
-      'Curriculum & Workshop Presentation',
-      'Parent Inquiry & Contact Flows',
-      'Frontend Development & Optimization',
-    ],
-    technologies: ['Web Design', 'Web Development', 'Art Direction', 'UX/UI Design', 'Project Management'],
-    themeColor: '#38bdf8',
-    artKey: 'playlab',
-    el: {
-      subtitle: 'Ψηφιακή πλατφόρμα Κέντρου Δημιουργικότητας, Έκφρασης και Ψυχαγωγίας Παιδιών',
-      categoryLabel: 'Σχεδιασμός & Ανάπτυξη Ιστοσελίδας',
-      overview:
-        'Η ψηφιακή παρουσία του PlayLab—ενός Κέντρου Δημιουργικότητας, Έκφρασης και Ψυχαγωγίας Παιδιών—συνδυάζει τη ζωντάνια της παιδικής δημιουργίας με την επαγγελματική αξιοπιστία. Η ιστοσελίδα αποτελεί την κύρια ψηφιακή πύλη ενός οργανισμού που προσφέρει δομημένα προγράμματα για παιδιά ηλικίας δέκα μηνών έως δώδεκα ετών.',
-      clientContext:
-        'Το PlayLab δραστηριοποιείται στον χώρο της δημιουργικής απασχόλησης και ανάπτυξης παιδιών, προσφέροντας προγράμματα που ενθαρρύνουν την αυτοέκφραση και την καλλιέργεια δεξιοτήτων.',
-      creativeObjective:
-        'Η εξισορρόπηση της δημιουργικής ενέργειας του κέντρου με μια ξεκάθαρη, αξιόπιστη δομή ενημέρωσης για τους γονείς που αναζητούν προγράμματα ανά ηλικιακή ομάδα.',
-      designApproach:
-        'Σχεδιάσαμε ένα φωτεινό, φιλικό και πλήρως responsive περιβάλλον με καθαρή ιεραρχία περιεχομένου, αναδεικνύοντας τη φιλοσοφία και τις δράσεις του κέντρου.',
-      deliverables: [
-        'Αρχιτεκτονική Πληροφορίας & Δομή Περιεχομένου',
-        'Custom Responsive Σχεδιασμός Ιστοσελίδας',
-        'Παρουσίαση Εκπαιδευτικών Προγραμμάτων',
-        'Φόρμες Επικοινωνίας & Ενδιαφέροντος Γονέων',
-        'Ανάπτυξη Κώδικα & Βελτιστοποίηση Απόδοσης',
-      ],
-      servicesProvided: ['Web Design', 'Web Development', 'Art Direction', 'UX/UI Design', 'Project Management'],
-    },
-  },
-  {
-    id: 'physiathlon',
-    slug: 'physiathlon',
-    title: 'Physiathlon',
-    subtitle: 'Multi-purpose health, physiotherapy, and sports center website',
-    category: 'web',
-    categories: ['web'],
-    categoryLabel: 'Web Design & Development',
-    year: '2020',
-    client: 'Physiathlon',
-    location: 'Athens, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    projectUrl: 'https://physiathlon.gr',
-    featured: true,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/physiathlon/',
-    coverImage: '/assets/projects/physiathlon/cover.jpg',
-    galleryImages: [
-      '/assets/projects/physiathlon/screenshot_001.png',
-      '/assets/projects/physiathlon/screenshot_002.png',
-      '/assets/projects/physiathlon/screenshot_003.png',
-      '/assets/projects/physiathlon/screenshot_004.png',
-      '/assets/projects/physiathlon/screenshot_005.png',
-    ],
-    overview:
-      'A versatile, responsive website crafted for Physiathlon, a modern multi-purpose health and sports center in Athens. Spanning 850 sqm of facilities, Physiathlon brings together clinical rehabilitation, athletic training, and cultural movement disciplines under one roof.',
-    clientContext:
-      'Physiathlon operates specialized physiotherapy and ergometry departments alongside dedicated studios for Pilates, yoga, classical dance, and karate, as well as three 7×7 football fields.',
-    challenge:
-      'Organizing a diverse range of clinical physiotherapy services, studio classes, and outdoor sports facilities into a cohesive, easy-to-navigate digital presence.',
-    solution:
-      'We structured the website around clear service pillars that mirror the physical center, allowing visitors and patients to explore clinical treatments, studio schedules, and facility details with ease.',
-    deliverables: [
-      'Website Architecture & Navigation Structure',
-      'Responsive UI/UX Design',
-      'Clinical & Sports Department Pages',
-      'Facility Showcase & Inquiry Flows',
-      'Frontend Implementation',
-    ],
-    technologies: ['Web Design', 'Web Development', 'Art Direction', 'Creative Design', 'Project Management'],
-    themeColor: '#10b981',
-    artKey: 'physiathlon',
-    el: {
-      subtitle: 'Ιστοσελίδα πολυχώρου υγείας, φυσικοθεραπείας, αθλητισμού και πολιτισμού',
-      categoryLabel: 'Σχεδιασμός & Ανάπτυξη Ιστοσελίδας',
-      overview:
-        'Μια ευέλικτη, σύγχρονη και responsive ιστοσελίδα για το Physiathlon—έναν πρότυπο πολυχώρο υγείας, αθλητισμού και πολιτισμού 850 τ.μ. στην Αθήνα.',
-      clientContext:
-        'Το Physiathlon συνδυάζει εξειδικευμένα τμήματα φυσικοθεραπείας και εργομετρίας με αίθουσες Pilates, yoga, κλασικού χορού και καράτε, καθώς και τρία γήπεδα ποδοσφαίρου 7×7.',
-      creativeObjective:
-        'Η ενιαία και κατανοητή παρουσίαση ενός μεγάλου εύρους υπηρεσιών υγείας, αποκατάστασης και αθλητικών εγκαταστάσεων σε ένα καθαρό ψηφιακό περιβάλλον.',
-      designApproach:
-        'Δημιουργήσαμε μια δομημένη εμπειρία πλοήγησης που αντικατοπτρίζει τους φυσικούς χώρους του κέντρου, διευκολύνοντας τους επισκέπτες να βρουν άμεσα το τμήμα που τους ενδιαφέρει.',
-      deliverables: [
-        'Αρχιτεκτονική Πληροφορίας & Πλοήγησης',
-        'Responsive UI/UX Σχεδιασμός',
-        'Σελίδες Τμημάτων Φυσικοθεραπείας & Άθλησης',
-        'Παρουσίαση Εγκαταστάσεων & Επικοινωνίας',
-        'Ανάπτυξη & Τεχνική Υλοποίηση',
-      ],
-      servicesProvided: ['Web Design', 'Web Development', 'Art Direction', 'Creative Design', 'Project Management'],
-    },
-  },
-  {
-    id: 'agricare',
-    slug: 'agricare',
-    title: 'Agricare',
-    subtitle: 'Brand identity and logo design for agricultural retail and plant care',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Logo Design',
-    year: '2023',
-    client: 'Agricare',
-    location: 'Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    projectUrl: 'https://agricare.gr',
-    featured: true,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/agricare/',
-    coverImage: '/assets/projects/agricare/cover.png',
-    galleryImages: ['/assets/projects/agricare/logo_primary.png'],
-    overview:
-      'Visual identity and logo design for Agricare, a company specializing in the retail sale of plants, agricultural supplies, and crop care products. The identity bridges natural growth with technical agronomic expertise.',
-    clientContext:
-      'Agricare serves both everyday plant enthusiasts and agricultural customers looking for reliable guidance, healthy plants, and specialized cultivation supplies.',
-    challenge:
-      'Establish a visual identity that communicates scientific stability and authority in the agricultural sector while remaining warm and approachable for retail consumers.',
-    solution:
-      'The logo pairs a solid geometric green square—from which an organic branch emerges to symbolize growth and crop health—with custom lowercase serif typography that balances reliability with a welcoming retail character.',
-    deliverables: [
-      'Brand Identity Concept',
-      'Geometric Emblem & Logotype Design',
-      'Custom Lowercase Serif Typography Pairing',
-      'Color Palette & Brand Application Guidelines',
-    ],
-    technologies: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design', 'Typography'],
-    themeColor: '#84cc16',
-    artKey: 'agricare',
-    el: {
-      subtitle: 'Οπτική ταυτότητα και σχεδιασμός λογοτύπου για εταιρεία γεωπονικών ειδών και φυτών',
-      categoryLabel: 'Οπτική Ταυτότητα & Σχεδιασμός Λογοτύπου',
-      overview:
-        'Σχεδιασμός οπτικής ταυτότητας και λογοτύπου για την Agricare, μια εταιρεία που δραστηριοποιείται στη λιανική πώληση φυτών και γεωπονικών εφοδίων, γεφυρώνοντας τη φύση με την επιστημονική τεχνογνωσία.',
-      clientContext:
-        'Η Agricare απευθύνεται τόσο σε ιδιώτες που αγαπούν τη φροντίδα των φυτών όσο και σε παραγωγούς που αναζητούν αξιόπιστα γεωργικά εφόδια.',
-      creativeObjective:
-        'Η δημιουργία ενός σήματος που αποπνέει κύρος και αξιοπιστία στον γεωπονικό κλάδο, διατηρώντας παράλληλα έναν φιλικό, σύγχρονο χαρακτήρα για το λιανικό κοινό.',
-      designApproach:
-        'Το έμβλημα συνδυάζει ένα στιβαρό γεωμετρικό πράσινο τετράγωνο από το οποίο αναδύεται ένα οργανικό κλαδί—σύμβολο ανάπτυξης και φροντίδας—με custom πεζή Serif τυπογραφία.',
-      deliverables: [
-        'Στρατηγική Οπτικής Ταυτότητας',
-        'Σχεδιασμός Εμβλήματος & Λογοτύπου',
-        'Τυπογραφικό Σύστημα',
-        'Χρωματική Παλέτα & Εφαρμογές Ταυτότητας',
-      ],
-      servicesProvided: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design', 'Typography'],
-    },
-  },
-  {
-    id: 'the-lock-game',
-    slug: 'the-lock',
-    title: 'The Lock. The Game.',
-    subtitle: 'Fast-paced mobile game and interactive experience built with Unity',
-    category: 'interactive',
-    categories: ['interactive'],
-    categoryLabel: 'Games & Interactive',
-    year: '2016',
-    client: 'Rainbyte Studio',
-    location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/41066647/The-Lock-The-Game',
-    featured: true,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/the-lock/ & Behance 41066647',
-    coverImage: '/assets/projects/the-lock/cover.jpg',
-    galleryImages: [],
-    overview:
-      'A captivating, fast-paced mobile game built with Unity. Marking Rainbyte Studio’s debut on both the iOS App Store and Google Play Store, this project demonstrates our ability to design and deliver intuitive, engaging gameplay experiences across mobile platforms.',
-    clientContext:
-      'Developed as an original studio title by Rainbyte Studio, combining game design, interactive mechanics, and minimalist UI/UX direction.',
-    challenge:
-      'Create an immediately intuitive gameplay experience that invites players to interact, focus, and test their timing across mobile touchscreens.',
-    solution:
-      'Designed around clean visual geometry, responsive gameplay mechanics, and streamlined UI/UX built with Unity for cross-platform mobile devices.',
-    deliverables: [
-      'Game Design & Concept Development',
-      'Gameplay Mechanics & Systems',
-      'UI/UX for Games',
-      'Cross-Platform Unity Development',
-    ],
-    technologies: ['Game Design', 'Game Development', 'UI/UX Design', 'Unity', 'Art Direction'],
-    themeColor: '#e11d48',
-    artKey: 'thelock',
-    el: {
-      subtitle: 'Fast-paced mobile παιχνίδι και διαδραστική εμπειρία σε Unity',
-      categoryLabel: 'Παιχνίδια & Interactive',
-      overview:
-        'Ένα γρήγορο και ελκυστικό mobile παιχνίδι που αναπτύχθηκε σε Unity. Αποτελώντας το ντεμπούτο του Rainbyte Studio στο iOS App Store και στο Google Play Store, το έργο αναδεικνύει την ικανότητα σχεδιασμού και υλοποίησης διαδραστικών εμπειριών παιχνιδιού.',
-      clientContext:
-        'Πρωτότυπη δημιουργία του Rainbyte Studio που συνδυάζει τον σχεδιασμό παιχνιδιών (Game Design), τους μηχανισμούς αλληλεπίδρασης και το UI/UX.',
-      creativeObjective:
-        'Η δημιουργία μιας άμεσα κατανοητής εμπειρίας gameplay που προσκαλεί τον χρήστη να αλληλεπιδράσει με ακρίβεια και ρυθμό.',
-      designApproach:
-        'Σχεδιάστηκε με καθαρή γεωμετρική αισθητική, άμεσους μηχανισμούς gameplay και λειτουργικό UI/UX σε περιβάλλον Unity.',
-      deliverables: [
-        'Σχεδιασμός Παιχνιδιού & Concept (Game Design)',
-        'Μηχανισμοί Gameplay & Συστήματα',
-        'Σχεδιασμός UI/UX για Παιχνίδια',
-        'Ανάπτυξη σε Unity',
-      ],
-      servicesProvided: ['Game Design', 'Game Development', 'UI/UX Design', 'Unity', 'Art Direction'],
-    },
-  },
-  {
-    id: 'adaptiveclima',
-    slug: 'adaptiveclima',
-    title: 'adaptiveClima',
-    subtitle: 'UI redesign concept for precision culinary dry-aging microclimate software',
+    id: 'yillee',
+    slug: 'yillee',
+    title: 'Yillee',
+    subtitle: 'A calm CRM for web studios and digital agencies',
     category: 'applications',
     categories: ['applications'],
-    categoryLabel: 'Application UI/UX Design',
-    year: '2020',
-    client: 'adaptiveLab',
+    categoryLabel: 'Digital Products & Applications',
+    year: '2026',
+    client: 'Rainbyte Studio',
     location: 'Athens, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    projectUrl: 'https://adaptivelab.gr',
+    behanceUrl: '',
     featured: true,
     visibility: 'published',
     published: true,
     importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/adaptiveclima/',
-    coverImage: '/assets/projects/adaptiveclima/cover.jpg',
+    sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/yillee',
     galleryImages: [],
     overview:
-      'A UI redesign concept for adaptiveClima, the proprietary operating software developed by adaptiveLab to manage state-of-the-art meat dry-aging cabinets engineered for demanding gastronomic standards.',
+      'Yillee brings clients, leads, quotes, projects, websites and recurring service renewals into one calm workspace. It is designed for web studios and digital agencies that manage ongoing client relationships as well as one-off projects.',
     clientContext:
-      'adaptiveLab is a pioneering Greek engineering company developing specialized automation hardware and culinary technology systems requiring exact microclimate regulation.',
+      'An in-house product designed and developed by Rainbyte Studio, shaped by the everyday operations of a studio that builds, hosts and maintains websites for its clients.',
     challenge:
-      'Translate the hardware’s structural precision and microclimate control software into a clear, dependable digital interface for monitoring temperature, humidity, and maturation stages.',
+      'Studio work is spread across spreadsheets, inboxes and reminders: a new lead, a quote, an active project and a hosting renewal due next month rarely live in the same place.',
     solution:
-      'We crafted a high-contrast control interface that prioritizes real-time environmental telemetry, intuitive parameter adjustments, and unambiguous status indicators.',
+      'We built a single Liquid Glass workspace where leads become quotes, quotes become projects, and recurring services renew on time, with a client portal, time tracking and studio expenses alongside.',
     deliverables: [
-      'Application UI Redesign Concept',
-      'Microclimate Telemetry Dashboard Layout',
-      'Control & Status Indicator System',
-      'Dark-Mode Interface Specifications',
+      'Product Strategy & Information Architecture',
+      'Leads, Quotes & Projects Workflows',
+      'Recurring Services & Renewals',
+      'Client Portal & Support Requests',
+      'Liquid Glass UI with Light & Dark Themes',
     ],
-    technologies: ['App UI/UX Design', 'Interface Architecture', 'Art Direction', 'Creative Design'],
-    themeColor: '#06b6d4',
-    artKey: 'clima',
+    technologies: ['React', 'TypeScript', 'Firebase', 'Express', 'Tailwind CSS', 'Product Design'],
+    themeColor: '#0066DD',
+    artKey: 'yillee',
+    mediaKind: 'live-demo',
     el: {
-      subtitle: 'Σχεδιασμός διεπαφής (UI) για εξειδικευμένο λογισμικό ελέγχου μικροκλίματος ωρίμανσης',
-      categoryLabel: 'Σχεδιασμός Διεπαφών Εφαρμογών (UI/UX)',
+      subtitle: 'Ένα ήρεμο CRM για web studios και ψηφιακές agencies',
+      categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Ένα concept επανασχεδιασμού UI για το adaptiveClima, το εξειδικευμένο λογισμικό της adaptiveLab που ελέγχει θαλάμους ξηρής ωρίμανσης κρέατος (dry-aging) υψηλής γαστρονομικής ακρίβειας.',
+        'Το Yillee συγκεντρώνει πελάτες, leads, προσφορές, έργα, ιστοσελίδες και επαναλαμβανόμενες ανανεώσεις υπηρεσιών σε έναν ήρεμο χώρο εργασίας. Είναι σχεδιασμένο για web studios και ψηφιακές agencies που διαχειρίζονται τόσο συνεχείς συνεργασίες όσο και μεμονωμένα έργα.',
       clientContext:
-        'Η adaptiveLab αναπτύσσει καινοτόμα συστήματα αυτοματισμού και τεχνολογίας τροφίμων στην Ελλάδα, όπου ο απόλυτος έλεγχος θερμοκρασίας και υγρασίας είναι κρίσιμος.',
+        'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, με αφετηρία την καθημερινή λειτουργία ενός studio που κατασκευάζει, φιλοξενεί και συντηρεί ιστοσελίδες για τους πελάτες του.',
       creativeObjective:
-        'Η μεταφορά της κατασκευαστικής ακρίβειας του εξοπλισμού σε μια εξίσου αξιόπιστη και ευανάγνωστη ψηφιακή διεπαφή ελέγχου.',
+        'Η εργασία ενός studio είναι διάσπαρτη σε υπολογιστικά φύλλα, email και υπενθυμίσεις: ένα νέο lead, μια προσφορά, ένα ενεργό έργο και μια ανανέωση hosting σπάνια βρίσκονται στο ίδιο σημείο.',
       designApproach:
-        'Δημιουργήσαμε ένα καθαρό, υψηλής αντίθεσης περιβάλλον ελέγχου που αναδεικνύει τις μετρήσεις μικροκλίματος και επιτρέπει τον άμεσο χειρισμό των παραμέτρων ωρίμανσης.',
+        'Δημιουργήσαμε έναν ενιαίο χώρο εργασίας σε ύφος Liquid Glass, όπου τα leads γίνονται προσφορές, οι προσφορές γίνονται έργα και οι υπηρεσίες ανανεώνονται έγκαιρα, μαζί με portal πελατών, καταγραφή χρόνου και έξοδα studio.',
       deliverables: [
-        'Concept Επανασχεδιασμού Διεπαφής (UI)',
-        'Οθόνες Παρακολούθησης Μικροκλίματος',
-        'Σύστημα Ενδείξεων & Χειριστηρίων',
-        'Οπτικές Προδιαγραφές Διεπαφής',
+        'Στρατηγική Προϊόντος & Αρχιτεκτονική Πληροφορίας',
+        'Ροές Leads, Προσφορών & Έργων',
+        'Επαναλαμβανόμενες Υπηρεσίες & Ανανεώσεις',
+        'Portal Πελατών & Αιτήματα Υποστήριξης',
+        'Liquid Glass UI με Φωτεινό & Σκούρο Θέμα',
       ],
-      servicesProvided: ['App UI/UX Design', 'Interface Architecture', 'Art Direction', 'Creative Design'],
+      servicesProvided: ['React', 'TypeScript', 'Firebase', 'Express', 'Tailwind CSS', 'Σχεδιασμός Προϊόντος'],
     },
   },
   {
-    id: 'adaptivelab',
-    slug: 'adaptivelab',
-    title: 'adaptiveLab',
-    subtitle: 'Bilingual corporate website for industrial automation and custom fabrication',
-    category: 'web',
-    categories: ['web', 'branding'],
-    categoryLabel: 'Web Design & Branding',
-    year: '2020',
-    client: 'adaptiveLab',
+    id: 'heyroq',
+    slug: 'heyroq',
+    title: 'Heyroq',
+    subtitle: 'Social, map-based discovery of places and hidden gems',
+    category: 'applications',
+    categories: ['applications', 'interactive'],
+    categoryLabel: 'Digital Products & Applications',
+    year: '2026',
+    client: 'Rainbyte Studio',
     location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/94021509/adaptivelab-Web-Design',
-    projectUrl: 'https://adaptivelab.gr',
+    behanceUrl: '',
     featured: true,
     visibility: 'published',
     published: true,
     importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/adaptivelab-2/ & Behance 94021509',
-    coverImage: '/assets/projects/adaptivelab/cover.jpg',
-    galleryImages: ['/assets/projects/adaptivelab/gallery_01.jpg'],
+    sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/heyroq',
+    galleryImages: [],
     overview:
-      'A responsive web design for adaptiveLab, an innovative Greek company operating in industrial automation and custom fabrication. Connecting digital engineering with physical manufacturing, adaptiveLab combines creative initiative with mathematical precision as a B2B partner.',
+      'Heyroq is a social, location-based discovery platform. People explore places, hidden gems and community pins on an interactive map, and share the spots worth remembering with others. The platform is currently in beta.',
     clientContext:
-      'Serving industrial and commercial clients across Greece and international markets, adaptiveLab required a bilingual digital platform in Greek and English to present its engineering capabilities.',
+      'An in-house product designed and developed by Rainbyte Studio, exploring how a map can become a shared, community-made guide rather than a list of search results.',
     challenge:
-      'Present complex industrial automation services and custom physical structures in a clean, contemporary format that appeals to technical B2B decision-makers.',
+      'Make discovery feel personal and alive: places should come with the context of the people who stood there, while the map stays fast and readable as pins multiply.',
     solution:
-      'Designed and developed a structured, fully bilingual (Greek & English) responsive website that highlights technical expertise, custom fabrication projects, and direct B2B consultation pathways.',
+      'We designed a map-first experience with clustered community pins, rich pin details, likes, messaging, notifications and a light progression system that rewards exploring new places.',
     deliverables: [
-      'Bilingual Website Architecture (EL / EN)',
-      'Responsive Web Design & Development',
-      'Industrial Capability & Project Showcase',
-      'B2B Inquiry & Consultation Flow',
+      'Product Concept & Brand Identity',
+      'Interactive Map & Pin Clustering',
+      'Pin Creation & Place Details',
+      'Social Layer: Likes, Messaging & Notifications',
+      'Progression & Achievements',
     ],
-    technologies: ['Web Design', 'Web Development', 'Bilingual Architecture', 'Branding', 'Art Direction'],
-    themeColor: '#6366f1',
-    artKey: 'adaptivelab',
+    technologies: ['React', 'TypeScript', 'Google Maps Platform', 'Firebase', 'Tailwind CSS', 'UX/UI Design'],
+    themeColor: '#E87924',
+    artKey: 'heyroq',
+    mediaKind: 'live-demo',
     el: {
-      subtitle: 'Δίγλωσση εταιρική ιστοσελίδα για βιομηχανικούς αυτοματισμούς και ειδικές κατασκευές',
-      categoryLabel: 'Σχεδιασμός Ιστοσελίδας & Branding',
+      subtitle: 'Κοινωνική ανακάλυψη τόπων και κρυμμένων θησαυρών πάνω στον χάρτη',
+      categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Σχεδιασμός και ανάπτυξη responsive ιστοσελίδας για την adaptiveLab, μια καινοτόμο ελληνική εταιρεία στον χώρο των βιομηχανικών αυτοματισμών και των ειδικών κατασκευών.',
+        'Το Heyroq είναι μια κοινωνική πλατφόρμα ανακάλυψης βασισμένη στην τοποθεσία. Οι χρήστες εξερευνούν τόπους, κρυμμένους θησαυρούς και pins της κοινότητας σε έναν διαδραστικό χάρτη και μοιράζονται τα σημεία που αξίζει να θυμούνται. Η πλατφόρμα βρίσκεται σε beta.',
       clientContext:
-        'Ενώνοντας τον ψηφιακό σχεδιασμό με την απτή παραγωγή, η adaptiveLab λειτουργεί ως εξειδικευμένος B2B συνεργάτης με παρουσία στην ελληνική και διεθνή αγορά.',
+        'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, διερευνώντας πώς ένας χάρτης μπορεί να γίνει ένας κοινός οδηγός φτιαγμένος από την κοινότητα και όχι μια λίστα αποτελεσμάτων αναζήτησης.',
       creativeObjective:
-        'Η καθαρή και σύγχρονη παρουσίαση σύνθετων υπηρεσιών αυτοματισμού και ειδικών κατασκευών με πλήρη δίγλωσση υποστήριξη (Ελληνικά και Αγγλικά).',
+        'Να γίνει η ανακάλυψη προσωπική και ζωντανή: κάθε τόπος να συνοδεύεται από την εμπειρία όσων βρέθηκαν εκεί, ενώ ο χάρτης παραμένει γρήγορος και ευανάγνωστος καθώς τα pins πληθαίνουν.',
       designApproach:
-        'Αναπτύξαμε μια δομημένη εταιρική πλατφόρμα με έμφαση στην τεχνική σαφήνεια, την ταχύτητα πλοήγησης και την αξιόπιστη παρουσίαση έργων.',
+        'Σχεδιάσαμε μια εμπειρία με επίκεντρο τον χάρτη, με ομαδοποιημένα pins, αναλυτικές καρτέλες τόπων, likes, μηνύματα, ειδοποιήσεις και ένα ελαφρύ σύστημα εξέλιξης που επιβραβεύει την εξερεύνηση.',
       deliverables: [
-        'Δίγλωσση Αρχιτεκτονική Ιστοσελίδας (EL / EN)',
-        'Responsive Web Design & Development',
-        'Παρουσίαση Υπηρεσιών Αυτοματισμού & Κατασκευών',
-        'Ροή Επικοινωνίας B2B Συνεργατών',
+        'Concept Προϊόντος & Οπτική Ταυτότητα',
+        'Διαδραστικός Χάρτης & Ομαδοποίηση Pins',
+        'Δημιουργία Pins & Καρτέλες Τόπων',
+        'Κοινωνικό Επίπεδο: Likes, Μηνύματα & Ειδοποιήσεις',
+        'Εξέλιξη & Επιτεύγματα',
       ],
-      servicesProvided: ['Web Design', 'Web Development', 'Bilingual Architecture', 'Branding', 'Art Direction'],
+      servicesProvided: ['React', 'TypeScript', 'Google Maps Platform', 'Firebase', 'Tailwind CSS', 'Σχεδιασμός UX/UI'],
     },
   },
   {
-    id: 'adaptivelab-logo-design',
-    slug: 'adaptivelab-logo',
-    title: 'adaptiveLab Logo Design',
-    subtitle: 'Visual identity and logo design for industrial automation company',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Logo Design',
-    year: '2020',
-    client: 'adaptiveLab',
+    id: 'alongby',
+    slug: 'alongby',
+    title: 'Alongby',
+    subtitle: 'A curated marketplace matching clients with digital and creative professionals',
+    category: 'applications',
+    categories: ['applications', 'web'],
+    categoryLabel: 'Digital Products & Applications',
+    year: '2026',
+    client: 'Rainbyte Studio',
     location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/94021509/adaptivelab-Web-Design',
-    projectUrl: 'https://adaptivelab.gr',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/adaptivelab/',
-    coverImage: '/assets/projects/adaptivelab-logo/cover.jpg',
-    galleryImages: ['/assets/projects/adaptivelab-logo/gallery_01.jpg'],
-    overview:
-      'Logo design and core visual identity for adaptiveLab, a Greek engineering company specializing in industrial automation and custom structures.',
-    clientContext:
-      'As a technical B2B company bridging software logic and physical fabrication, adaptiveLab needed a mark that reflects precision, adaptability, and modern engineering.',
-    challenge:
-      'Distill the dual nature of digital automation and structural fabrication into a memorable, versatile geometric emblem.',
-    solution:
-      'Created a balanced geometric mark and clean wordmark capable of scaling across digital interfaces, technical documentation, and physical hardware plates.',
-    deliverables: [
-      'Logo Design & Geometric Symbol',
-      'Wordmark & Typographic Lockup',
-      'Digital & Industrial Application Guidelines',
-    ],
-    technologies: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design'],
-    themeColor: '#8b5cf6',
-    artKey: 'adaptivelab-logo',
-    el: {
-      subtitle: 'Σχεδιασμός λογοτύπου και οπτικής ταυτότητας για εταιρεία βιομηχανικών αυτοματισμών',
-      categoryLabel: 'Οπτική Ταυτότητα & Σχεδιασμός Λογοτύπου',
-      overview:
-        'Σχεδιασμός λογοτύπου για την adaptiveLab, μια ελληνική εταιρεία που δραστηριοποιείται στον τομέα των βιομηχανικών αυτοματισμών και των ειδικών κατασκευών.',
-      clientContext:
-        'Η εταιρεία χρειαζόταν μια σύγχρονη οπτική ταυτότητα που να εκφράζει την τεχνική ακρίβεια και την προσαρμοστικότητα των λύσεών της.',
-      creativeObjective:
-        'Η δημιουργία ενός αναγνωρίσιμου γεωμετρικού σήματος κατάλληλου τόσο για ψηφιακές εφαρμογές όσο και για βιομηχανικό εξοπλισμό.',
-      designApproach:
-        'Σχεδιάσαμε ένα καθαρό, γεωμετρικό έμβλημα και τυπογραφικό σύστημα με υψηλή ευκρίνεια σε κάθε κλίμακα εφαρμογής.',
-      deliverables: [
-        'Σχεδιασμός Λογοτύπου & Εμβλήματος',
-        'Τυπογραφική Σύνθεση Σήματος',
-        'Οδηγίες Εφαρμογής σε Ψηφιακά & Φυσικά Μέσα',
-      ],
-      servicesProvided: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design'],
-    },
-  },
-  {
-    id: 'nemep-shipyard',
-    slug: 'nemep-shipyard',
-    title: 'NEMEP Shipyard',
-    subtitle: 'Bilingual corporate website for ship construction, repairs, and conversions',
-    category: 'web',
-    categories: ['web', 'branding'],
-    categoryLabel: 'Web Design & Branding',
-    year: '2020',
-    client: 'NEMEP Shipyard – A. Kourakos & CO.',
-    location: 'Athens / Perama, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/31625349/NEMEP-Shipyard-Web-Design',
+    behanceUrl: '',
     featured: true,
     visibility: 'published',
     published: true,
     importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/nemep-2/ & Behance 31625349',
-    coverImage: '/assets/projects/nemep/cover.jpg',
-    galleryImages: ['/assets/projects/nemep/gallery_01.jpg'],
-    overview:
-      'A minimalist, structured corporate website for NEMEP Shipyard – A. Kourakos & CO., an internal enterprise within NikoPal S.A. (Nafsi Shipyard) dedicated to general ship construction, marine repairs, and vessel conversions in Athens, Greece.',
-    clientContext:
-      'Operating within Greece’s historic maritime repair zone, NEMEP required a professional digital presence in both Greek and English to communicate its naval capabilities to international shipowners and technical superintendents.',
-    challenge:
-      'Deliver a complete corporate website and visual identity—including full Greek-to-English localization—within a focused six-week schedule.',
-    solution:
-      'We designed a clean, high-clarity maritime web platform that organizes shipyard capabilities, repair services, and direct contact channels without visual clutter.',
-    deliverables: [
-      'Corporate Website Design & Development',
-      'Bilingual Content Localization (EL / EN)',
-      'Naval Repair & Conversion Service Presentation',
-    ],
-    technologies: ['Web Design', 'Branding', 'Bilingual Localization', 'Art Direction'],
-    themeColor: '#f59e0b',
-    artKey: 'nemep',
-    el: {
-      subtitle: 'Δίγλωσση εταιρική ιστοσελίδα ναυπηγικών εργασιών, επισκευών και μετασκευών πλοίων',
-      categoryLabel: 'Σχεδιασμός Ιστοσελίδας & Branding',
-      overview:
-        'Μια λιτή και λειτουργική εταιρική ιστοσελίδα για τη «NEMEP Shipyard – A. Kourakos & CO.», επιχείρηση γενικών ναυπηγικών κατασκευών, επισκευών και μετασκευών πλοίων στην Αθήνα (εντός της NikoPal Α.Ε. / Ναυπηγεία Ναυσί).',
-      clientContext:
-        'Η NEMEP εξυπηρετεί τη ναυτιλιακή αγορά σε Ελλάδα και εξωτερικό, απαιτώντας μια αξιόπιστη δίγλωσση παρουσία σε Ελληνικά και Αγγλικά.',
-      creativeObjective:
-        'Η ολοκλήρωση της ιστοσελίδας, της οπτικής ταυτότητας και της δίγλωσσης απόδοσης του τεχνικού περιεχομένου μέσα σε έξι εβδομάδες.',
-      designApproach:
-        'Δημιουργήσαμε ένα καθαρό εταιρικό περιβάλλον που παρουσιάζει με σαφήνεια τις ναυπηγικές υπηρεσίες και διευκολύνει την άμεση επικοινωνία.',
-      deliverables: [
-        'Σχεδιασμός & Ανάπτυξη Εταιρικής Ιστοσελίδας',
-        'Δίγλωσση Προσαρμογή Περιεχομένου (EL / EN)',
-        'Παρουσίαση Ναυπηγικών Υπηρεσιών',
-      ],
-      servicesProvided: ['Web Design', 'Branding', 'Bilingual Localization', 'Art Direction'],
-    },
-  },
-  {
-    id: 'nemep-shipyard-logo-design',
-    slug: 'nemep-logo',
-    title: 'NEMEP Shipyard Logo Design',
-    subtitle: 'Minimalist maritime logo inspired by nature and the sea',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Graphic Design',
-    year: '2015',
-    client: 'NEMEP Shipyard – A. Kourakos & CO.',
-    location: 'Athens / Perama, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/31628145/NEMEP-Shipyard-Logo-Design',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/nemep/ & Behance 31628145',
-    coverImage: '/assets/projects/nemep-logo/cover.jpg',
-    galleryImages: ['/assets/projects/nemep-logo/gallery_01.jpg'],
-    overview:
-      'A minimalist logo design for NEMEP Shipyard – A. Kourakos & CO., an enterprise specializing in general ship construction, repairs, and conversions in Athens, Greece.',
-    clientContext:
-      'Born as an internal venture within NikoPal S.A. (Nafsi Shipyard), NEMEP sought a contemporary maritime identity distinct from traditional heavy-industry clichés.',
-    challenge:
-      'Design a clean, enduring emblem that draws subtle inspiration from nature and the sea while maintaining industrial authority.',
-    solution:
-      'Developed a balanced geometric mark with marine and organic references that reproduces cleanly across shipyard signage, technical documents, and digital media.',
-    deliverables: [
-      'Minimalist Maritime Logo Design',
-      'Brand Color & Typography System',
-      'Corporate Stationery & Signage Specifications',
-    ],
-    technologies: ['Branding', 'Graphic Design', 'Logo Design', 'Art Direction'],
-    themeColor: '#d97706',
-    artKey: 'nemep-logo',
-    el: {
-      subtitle: 'Μινιμαλιστικός σχεδιασμός λογοτύπου με επιρροές από τη φύση και τη θάλασσα',
-      categoryLabel: 'Οπτική Ταυτότητα & Γραφιστική',
-      overview:
-        'Σχεδιασμός μινιμαλιστικού λογοτύπου για τη ναυπηγική επιχείρηση «NEMEP Shipyard – A. Kourakos & CO.» στην Αθήνα.',
-      clientContext:
-        'Ως σύγχρονη επιχείρηση κατασκευής, επισκευής και μετασκευής πλοίων, η NEMEP χρειαζόταν ένα καθαρό και αναγνωρίσιμο εταιρικό σήμα.',
-      creativeObjective:
-        'Ο σχεδιασμός ενός λογοτύπου με αναφορές στη φύση και τη θάλασσα που να συνδυάζει τη λιτότητα με τη ναυτιλιακή αξιοπιστία.',
-      designApproach:
-        'Αναπτύξαμε ένα ισορροπημένο γεωμετρικό σήμα που λειτουργεί άψογα τόσο σε εταιρικά έντυπα όσο και σε βιομηχανικές εφαρμογές σήμανσης.',
-      deliverables: [
-        'Σχεδιασμός Λογοτύπου & Εμβλήματος',
-        'Χρωματικό & Τυπογραφικό Σύστημα',
-        'Εφαρμογές Εταιρικής Ταυτότητας',
-      ],
-      servicesProvided: ['Branding', 'Graphic Design', 'Logo Design', 'Art Direction'],
-    },
-  },
-  {
-    id: 'microlab',
-    slug: 'microlab',
-    title: 'Microlab',
-    subtitle: 'Brand concept and logo design for electronic repair company',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Logo Design',
-    year: '2020',
-    client: 'Microlab',
-    location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/92677407/Microlab-Logo-Design',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/microlab/ & Behance 92677407',
-    coverImage: '/assets/projects/microlab/cover.jpg',
-    galleryImages: ['/assets/projects/microlab/symbol.png'],
-    overview:
-      'A focused brand concept and visual identity created for Microlab, a specialized electronic repair company.',
-    clientContext:
-      'Operating in the consumer and technical electronics repair sector, Microlab needed an identity that conveys micro-level technical care, reliability, and modern service standards.',
-    challenge:
-      'Create a distinctive symbol and wordmark that immediately communicate precision electronics servicing without relying on generic repair icons.',
-    solution:
-      'Designed a clean geometric symbol paired with modern typography that highlights technical accuracy and builds immediate customer trust.',
-    deliverables: [
-      'Brand Concept & Visual Direction',
-      'Symbol & Logotype Construction',
-      'Digital & Print Brand Assets',
-    ],
-    technologies: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design'],
-    themeColor: '#0ea5e9',
-    artKey: 'microlab',
-    el: {
-      subtitle: 'Σχεδιασμός οπτικής ταυτότητας και λογοτύπου για εταιρεία επισκευής ηλεκτρονικών',
-      categoryLabel: 'Οπτική Ταυτότητα & Σχεδιασμός Λογοτύπου',
-      overview:
-        'Δημιουργία brand concept και οπτικής ταυτότητας για τη Microlab, μια σύγχρονη εταιρεία επισκευής ηλεκτρονικών συσκευών.',
-      clientContext:
-        'Η Microlab χρειαζόταν μια καθαρή, τεχνικά αξιόπιστη εικόνα που να εμπνέει εμπιστοσύνη στους πελάτες της.',
-      creativeObjective:
-        'Η απόδοση της τεχνικής ακρίβειας και της εξειδίκευσης μέσα από ένα σύγχρονο, μινιμαλιστικό σήμα.',
-      designApproach:
-        'Σχεδιάσαμε ένα γεωμετρικό σύμβολο και λογότυπο με καθαρές γραμμές που εφαρμόζεται εύκολα σε ψηφιακά μέσα και υλικά σήμανσης.',
-      deliverables: [
-        'Concept Οπτικής Ταυτότητας',
-        'Σχεδιασμός Συμβόλου & Λογοτύπου',
-        'Ψηφιακές & Έντυπες Εφαρμογές',
-      ],
-      servicesProvided: ['Branding', 'Logo Design', 'Art Direction', 'Creative Design'],
-    },
-  },
-  {
-    id: 'emi-zaimi',
-    slug: 'emi-zaimi',
-    title: 'Emi Zaimi',
-    subtitle: 'Responsive website and branding for legal and financial practice',
-    category: 'web',
-    categories: ['web', 'branding'],
-    categoryLabel: 'Web Design & Branding',
-    year: '2016',
-    client: 'Emira Zaimi – Laja',
-    location: 'Athens, Greece',
-    behanceUrl: 'https://www.behance.net/gallery/41103553/Emi-Zaimi-Architect-Logo-Design',
-    projectUrl: 'https://emizaimi.gr',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/emi-zaimi/ & Behance 41103553',
-    coverImage: '/assets/projects/emi-zaimi/cover.jpg',
-    galleryImages: ['/assets/projects/emi-zaimi/identity.jpg'],
-    overview:
-      'A fully responsive website and cohesive brand identity for lawyer Emira Zaimi – Laja. Built with a sleek, understated layout suited for legal and financial advisory services, combining editorial clarity with fast loading performance and SEO-friendly structure.',
-    clientContext:
-      'Emira Zaimi – Laja provides specialized legal and financial representation, requiring an authoritative digital presence that communicates discretion, clarity, and professional standing.',
-    challenge:
-      'Present legal practice areas and advisory services in an approachable, modern format while maintaining formal professional gravitas.',
-    solution:
-      'Crafted a refined monogram identity and a clean, fast-loading responsive website optimized for search visibility and effortless client contact.',
-    deliverables: [
-      'Monogram & Visual Identity Design',
-      'Responsive Website Design & Development',
-      'SEO-Friendly Content Structure',
-      'High-Speed Frontend Optimization',
-    ],
-    technologies: ['Web Design', 'Web Development', 'Branding', 'SEO Structure', 'Art Direction'],
-    themeColor: '#a855f7',
-    artKey: 'emizaimi',
-    el: {
-      subtitle: 'Responsive ιστοσελίδα και οπτική ταυτότητα για νομικές και χρηματοοικονομικές υπηρεσίες',
-      categoryLabel: 'Σχεδιασμός Ιστοσελίδας & Branding',
-      overview:
-        'Πλήρως responsive ιστοσελίδα και οπτική ταυτότητα για τη δικηγόρο Emira Zaimi – Laja, με λιτό, κομψό σχεδιασμό κατάλληλο για νομικές και χρηματοοικονομικές δραστηριότητες, φιλικό προς το SEO και με υψηλή ταχύτητα φόρτωσης.',
-      clientContext:
-        'Το γραφείο παρέχει νομικές και συμβουλευτικές υπηρεσίες, απαιτώντας μια σοβαρή, καθαρή και αξιόπιστη ψηφιακή εικόνα.',
-      creativeObjective:
-        'Η δημιουργία μιας σύγχρονης, ευανάγνωστης διαδικτυακής παρουσίας που αναδεικνύει το κύρος και την αμεσότητα επικοινωνίας του γραφείου.',
-      designApproach:
-        'Συνδυάσαμε μια διακριτική οπτική ταυτότητα με μια γρήγορη, SEO-friendly ιστοσελίδα που προσαρμόζεται άψογα σε κάθε συσκευή.',
-      deliverables: [
-        'Σχεδιασμός Μονογράμματος & Οπτικής Ταυτότητας',
-        'Responsive Σχεδιασμός & Ανάπτυξη Ιστοσελίδας',
-        'Δομή Περιεχομένου Φιλική προς τις Μηχανές Αναζήτησης (SEO)',
-        'Βελτιστοποίηση Ταχύτητας Φόρτωσης',
-      ],
-      servicesProvided: ['Web Design', 'Web Development', 'Branding', 'SEO Structure', 'Art Direction'],
-    },
-  },
-  {
-    id: 'stelios-makris-photography',
-    slug: 'studio-makris',
-    title: 'Studio Makris',
-    subtitle: 'Minimalist website and branding for Stelios Makris Photography studio',
-    category: 'web',
-    categories: ['web', 'branding'],
-    categoryLabel: 'Web Design & Branding',
-    year: '2019',
-    client: 'Stelios Makris Photography',
-    location: 'Athens, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    projectUrl: 'https://studiomakris.gr',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/studio-makris/',
-    coverImage: '/assets/projects/studio-makris/cover.jpg',
+    sourceAttribution: 'In-house product · github.com/Rainbyte-Studio/alongby',
     galleryImages: [],
     overview:
-      'A minimalist, image-led website and branding design for Stelios Makris Photography (Studio Makris), a photography studio based in Athens, Greece.',
+      'Alongby is a curated, managed marketplace for digital and creative work. Clients describe their project once; suitable professionals are invited, and the client compares a short list of tailored quotes instead of dozens of pitches.',
     clientContext:
-      'Studio Makris produces professional photography across portraits, events, and editorial assignments, requiring a digital portfolio where visual work takes center stage.',
+      'An in-house product designed and developed by Rainbyte Studio, drawing on the studio’s own experience of how clients look for, brief and work with digital and creative professionals.',
     challenge:
-      'Deliver both the visual branding and a fast, distraction-free photography portfolio website within a focused three-week timeline.',
+      'Finding the right professional is noisy for clients and costly for professionals: vague briefs, too many pitches and unclear terms make good projects harder to start.',
     solution:
-      'Designed a restrained, gallery-first layout with balanced whitespace and responsive image presentation so every photograph is viewed with maximum clarity.',
+      'We designed a guided brief, a reviewed short list of two or three quotes, and a single place to agree proposals, contracts and phased milestones, with separate client, professional and admin workspaces.',
     deliverables: [
-      'Studio Branding & Visual Identity',
-      'Minimalist Portfolio Website Design',
-      'Responsive Image Galleries',
-      'Client Inquiry Integration',
+      'Product Strategy & Service Design',
+      'Guided Project Brief',
+      'Short List, Proposals & Contracts',
+      'Milestone-Based Project Flow',
+      'Client, Professional & Admin Workspaces',
     ],
-    technologies: ['Web Design', 'Web Development', 'Branding', 'Art Direction', 'Creative Design'],
-    themeColor: '#ec4899',
-    artKey: 'steliosmakris',
+    technologies: ['React', 'TypeScript', 'Firebase', 'Express', 'Tailwind CSS', 'Service Design'],
+    themeColor: '#171717',
+    artKey: 'alongby',
+    mediaKind: 'live-demo',
     el: {
-      subtitle: 'Μινιμαλιστική ιστοσελίδα και branding για το φωτογραφείο Stelios Makris Photography',
-      categoryLabel: 'Σχεδιασμός Ιστοσελίδας & Branding',
+      subtitle: 'Ένα επιμελημένο marketplace που ενώνει πελάτες με ψηφιακούς και δημιουργικούς επαγγελματίες',
+      categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:
-        'Μια μινιμαλιστική και ακριβής ιστοσελίδα καθώς και σχεδιασμός ταυτότητας για το φωτογραφικό στούντιο «Stelios Makris Photography» (Studio Makris) στην Αθήνα.',
+        'Το Alongby είναι ένα επιμελημένο, διαχειριζόμενο marketplace για ψηφιακά και δημιουργικά έργα. Ο πελάτης περιγράφει το έργο του μία φορά, προσκαλούνται κατάλληλοι επαγγελματίες και συγκρίνει μια σύντομη λίστα από εξατομικευμένες προσφορές αντί για δεκάδες προτάσεις.',
       clientContext:
-        'Το Studio Makris δραστηριοποιείται στην επαγγελματική φωτογραφία, αναζητώντας ένα ψηφιακό χαρτοφυλάκιο που να αναδεικνύει τις λήψεις χωρίς οπτικούς περισπασμούς.',
+        'Ένα εσωτερικό προϊόν που σχεδιάστηκε και αναπτύχθηκε από το Rainbyte Studio, με βάση την εμπειρία του studio για το πώς οι πελάτες αναζητούν, ενημερώνουν και συνεργάζονται με ψηφιακούς και δημιουργικούς επαγγελματίες.',
       creativeObjective:
-        'Η ολοκλήρωση της οπτικής ταυτότητας και της ιστοσελίδας παρουσίασης έργων μέσα σε τρεις εβδομάδες.',
+        'Η αναζήτηση του κατάλληλου επαγγελματία είναι χαοτική για τους πελάτες και κοστοβόρα για τους επαγγελματίες: ασαφή briefs, πολλές προτάσεις και θολοί όροι δυσκολεύουν την έναρξη καλών έργων.',
       designApproach:
-        'Επιλέξαμε καθαρή τυπογραφία, ισορροπημένο λευκό χώρο και γρήγορη φόρτωση εικόνων ώστε το φωτογραφικό υλικό να πρωταγωνιστεί σε κάθε οθόνη.',
+        'Σχεδιάσαμε ένα καθοδηγούμενο brief, μια ελεγμένη σύντομη λίστα δύο ή τριών προσφορών και ένα ενιαίο σημείο για προτάσεις, συμβάσεις και τμηματικά ορόσημα, με ξεχωριστούς χώρους εργασίας για πελάτες, επαγγελματίες και διαχειριστές.',
       deliverables: [
-        'Σχεδιασμός Ταυτότητας Φωτογραφείου',
-        'Μινιμαλιστικός Σχεδιασμός Ιστοσελίδας',
-        'Responsive Φωτογραφικές Συλλογές',
-        'Ανάπτυξη & Τεχνική Υλοποίηση',
+        'Στρατηγική Προϊόντος & Σχεδιασμός Υπηρεσίας',
+        'Καθοδηγούμενο Brief Έργου',
+        'Σύντομη Λίστα, Προτάσεις & Συμβάσεις',
+        'Ροή Έργου με Ορόσημα',
+        'Χώροι Εργασίας Πελάτη, Επαγγελματία & Διαχειριστή',
       ],
-      servicesProvided: ['Web Design', 'Web Development', 'Branding', 'Art Direction', 'Creative Design'],
-    },
-  },
-  {
-    id: 'manolias-art',
-    slug: 'manolias-art',
-    title: "Manolia's Art",
-    subtitle: 'E-commerce website design for handcrafted jewelry and artistic creations',
-    category: 'web',
-    categories: ['web'],
-    categoryLabel: 'E-Commerce & Web Design',
-    year: '2020',
-    client: "Manolia's Art",
-    location: 'Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    projectUrl: 'https://manoliasart.com',
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/manolias-art/',
-    coverImage: '/assets/projects/manolias-art/cover.jpg',
-    galleryImages: [],
-    overview:
-      "An e-commerce website design and digital storefront for Manolia's Art, presenting handcrafted creations and artistic pieces in an inviting online shopping environment.",
-    clientContext:
-      "Manolia's Art needed an online store that reflects the personal craft behind its products while offering customers a straightforward, reliable purchasing flow.",
-    challenge:
-      'Combine the warm, tactile feel of an independent artisan studio with a clear, trustworthy e-commerce catalog and checkout journey.',
-    solution:
-      'Built a clean e-commerce experience with structured product categories, detailed imagery views, and intuitive mobile shopping navigation.',
-    deliverables: [
-      'E-Commerce Storefront Design',
-      'Product Catalog & Category Architecture',
-      'Responsive Mobile Shopping Experience',
-      'Web Development & Store Configuration',
-    ],
-    technologies: ['E-Commerce Development', 'Web Design', 'Web Development', 'Art Direction', 'UX/UI Design'],
-    themeColor: '#f43f5e',
-    artKey: 'manolia',
-    el: {
-      subtitle: 'Σχεδιασμός και ανάπτυξη ηλεκτρονικού καταστήματος (e-shop) χειροποίητων δημιουργιών',
-      categoryLabel: 'Ηλεκτρονικό Εμπόριο & Web Design',
-      overview:
-        "Σχεδιασμός και ανάπτυξη ηλεκτρονικού καταστήματος (e-commerce) για το Manolia's Art, αναδεικνύοντας χειροποίητες καλλιτεχνικές δημιουργίες μέσα από ένα φιλόξενο ψηφιακό περιβάλλον αγορών.",
-      clientContext:
-        "Το Manolia's Art χρειαζόταν ένα σύγχρονο e-shop που να αποτυπώνει τη μοναδικότητα των χειροποίητων έργων του και να προσφέρει εύκολη πλοήγηση στους επισκέπτες.",
-      creativeObjective:
-        'Ο συνδυασμός της καλλιτεχνικής αισθητικής με μια ξεκάθαρη, λειτουργική δομή ηλεκτρονικού καταστήματος.',
-      designApproach:
-        'Δημιουργήσαμε έναν φωτεινό κατάλογο προϊόντων με καθαρή κατηγοριοποίηση και απρόσκοπτη εμπειρία αγορών από κινητές συσκευές και υπολογιστές.',
-      deliverables: [
-        'Σχεδιασμός Ηλεκτρονικού Καταστήματος (E-Shop)',
-        'Δομή Καταλόγου & Κατηγοριών Προϊόντων',
-        'Responsive Εμπειρία Αγορών',
-        'Ανάπτυξη & Τεχνική Παραμετροποίηση',
-      ],
-      servicesProvided: ['E-Commerce Development', 'Web Design', 'Web Development', 'Art Direction', 'UX/UI Design'],
-    },
-  },
-  {
-    id: 'konstantina-mamali',
-    slug: 'konstantina-mamali',
-    title: 'Konstantina Mamali',
-    subtitle: 'Scrabble-inspired business card and print identity design',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Print Design',
-    year: '2024',
-    client: 'Konstantina Mamali',
-    location: 'Athens, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    featured: false,
-    visibility: 'published',
-    published: true,
-    importStatus: 'verified',
-    sourceAttribution: 'rainbyte.studio/en/project/konstantina-mamali/',
-    coverImage: '/assets/projects/konstantina-mamali/cover.jpg',
-    galleryImages: [
-      '/assets/projects/konstantina-mamali/gallery_01.jpg',
-      '/assets/projects/konstantina-mamali/gallery_02.jpg',
-    ],
-    overview:
-      'A Scrabble-inspired business card design that turns standard contact information into a memorable tactile piece. By arranging key details across a miniature letter-tile board complete with point values, the design creates an engaging networking impression.',
-    clientContext:
-      'Created for Konstantina Mamali, the project sought to replace conventional disposable business cards with a distinctive personal print identity.',
-    challenge:
-      'Incorporate a playful board-game concept into a compact business card format without sacrificing typographic legibility or professional clarity.',
-    solution:
-      'Developed a custom grid of letter tiles with balanced color accents and crisp print specifications that blend nostalgic warmth with structured graphic design.',
-    deliverables: [
-      'Concept & Art Direction',
-      'Custom Tile Grid & Typography Layout',
-      'Print-Ready Production Specifications',
-    ],
-    technologies: ['Print Design', 'Branding', 'Art Direction', 'Creative Design'],
-    themeColor: '#f97316',
-    artKey: 'konstantina',
-    el: {
-      subtitle: 'Σχεδιασμός επαγγελματικής κάρτας και έντυπης ταυτότητας με έμπνευση από το Scrabble',
-      categoryLabel: 'Οπτική Ταυτότητα & Έντυπος Σχεδιασμός',
-      overview:
-        'Ένας ξεχωριστός σχεδιασμός επαγγελματικής κάρτας εμπνευσμένος από το Scrabble. Μετατρέποντας τα στοιχεία επικοινωνίας σε ένα μίνι ταμπλό με πλακίδια γραμμάτων και πόντους, η κάρτα δημιουργεί μια αξέχαστη πρώτη εντύπωση.',
-      clientContext:
-        'Το έργο σχεδιάστηκε για την Κωνσταντίνα Μαμάλη με στόχο μια προσωπική έντυπη ταυτότητα που ξεφεύγει από τις τυπικές επαγγελματικές κάρτες.',
-      creativeObjective:
-        'Η ενσωμάτωση μιας παιχνιδιάρικης, νοσταλγικής ιδέας σε ένα απόλυτα ευανάγνωστο και επαγγελματικό έντυπο αποτέλεσμα.',
-      designApproach:
-        'Σχεδιάσαμε έναν ακριβή κάνναβο γραμμάτων με προσαρμοσμένη τυπογραφία και χρωματική ισορροπία, έτοιμο για ποιοτική εκτύπωση.',
-      deliverables: [
-        'Δημιουργικό Concept & Art Direction',
-        'Σχεδιασμός Καννάβου & Τυπογραφίας',
-        'Προδιαγραφές Έντυπης Παραγωγής',
-      ],
-      servicesProvided: ['Print Design', 'Branding', 'Art Direction', 'Creative Design'],
-    },
-  },
-  {
-    id: 'nafsi-shipyard',
-    slug: 'nafsi-shipyard',
-    title: 'NAFSI Shipyard',
-    subtitle: 'Corporate web presence for heavy marine repair and shipyard enterprise',
-    category: 'web',
-    categories: ['web'],
-    categoryLabel: 'Web Design & Development',
-    client: 'NAFSI S.A. Marine Repairs',
-    location: 'Perama, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    featured: false,
-    visibility: 'draft',
-    published: false,
-    importStatus: 'manual_asset_needed',
-    sourceAttribution: 'Behance Portfolio Archive',
-    galleryImages: [],
-    overview:
-      'Corporate web design and digital service presentation for NAFSI Shipyard, an established marine repair and vessel conversion enterprise in the Perama naval industrial zone of Piraeus.',
-    clientContext:
-      'NAFSI S.A. provides heavy mechanical, hull, and ship repair services in Greece, requiring a clear digital catalog of its facilities and engineering capabilities.',
-    challenge:
-      'Structure extensive industrial and marine repair information into an accessible, authoritative corporate website.',
-    solution:
-      'Designed a straightforward corporate layout highlighting shipyard facilities, technical divisions, and direct inquiry channels.',
-    deliverables: [
-      'Corporate Website Design',
-      'Service & Facility Architecture',
-      'Responsive Layout System',
-    ],
-    technologies: ['Web Design', 'Web Development', 'Art Direction'],
-    themeColor: '#3b82f6',
-    artKey: 'nafsi',
-    el: {
-      subtitle: 'Εταιρική διαδικτυακή παρουσία για ναυπηγική και επισκευαστική επιχείρηση',
-      categoryLabel: 'Σχεδιασμός & Ανάπτυξη Ιστοσελίδας',
-      overview:
-        'Σχεδιασμός εταιρικής ιστοσελίδας και παρουσίασης υπηρεσιών για τα Ναυπηγεία Ναυσί (NAFSI S.A.) στη ναυπηγοεπισκευαστική ζώνη Περάματος.',
-      clientContext:
-        'Η NAFSI S.A. δραστηριοποιείται στις επισκευές και μετασκευές πλοίων, χρειαζόμενη μια καθαρή ψηφιακή παρουσίαση των εγκαταστάσεων και του εξοπλισμού της.',
-      creativeObjective:
-        'Η οργάνωση του τεχνικού εύρους των ναυπηγικών υπηρεσιών σε ένα εύχρηστο εταιρικό περιβάλλον.',
-      designApproach:
-        'Δημιουργήσαμε μια λιτή, επαγγελματική δομή πλοήγησης που αναδεικνύει τις τεχνικές δυνατότητες και διευκολύνει την επικοινωνία.',
-      deliverables: [
-        'Σχεδιασμός Εταιρικής Ιστοσελίδας',
-        'Δομή Παρουσίασης Εγκαταστάσεων & Υπηρεσιών',
-        'Responsive Προσαρμογή',
-      ],
-      servicesProvided: ['Web Design', 'Web Development', 'Art Direction'],
-    },
-  },
-  {
-    id: 'creative-pencil',
-    slug: 'creative-pencil',
-    title: 'Creative Pencil',
-    subtitle: 'Visual identity and logo design celebrating craft and illustration',
-    category: 'branding',
-    categories: ['branding'],
-    categoryLabel: 'Brand Identity & Graphic Design',
-    client: 'Creative Pencil',
-    location: 'Athens, Greece',
-    behanceUrl: `${BEHANCE_PROFILE_URL}`,
-    featured: false,
-    visibility: 'draft',
-    published: false,
-    importStatus: 'manual_asset_needed',
-    sourceAttribution: 'Behance Portfolio Archive',
-    galleryImages: [],
-    overview:
-      'Visual identity and logo design for Creative Pencil, combining traditional drawing craft with clean contemporary graphic design.',
-    clientContext:
-      'Developed as a distinctive creative identity centered on illustration, sketching, and visual communication.',
-    challenge:
-      'Express creativity and hand-drawn craft within a refined, scalable vector mark.',
-    solution:
-      'Constructed a balanced emblem and typographic lockup suitable for both digital profiles and printed stationery.',
-    deliverables: [
-      'Logo & Emblem Design',
-      'Typographic Pairing',
-      'Stationery & Digital Assets',
-    ],
-    technologies: ['Branding', 'Logo Design', 'Graphic Design'],
-    themeColor: '#eab308',
-    artKey: 'pencil',
-    el: {
-      subtitle: 'Οπτική ταυτότητα και σχεδιασμός λογοτύπου με έμφαση στη δημιουργικότητα',
-      categoryLabel: 'Οπτική Ταυτότητα & Γραφιστική',
-      overview:
-        'Σχεδιασμός οπτικής ταυτότητας και λογοτύπου για το Creative Pencil, συνδυάζοντας την τέχνη του σχεδίου με τη σύγχρονη γραφιστική.',
-      clientContext:
-        'Μια δημιουργική ταυτότητα με επίκεντρο την εικονογράφηση και την οπτική επικοινωνία.',
-      creativeObjective:
-        'Η απόδοση της χειροποίητης δημιουργικότητας μέσα από ένα καθαρό και ευέλικτο διανυσματικό σήμα.',
-      designApproach:
-        'Σχεδιάσαμε ένα ισορροπημένο έμβλημα και τυπογραφικό σύνολο για ψηφιακές και έντυπες εφαρμογές.',
-      deliverables: [
-        'Σχεδιασμός Λογοτύπου & Συμβόλου',
-        'Τυπογραφική Σύνθεση',
-        'Εφαρμογές Ταυτότητας',
-      ],
-      servicesProvided: ['Branding', 'Logo Design', 'Graphic Design'],
+      servicesProvided: ['React', 'TypeScript', 'Firebase', 'Express', 'Tailwind CSS', 'Σχεδιασμός Υπηρεσίας'],
     },
   },
 ];
@@ -959,10 +225,7 @@ export const SERVICES: ServiceDetail[] = [
       'Organizations, growing businesses, cultural spaces, and brands looking for a custom website or e-shop built around their actual goals.',
     ctaLabel: 'Discuss a Website Project',
     relatedProjects: [
-      { id: 'playlab', title: 'PlayLab', categoryLabel: 'Web Design' },
-      { id: 'physiathlon', title: 'Physiathlon', categoryLabel: 'Web Design' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Bilingual Web' },
-      { id: 'manolias-art', title: "Manolia's Art", categoryLabel: 'E-Commerce' },
+      { id: 'alongby', title: 'Alongby', categoryLabel: 'Web Platform' },
     ],
   },
   {
@@ -994,10 +257,7 @@ export const SERVICES: ServiceDetail[] = [
       'New ventures establishing their visual foundation and existing businesses refining how they present themselves in print and digital media.',
     ctaLabel: 'Start a Branding Conversation',
     relatedProjects: [
-      { id: 'agricare', title: 'Agricare', categoryLabel: 'Brand Identity' },
-      { id: 'konstantina-mamali', title: 'Konstantina Mamali', categoryLabel: 'Print Design' },
-      { id: 'nemep-shipyard-logo-design', title: 'NEMEP Shipyard Logo', categoryLabel: 'Logo Design' },
-      { id: 'microlab', title: 'Microlab', categoryLabel: 'Brand Concept' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Product Identity' },
     ],
   },
   {
@@ -1031,8 +291,9 @@ export const SERVICES: ServiceDetail[] = [
       'Technology companies, hardware innovators, and teams developing custom digital tools, dashboards, or web applications.',
     ctaLabel: 'Explore a Product Brief',
     relatedProjects: [
-      { id: 'adaptiveclima', title: 'adaptiveClima', categoryLabel: 'App UI/UX Concept' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Digital Platform' },
+      { id: 'yillee', title: 'Yillee', categoryLabel: 'SaaS CRM' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Map-Based App' },
+      { id: 'alongby', title: 'Alongby', categoryLabel: 'Marketplace' },
     ],
   },
   {
@@ -1067,7 +328,7 @@ export const SERVICES: ServiceDetail[] = [
       'Original game concepts, interactive brand experiences, gamified digital products, and creative technology collaborations.',
     ctaLabel: 'Discuss an Interactive Concept',
     relatedProjects: [
-      { id: 'the-lock-game', title: 'The Lock. The Game.', categoryLabel: 'Games & Interactive' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Interactive Map' },
     ],
   },
   {
@@ -1097,10 +358,7 @@ export const SERVICES: ServiceDetail[] = [
     idealFor:
       'Businesses launching a new digital presence or refining their existing content, search visibility, and marketing messaging.',
     ctaLabel: 'Discuss Strategy & Content',
-    relatedProjects: [
-      { id: 'playlab', title: 'PlayLab', categoryLabel: 'Content & Web Strategy' },
-      { id: 'emi-zaimi', title: 'Emi Zaimi', categoryLabel: 'SEO-Friendly Web' },
-    ],
+    relatedProjects: [],
   },
   {
     id: 'hosting-maintenance-support',
@@ -1130,10 +388,7 @@ export const SERVICES: ServiceDetail[] = [
     idealFor:
       'Clients seeking a single, accountable technical partner to host, maintain, and evolve their website after launch.',
     ctaLabel: 'Inquire About Hosting & Support',
-    relatedProjects: [
-      { id: 'physiathlon', title: 'Physiathlon', categoryLabel: 'Web Platform' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Corporate Web' },
-    ],
+    relatedProjects: [],
   },
 ];
 
@@ -1167,10 +422,7 @@ export const SERVICES_EL: ServiceDetail[] = [
       'Επιχειρήσεις, οργανισμούς και brands που αναζητούν μια προσεγμένη εταιρική ιστοσελίδα ή ένα αξιόπιστο ηλεκτρονικό κατάστημα.',
     ctaLabel: 'Συζητήστε για την Ιστοσελίδα σας',
     relatedProjects: [
-      { id: 'playlab', title: 'PlayLab', categoryLabel: 'Web Design' },
-      { id: 'physiathlon', title: 'Physiathlon', categoryLabel: 'Web Design' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Δίγλωσση Ιστοσελίδα' },
-      { id: 'manolias-art', title: "Manolia's Art", categoryLabel: 'E-Commerce' },
+      { id: 'alongby', title: 'Alongby', categoryLabel: 'Web Πλατφόρμα' },
     ],
   },
   {
@@ -1202,10 +454,7 @@ export const SERVICES_EL: ServiceDetail[] = [
       'Νέα εγχειρήματα που χτίζουν την εικόνα τους από την αρχή, αλλά και εδραιωμένες επιχειρήσεις που ανανεώνουν την οπτική τους παρουσία.',
     ctaLabel: 'Ξεκινήστε ένα Έργο Branding',
     relatedProjects: [
-      { id: 'agricare', title: 'Agricare', categoryLabel: 'Οπτική Ταυτότητα' },
-      { id: 'konstantina-mamali', title: 'Konstantina Mamali', categoryLabel: 'Έντυπος Σχεδιασμός' },
-      { id: 'nemep-shipyard-logo-design', title: 'NEMEP Shipyard Logo', categoryLabel: 'Σχεδιασμός Λογοτύπου' },
-      { id: 'microlab', title: 'Microlab', categoryLabel: 'Brand Concept' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Ταυτότητα Προϊόντος' },
     ],
   },
   {
@@ -1239,8 +488,9 @@ export const SERVICES_EL: ServiceDetail[] = [
       'Εταιρείες τεχνολογίας, κατασκευαστές εξοπλισμού και ομάδες που αναπτύσσουν ψηφιακά εργαλεία, dashboards ή εφαρμογές.',
     ctaLabel: 'Συζητήστε για μια Εφαρμογή',
     relatedProjects: [
-      { id: 'adaptiveclima', title: 'adaptiveClima', categoryLabel: 'App UI/UX Concept' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Ψηφιακή Πλατφόρμα' },
+      { id: 'yillee', title: 'Yillee', categoryLabel: 'SaaS CRM' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Εφαρμογή Χάρτη' },
+      { id: 'alongby', title: 'Alongby', categoryLabel: 'Marketplace' },
     ],
   },
   {
@@ -1275,7 +525,7 @@ export const SERVICES_EL: ServiceDetail[] = [
       'Πρωτότυπα concepts παιχνιδιών, διαδραστικές εμπειρίες brands, gamified ψηφιακά προϊόντα και δημιουργικά τεχνολογικά projects.',
     ctaLabel: 'Συζητήστε ένα Διαδραστικό Concept',
     relatedProjects: [
-      { id: 'the-lock-game', title: 'The Lock. The Game.', categoryLabel: 'Παιχνίδια & Interactive' },
+      { id: 'heyroq', title: 'Heyroq', categoryLabel: 'Διαδραστικός Χάρτης' },
     ],
   },
   {
@@ -1305,10 +555,7 @@ export const SERVICES_EL: ServiceDetail[] = [
     idealFor:
       'Επιχειρήσεις που λανσάρουν νέα ψηφιακή παρουσία ή επιθυμούν να βελτιώσουν το περιεχόμενο, την οργανική τους εμφάνιση και την επικοινωνία τους.',
     ctaLabel: 'Συζητήστε για Στρατηγική & Περιεχόμενο',
-    relatedProjects: [
-      { id: 'playlab', title: 'PlayLab', categoryLabel: 'Δομή Περιεχομένου' },
-      { id: 'emi-zaimi', title: 'Emi Zaimi', categoryLabel: 'SEO-Friendly Ιστοσελίδα' },
-    ],
+    relatedProjects: [],
   },
   {
     id: 'hosting-maintenance-support',
@@ -1338,10 +585,7 @@ export const SERVICES_EL: ServiceDetail[] = [
     idealFor:
       'Πελάτες που επιθυμούν έναν σταθερό, αξιόπιστο τεχνικό συνεργάτη για τη φιλοξενία, την ασφάλεια και την εξέλιξη της ιστοσελίδας τους.',
     ctaLabel: 'Ενδιαφέρομαι για Φιλοξενία & Υποστήριξη',
-    relatedProjects: [
-      { id: 'physiathlon', title: 'Physiathlon', categoryLabel: 'Web Platform' },
-      { id: 'adaptivelab', title: 'adaptiveLab', categoryLabel: 'Εταιρική Ιστοσελίδα' },
-    ],
+    relatedProjects: [],
   },
 ];
 
