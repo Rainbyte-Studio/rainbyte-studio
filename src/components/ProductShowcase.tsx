@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react';
 import { Project } from '../types/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 import { ProductDemo, hasProductDemo } from './demos/ProductDemo';
+import { DemoPlaybackButton, useDemosPaused } from './demos/demoPlayback';
 
 interface ProductShowcaseProps {
   projects: Project[];
@@ -24,6 +25,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
 }) => {
   const { language } = useLanguage();
   const reduced = Boolean(useReducedMotion());
+  const paused = useDemosPaused();
   const items = projects.filter((p) => hasProductDemo(p.artKey));
   const [index, setIndex] = useState(0);
 
@@ -35,7 +37,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
     language === 'el' && active.el ? active.el.categoryLabel : active.categoryLabel;
 
   const advance = () => {
-    if (!reduced) setIndex((i) => (i + 1) % items.length);
+    if (!reduced && !paused) setIndex((i) => (i + 1) % items.length);
   };
 
   return (
@@ -57,6 +59,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
             productKey={active.artKey as 'yillee' | 'heyroq' | 'alongby'}
             variant="hero"
             onCycle={advance}
+            showControl={false}
           />
         </div>
       </button>
@@ -76,6 +79,9 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
+          {!reduced && (
+            <DemoPlaybackButton className="pointer-events-auto" />
+          )}
           <div className="pointer-events-auto flex items-center gap-1.5">
             {items.map((item, idx) => {
               const isActive = idx === index % items.length;

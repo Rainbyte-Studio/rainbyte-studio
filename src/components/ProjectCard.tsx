@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ProjectStatusBadge } from './ProjectStatusBadge';
 import { ArrowUpRight, Eye } from 'lucide-react';
 import { Project } from '../types/portfolio';
 import { useLanguage } from '../context/LanguageContext';
@@ -152,6 +153,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             >
               {project.title}
             </button>
+            <ProjectStatusBadge project={project} className="ml-2.5 align-middle -translate-y-0.5" />
           </h3>
 
           {/* Subtitle / Overview: Manrope Regular (.type-body-sm) */}

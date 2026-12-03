@@ -5,11 +5,13 @@ import express, {
   type Request,
   type Response,
 } from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INQUIRY_RECIPIENT_EMAIL } from './src/utils/inquirySubmission.ts';
 import { processServerInquirySubmission } from './src/server/inquirySubmission.ts';
 import { loadInquiryDelivery, type InquiryDelivery } from './src/server/inquiryDelivery.ts';
+import { getLegacyRedirect, getRouteMeta, renderHeadForRoute } from './src/seo/routeMeta.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -134,6 +136,17 @@ export async function createAppServer(options?: {
     });
   });
 
+  // Retired portfolio URLs move permanently to the Work page.
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const target = getLegacyRedirect(req.path);
+    if (target) {
+      res.redirect(301, target);
+      return;
+    }
+    next();
+  });
+
   if (mountViteInDev) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -143,9 +156,20 @@ export async function createAppServer(options?: {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    // `index: false` so "/" also goes through the route-aware HTML below.
+    app.use(express.static(distPath, { index: false }));
+    let indexTemplate: string | null = null;
+    app.get('*', (req: Request, res: Response) => {
+      try {
+        indexTemplate ??= fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+        // Crawlers and link previews do not run JavaScript, so route metadata
+        // (title, description, canonical, Open Graph, JSON-LD) is injected here.
+        const html = renderHeadForRoute(indexTemplate, getRouteMeta(req.path));
+        res.setHeader('Cache-Control', 'no-cache');
+        res.type('html').send(html);
+      } catch {
+        res.sendFile(path.join(distPath, 'index.html'));
+      }
     });
   }
 

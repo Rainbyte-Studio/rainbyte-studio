@@ -110,6 +110,7 @@ export const PROJECTS: Project[] = [
     themeColor: '#E87924',
     artKey: 'heyroq',
     mediaKind: 'live-demo',
+    status: 'beta',
     el: {
       subtitle: 'Κοινωνική ανακάλυψη τόπων και κρυμμένων θησαυρών πάνω στον χάρτη',
       categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',

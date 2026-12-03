@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ProjectStatusBadge } from './ProjectStatusBadge';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -168,6 +169,7 @@ export const ProjectQuickViewModal: React.FC<ProjectQuickViewModalProps> = ({
 
             <h2 className="type-h2 text-[#17181B] dark:text-[#F5F5F7] mb-2">
               {project.title}
+              <ProjectStatusBadge project={project} className="ml-3 align-middle -translate-y-1" />
             </h2>
 
             <p className="type-body text-[#17181B] dark:text-[#F5F5F7] font-medium mb-3">

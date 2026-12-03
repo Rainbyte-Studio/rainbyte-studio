@@ -48,6 +48,15 @@ import {
 import { isValidWebhookDestinationUrl } from '../server/inquiryDelivery.ts';
 import { processServerInquirySubmission, resetInquiryServerStoresForTesting } from '../server/inquirySubmission.ts';
 import { createAppServer } from '../../server';
+import {
+  RETIRED_PROJECT_SLUGS,
+  buildSitemapXml,
+  getLegacyRedirect,
+  getRouteMeta,
+  getSitemapPaths,
+  renderHeadForRoute,
+} from '../seo/routeMeta.ts';
+import { PRODUCT_COPY } from '../data/productCopy.ts';
 
 function runPortfolioExplorerTests() {
   // Synthetic draft record. The public catalog currently holds no drafts, so
@@ -915,6 +924,109 @@ async function runInquiryAndFinderTests() {
   );
 }
 
+
+async function runSeoAndProductFeatureTests() {
+  const root = process.cwd();
+  const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
+
+  // S1. Route metadata
+  const home = getRouteMeta('/');
+  assert.equal(home.canonical, 'https://rainbyte.studio');
+  assert.equal(home.image, 'https://rainbyte.studio/og/rainbyte-studio.png');
+  for (const project of PUBLISHED_PROJECTS) {
+    const meta = getRouteMeta(`/project/${project.slug}`);
+    assert.equal(meta.canonical, `https://rainbyte.studio/project/${project.slug}`);
+    assert.ok(meta.title.startsWith(project.title));
+    assert.equal(meta.image, `https://rainbyte.studio/og/${project.artKey}.png`);
+    assert.ok(meta.description.length <= 160, `${project.id} description must fit 160 chars`);
+    assert.ok(meta.jsonLd?.some((b) => b['@type'] === 'WebApplication'));
+    const el = getRouteMeta(`/project/${project.slug}`, 'el');
+    assert.ok(el.title.includes(project.el!.subtitle), 'Greek project title must use Greek subtitle');
+    assert.ok(fs.existsSync(path.join(root, 'public/og', `${project.artKey}.png`)));
+  }
+  assert.ok(fs.existsSync(path.join(root, 'public/og/rainbyte-studio.png')));
+  assert.equal(getRouteMeta('/project/unknown').canonical, 'https://rainbyte.studio/work');
+  assert.equal(getRouteMeta('/project/%E0%A4%A').canonical, 'https://rainbyte.studio/work');
+  assert.equal(getRouteMeta('/services/').canonical, 'https://rainbyte.studio/services');
+
+  // S2. Legacy redirects
+  assert.equal(getLegacyRedirect('/project/playlab'), '/work');
+  assert.equal(getLegacyRedirect('/work/AGRICARE'), '/work');
+  assert.equal(getLegacyRedirect('/project/yillee'), null);
+  assert.equal(getLegacyRedirect('/project/%E0%A4%A'), null);
+  for (const pub of PUBLISHED_PROJECTS) {
+    assert.ok(!RETIRED_PROJECT_SLUGS.includes(pub.slug), `${pub.slug} must not be retired`);
+  }
+
+  // S3. HTML head injection is complete and escaped
+  const template = read('index.html');
+  const injected = renderHeadForRoute(template, getRouteMeta('/project/heyroq'));
+  assert.ok(injected.includes('<link rel="canonical" href="https://rainbyte.studio/project/heyroq"'));
+  assert.ok(injected.includes('property="og:image" content="https://rainbyte.studio/og/heyroq.png"'));
+  assert.equal((injected.match(/property="og:image"/g) || []).length, 1);
+  assert.equal((injected.match(/<title>/g) || []).length, 1);
+  assert.ok(injected.includes('data-route-jsonld'));
+  const hostile = renderHeadForRoute(template, {
+    ...getRouteMeta('/'),
+    title: '"><script>alert(1)</script>',
+    jsonLd: [{ name: '</script><script>alert(1)</script>' }],
+  });
+  assert.ok(!hostile.includes('<script>alert(1)</script>'), 'Injected values must be escaped');
+  const twice = renderHeadForRoute(injected, getRouteMeta('/work'));
+  assert.equal((twice.match(/property="og:image"/g) || []).length, 1, 'Re-rendering must not duplicate tags');
+
+  // S4. robots.txt and sitemap.xml
+  const robots = read('public/robots.txt');
+  assert.ok(robots.includes('Sitemap: https://rainbyte.studio/sitemap.xml'));
+  assert.ok(robots.includes('Disallow: /api/'));
+  const sitemap = read('public/sitemap.xml');
+  const lastmod = sitemap.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || '';
+  assert.equal(
+    sitemap,
+    buildSitemapXml(lastmod),
+    'public/sitemap.xml is out of date: run `npm run seo:sitemap`'
+  );
+  for (const p of getSitemapPaths()) assert.ok(sitemap.includes(`https://rainbyte.studio${p === '/' ? '/' : p}<`));
+
+  // S5. Server redirects retired URLs (no build needed)
+  const app = await createAppServer({ isProduction: true, mountViteInDev: false });
+  const server = app.listen(0);
+  try {
+    const { port } = server.address() as { port: number };
+    const res = await fetch(`http://127.0.0.1:${port}/project/playlab`, { redirect: 'manual' });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), '/work');
+    const post = await fetch(`http://127.0.0.1:${port}/api/inquiries/status`);
+    assert.equal(post.status, 200, 'API must stay unaffected by redirects');
+  } finally {
+    server.close();
+  }
+
+  // S6. Product features
+  const heyroq = PUBLISHED_PROJECTS.find((p) => p.id === 'heyroq')!;
+  assert.equal(heyroq.status, 'beta');
+  for (const id of ['yillee', 'alongby']) {
+    assert.equal(PUBLISHED_PROJECTS.find((p) => p.id === id)!.status, undefined, `${id} status is unconfirmed`);
+  }
+  for (const lang of ['en', 'el'] as const) {
+    const copy = PRODUCT_COPY[lang];
+    for (const key of ['live', 'beta', 'in-development'] as const) assert.ok(copy.status[key]);
+    assert.ok(copy.requestDemo && copy.joinBeta && copy.viewScreenshots);
+  }
+  const playback = read('src/components/demos/demoPlayback.tsx');
+  assert.ok(playback.includes('aria-pressed') && playback.includes('Παύση'), 'Pause control must be accessible and bilingual');
+  assert.ok(read('src/components/ProductShowcase.tsx').includes('DemoPlaybackButton'));
+  assert.ok(read('src/components/demos/ProductDemo.tsx').includes('!paused'), 'Demos must stop when paused');
+  assert.ok(read('src/types/inquiry.ts').includes('prefillDescription'));
+  assert.ok(
+    !read('src/types/inquiry.ts').match(/'request-demo'|'join-beta'/),
+    'Demo CTA must reuse existing inquiry sources (CRM contract unchanged)'
+  );
+
+  console.log('All SEO, redirect, pause-control and product feature tests passed (6 suites).');
+}
+
 runPortfolioExplorerTests();
-runInquiryAndFinderTests();
+await runInquiryAndFinderTests();
+await runSeoAndProductFeatureTests();
 
