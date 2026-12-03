@@ -1003,10 +1003,9 @@ async function runSeoAndProductFeatureTests() {
   }
 
   // S6. Product features
-  const heyroq = PUBLISHED_PROJECTS.find((p) => p.id === 'heyroq')!;
-  assert.equal(heyroq.status, 'beta');
-  for (const id of ['yillee', 'alongby']) {
-    assert.equal(PUBLISHED_PROJECTS.find((p) => p.id === id)!.status, undefined, `${id} status is unconfirmed`);
+  // Owner confirmed 2026-12-03: all three products are in beta.
+  for (const pub of PUBLISHED_PROJECTS) {
+    assert.equal(pub.status, 'beta', `${pub.id} must be marked beta`);
   }
   for (const lang of ['en', 'el'] as const) {
     const copy = PRODUCT_COPY[lang];
