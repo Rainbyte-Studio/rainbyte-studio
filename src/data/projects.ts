@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
     location: 'Athens, Greece',
     behanceUrl: '',
     projectUrl: 'https://yillee.com',
-    betaSignupUrl: 'https://yillee.com/#early-access',
+    betaSignupUrl: 'https://app.yillee.com',
     featured: true,
     visibility: 'published',
     published: true,

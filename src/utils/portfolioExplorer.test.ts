@@ -1026,7 +1026,7 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(!read('src/types/inquiry.ts').includes('prefillDescription'));
   // Owner confirmed 2026-12-03: every product's own site takes beta sign-ups.
   const expectedBetaUrls: Record<string, string> = {
-    yillee: 'https://yillee.com/#early-access',
+    yillee: 'https://app.yillee.com',
     heyroq: 'https://heyroq.com',
     alongby: 'https://alongby.com',
   };
