@@ -1006,6 +1006,9 @@ async function runSeoAndProductFeatureTests() {
   // Owner confirmed 2026-12-03: all three products are in beta.
   for (const pub of PUBLISHED_PROJECTS) {
     assert.equal(pub.status, 'beta', `${pub.id} must be marked beta`);
+    assert.equal(pub.projectUrl, `https://${pub.id}.com`, `${pub.id} public URL`);
+    const app = getRouteMeta(`/project/${pub.slug}`).jsonLd?.find((b) => b['@type'] === 'WebApplication');
+    assert.equal(app?.url, pub.projectUrl, `${pub.id} JSON-LD must link the product`);
   }
   for (const lang of ['en', 'el'] as const) {
     const copy = PRODUCT_COPY[lang];
