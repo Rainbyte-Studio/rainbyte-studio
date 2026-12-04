@@ -1165,7 +1165,20 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(!read('src/views/ContactView.tsx').includes('14:45'), 'Contact clock must not hardcode a time');
   assert.ok(!read('src/data/content.ts').includes('EET / UTC+2'), 'Timezone copy must mention summer time');
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (9 suites).');
+  // S10. Footer products column (2026-12-04)
+  for (const lang of ['en', 'el'] as const) {
+    assert.ok(SITE_CONTENT[lang].footer.productsTitle.trim(), `${lang} footer products title`);
+  }
+  const footerSource = read('src/components/Footer.tsx');
+  assert.ok(footerSource.includes('PUBLISHED_PROJECTS.filter((p) => p.projectUrl)'), 'Footer lists only published products with a site');
+  assert.ok(footerSource.includes('target="_blank"') && footerSource.includes('noopener noreferrer'));
+  assert.ok(footerSource.includes('productCopy.opensProductSite'), 'External product links need the new-tab note');
+  assert.ok(!/app\.yillee\.com/.test(footerSource), 'Footer links the public product sites, not the app login');
+  for (const pub of PUBLISHED_PROJECTS) {
+    assert.ok(pub.projectUrl?.startsWith('https://'), `${pub.id} needs an https public site for the footer`);
+  }
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (10 suites).');
 }
 
 runPortfolioExplorerTests();

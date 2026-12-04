@@ -280,6 +280,8 @@ export interface SiteContent {
     studioBio: string;
     availabilityNote: string;
     navTitle: string;
+    /** Footer column with external links to the studio's own products. */
+    productsTitle: string;
     inquiriesTitle: string;
     generalEmailLabel: string;
     supportEmailLabel: string;
@@ -740,6 +742,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         'An independent creative & digital studio building brands, websites, applications, games and interactive experiences.',
       availabilityNote: 'Athens, Greece · Available for select projects & ongoing partnerships',
       navTitle: 'Explore',
+      productsTitle: 'Our products',
       inquiriesTitle: 'Connect',
       generalEmailLabel: 'General Inquiries',
       supportEmailLabel: 'Customer & Technical Support',
@@ -1198,6 +1201,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         'Ένα ανεξάρτητο δημιουργικό & ψηφιακό studio που δημιουργεί brands, ιστοσελίδες, εφαρμογές, παιχνίδια και διαδραστικές εμπειρίες.',
       availabilityNote: 'Αθήνα, Ελλάδα · Διαθέσιμοι για επιλεγμένα έργα & μακροχρόνιες συνεργασίες',
       navTitle: 'Πλοήγηση',
+      productsTitle: 'Τα προϊόντα μας',
       inquiriesTitle: 'Επικοινωνία',
       generalEmailLabel: 'Γενική Επικοινωνία',
       supportEmailLabel: 'Τεχνική Υποστήριξη',
