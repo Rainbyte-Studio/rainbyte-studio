@@ -725,7 +725,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'For existing client support, website maintenance requests, and technical assistance.',
         locationEyebrow: 'Studio Base',
         locationTitle: 'Athens, Greece',
-        locationTimezone: 'Monday – Friday · Eastern European Time (EET / UTC+2)',
+        locationTimezone: 'Monday – Friday · Athens time (UTC+2, UTC+3 in summer)',
         locationBody:
           'Collaborating with clients across Greece and internationally through direct remote sessions and scheduled consultations.',
         athensTimeFallback: 'ATHENS TIME',
@@ -744,7 +744,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       generalEmailLabel: 'General Inquiries',
       supportEmailLabel: 'Customer & Technical Support',
       behanceLinkLabel: 'Behance Portfolio',
-      locationNote: 'Athens, Greece (EET / UTC+2)',
+      locationNote: 'Athens, Greece (UTC+2, UTC+3 in summer)',
       rightsReserved: 'Rainbyte Studio. All rights reserved.',
     },
     orb: {
@@ -1183,7 +1183,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
           'Για υποστήριξη υφιστάμενων πελατών, αιτήματα συντήρησης ιστοσελίδων και τεχνική βοήθεια.',
         locationEyebrow: 'Έδρα Studio',
         locationTitle: 'Αθήνα, Ελλάδα',
-        locationTimezone: 'Δευτέρα – Παρασκευή · Ώρα Ελλάδας (EET / UTC+2)',
+        locationTimezone: 'Δευτέρα – Παρασκευή · Ώρα Ελλάδας (UTC+2, UTC+3 το καλοκαίρι)',
         locationBody:
           'Συνεργαζόμαστε με επιχειρήσεις σε όλη την Ελλάδα και το εξωτερικό μέσω απευθείας συναντήσεων και βιντεοκλήσεων.',
         athensTimeFallback: 'ΩΡΑ ΑΘΗΝΑΣ',
@@ -1202,7 +1202,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       generalEmailLabel: 'Γενική Επικοινωνία',
       supportEmailLabel: 'Τεχνική Υποστήριξη',
       behanceLinkLabel: 'Χαρτοφυλάκιο Behance',
-      locationNote: 'Αθήνα, Ελλάδα (EET / UTC+2)',
+      locationNote: 'Αθήνα, Ελλάδα (UTC+2, UTC+3 το καλοκαίρι)',
       rightsReserved: 'Rainbyte Studio. Με επιφύλαξη παντός δικαιώματος.',
     },
     orb: {

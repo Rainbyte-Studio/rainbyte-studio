@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatAthensTime } from '../utils/athensTime';
 import {
   Mail,
   MapPin,
@@ -45,18 +46,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
   const [athensTime, setAthensTime] = useState('');
   useEffect(() => {
     const updateTime = () => {
-      try {
-        const timeStr = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Europe/Athens',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        }).format(new Date());
-        setAthensTime(timeStr);
-      } catch {
-        setAthensTime('14:45 EET');
-      }
+      setAthensTime(formatAthensTime());
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);

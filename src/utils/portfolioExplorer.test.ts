@@ -58,6 +58,7 @@ import {
   renderHeadForRoute,
 } from '../seo/routeMeta.ts';
 import { PRODUCT_COPY } from '../data/productCopy.ts';
+import { formatAthensTime, formatAthensTimeManually, getAthensUtcOffsetHours } from './athensTime.ts';
 
 function runPortfolioExplorerTests() {
   // Synthetic draft record. The public catalog currently holds no drafts, so
@@ -1145,7 +1146,26 @@ async function runSeoAndProductFeatureTests() {
   }
   assert.ok(read('src/views/ProjectDetailView.tsx').includes('caseStudy.studioUse'));
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (8 suites).');
+  // S9. Contact clock: no hardcoded fallback; EET/EEST boundaries (2026-12-04)
+  const athensCases: [string, 2 | 3, string][] = [
+    ['2026-12-04T19:18:05Z', 2, '21:18:05'],
+    ['2026-03-29T00:59:59Z', 2, '02:59:59'],
+    ['2026-03-29T01:00:00Z', 3, '04:00:00'],
+    ['2026-07-15T12:00:00Z', 3, '15:00:00'],
+    ['2026-10-25T00:59:59Z', 3, '03:59:59'],
+    ['2026-10-25T01:00:00Z', 2, '03:00:00'],
+    ['2027-03-28T01:00:00Z', 3, '04:00:00'],
+  ];
+  for (const [iso, offset, expected] of athensCases) {
+    const d = new Date(iso);
+    assert.equal(getAthensUtcOffsetHours(d), offset, `Athens offset at ${iso}`);
+    assert.equal(formatAthensTimeManually(d), expected, `Manual Athens time at ${iso}`);
+    assert.equal(formatAthensTime(d), expected, `Intl Athens time at ${iso}`);
+  }
+  assert.ok(!read('src/views/ContactView.tsx').includes('14:45'), 'Contact clock must not hardcode a time');
+  assert.ok(!read('src/data/content.ts').includes('EET / UTC+2'), 'Timezone copy must mention summer time');
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (9 suites).');
 }
 
 runPortfolioExplorerTests();
