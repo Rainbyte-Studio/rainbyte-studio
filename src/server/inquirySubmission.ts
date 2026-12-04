@@ -72,10 +72,10 @@ export async function processServerInquirySubmission(
   nowMs = Date.now(),
 ): Promise<{ httpStatus: number; retryAfterSeconds?: number; body: InquirySubmissionResponse }> {
   const error = (httpStatus: number, deliveryStatus: InquirySubmissionResponse['deliveryStatus'],
-    message: string, errors?: Record<string, string>, retryAfterSeconds?: number) => ({
+    message: string, errors?: Record<string, string>, retryAfterSeconds?: number, fallbackMailtoUrl?: string) => ({
     httpStatus, retryAfterSeconds,
     body: { ok: false, delivered: false, deliveryStatus, inquiryId: '', recipientEmail: INQUIRY_RECIPIENT_EMAIL,
-      message, ...(errors && { errors }) },
+      message, ...(errors && { errors }), ...(fallbackMailtoUrl && { fallbackMailtoUrl }) },
   });
 
   if (Buffer.byteLength(JSON.stringify(rawBody ?? {})) > 24 * 1024) {
@@ -117,7 +117,10 @@ export async function processServerInquirySubmission(
       record.deliveryStatus = deliveryStatus;
     } catch {
       console.error(JSON.stringify({ event: 'inquiry_persistence_unavailable' }));
-      return error(503, 'failed', 'We could not confirm receipt. Please retry this inquiry.');
+      // Receipt is unknown: the visitor may retry with the same key, or send the
+      // inquiry by email so it is never left without a way through.
+      return error(503, 'failed', 'We could not confirm receipt. Please retry this inquiry or send it by email.',
+        undefined, undefined, buildInquiryMailtoFallback(record));
     }
   }
 
@@ -125,7 +128,7 @@ export async function processServerInquirySubmission(
   const status = {
     delivered: { httpStatus: 200, message: 'Thanks for reaching out. Your project inquiry has been received.' },
     queued: { httpStatus: 202, message: 'Your inquiry was saved and is queued for delivery to our team.' },
-    failed: { httpStatus: 502, message: 'We saved your inquiry, but delivery could not be confirmed. Contact the studio with reference ' + inquiryId + '.' },
+    failed: { httpStatus: 502, message: 'We saved your inquiry, but delivery could not be confirmed. Please also send it by email with reference ' + inquiryId + '.' },
     unconfigured: { httpStatus: 200, message: 'Online delivery is unavailable. Use the email action below to send your inquiry.' },
   } as const;
   const { httpStatus, message } = status[deliveryStatus];
@@ -135,7 +138,9 @@ export async function processServerInquirySubmission(
       ok: deliveryStatus !== 'failed',
       delivered: deliveryStatus === 'delivered',
       deliveryStatus, inquiryId, createdAt, recipientEmail: INQUIRY_RECIPIENT_EMAIL, message, record,
-      ...(deliveryStatus === 'unconfigured' && { fallbackMailtoUrl: buildInquiryMailtoFallback(record) }),
+      // Email fallback whenever the studio has not confirmed receipt by itself.
+      ...((deliveryStatus === 'unconfigured' || deliveryStatus === 'failed') &&
+        { fallbackMailtoUrl: buildInquiryMailtoFallback(record) }),
     },
   };
 }
