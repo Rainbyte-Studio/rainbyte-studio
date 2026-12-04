@@ -213,6 +213,7 @@ export const getRouteMeta = (pathname: string, fallbackLanguage: Language = 'en'
   if (path === '/services') return page('services', '/services');
   if (path === '/studio') return page('studio', '/studio');
   if (path === '/contact') return page('contact', '/contact');
+  if (path === '/privacy') return page('privacy', '/privacy');
   return page('home', '/');
 };
 
@@ -223,6 +224,7 @@ export const getSitemapRoutes = (): string[] => [
   '/services',
   '/studio',
   '/contact',
+  '/privacy',
   ...PUBLISHED_PROJECTS.map((p) => `/project/${p.slug}`),
 ];
 

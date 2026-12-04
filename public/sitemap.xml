@@ -36,6 +36,13 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://rainbyte.studio/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/privacy" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
     <loc>https://rainbyte.studio/project/yillee</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/yillee" />
     <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/yillee" />
@@ -89,6 +96,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/contact" />
     <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/contact" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/privacy" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/privacy" />
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>

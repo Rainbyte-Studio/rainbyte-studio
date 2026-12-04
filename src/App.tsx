@@ -19,6 +19,7 @@ const loadServicesView = () =>
 const loadStudioView = () => import('./views/StudioView').then((m) => ({ default: m.StudioView }));
 const loadContactView = () =>
   import('./views/ContactView').then((m) => ({ default: m.ContactView }));
+const loadPrivacyView = () => import('./views/PrivacyView').then((m) => ({ default: m.PrivacyView }));
 const loadProjectDetailView = () =>
   import('./views/ProjectDetailView').then((m) => ({ default: m.ProjectDetailView }));
 
@@ -27,6 +28,7 @@ const ServicesView = lazy(loadServicesView);
 const StudioView = lazy(loadStudioView);
 const ContactView = lazy(loadContactView);
 const ProjectDetailView = lazy(loadProjectDetailView);
+const PrivacyView = lazy(loadPrivacyView);
 
 const prefetchRouteViews = () => {
   [loadWorkView, loadProjectDetailView, loadServicesView, loadStudioView, loadContactView].forEach(
@@ -403,6 +405,7 @@ const AppShell: React.FC = () => {
             onNavigate={handleNavigate}
           />
         )}
+        {currentView === 'privacy' && <PrivacyView />}
         {currentView === 'project' && (
           <ProjectDetailView
             projectId={activeProjectId}
@@ -422,7 +425,7 @@ const AppShell: React.FC = () => {
       {/* Signature Floating Liquid Glass Action Orb */}
       <RainbyteOrb currentView={currentView} onNavigate={handleNavigate} />
 
-      <ConsentBanner />
+      <ConsentBanner onNavigate={handleNavigate} />
     </div>
   );
 };

@@ -199,6 +199,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span>© {currentYear} {copy.rightsReserved}</span>
             <button
               type="button"
+              onClick={() => onNavigate('privacy')}
+              className="underline underline-offset-4 decoration-1 hover:text-[#0066DD] dark:hover:text-[#64AAFF] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            >
+              {copy.privacyLink}
+            </button>
+            <button
+              type="button"
               onClick={openConsentSettings}
               className="underline underline-offset-4 decoration-1 hover:text-[#0066DD] dark:hover:text-[#64AAFF] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
             >

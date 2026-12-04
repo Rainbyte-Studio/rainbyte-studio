@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { localizePath } from '../seo/locale';
 import {
   AlertCircle,
   ArrowLeft,
@@ -1472,7 +1473,16 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                 <span className="type-body-sm text-[#17181B] dark:text-[#F5F5F7]">
                   {language === 'el'
                     ? `Συμφωνώ με την επεξεργασία των στοιχείων μου από τη Rainbyte Studio αποκλειστικά για την αξιολόγηση και απάντηση στο αίτημα έργου μου (${CONTACT_EMAILS.general}). *`
-                    : `I consent to Rainbyte Studio processing my submitted details solely to review and respond to this project inquiry (${CONTACT_EMAILS.general}). *`}
+                    : `I consent to Rainbyte Studio processing my submitted details solely to review and respond to this project inquiry (${CONTACT_EMAILS.general}). *`}{' '}
+                  <a
+                    href={localizePath('/privacy', language)}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline underline-offset-4 decoration-1 text-[#0066DD] dark:text-[#64AAFF]"
+                  >
+                    {language === 'el' ? 'Πολιτική απορρήτου' : 'Privacy policy'}
+                    <span className="sr-only">{language === 'el' ? ' (ανοίγει σε νέα καρτέλα)' : ' (opens in a new tab)'}</span>
+                  </a>
                 </span>
               </label>
 
