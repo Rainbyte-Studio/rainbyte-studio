@@ -53,7 +53,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
         id: 'who-we-are',
         heading: 'Who we are',
         paragraphs: [
-          'Rainbyte Studio is an independent creative and digital studio run by Nikos Kalogerogiannis in Athens, Greece. We are responsible (the "controller") for the personal data described here.',
+          'Rainbyte Studio (distinctive title RAINBYTE) is the sole proprietorship of Nikolaos Kalogerogiannis (registered name: KALOGEROGIANNIS NIKOLAOS TOU DIMITRIOU), General Commercial Registry (GEMI) no. 153732409000, Tax ID (AFM) 137914552, registered seat: 101 Fleming Street, Perama, Piraeus 18863, Greece. We are responsible (the "controller") for the personal data described here.',
           'For any privacy question or request, email hello@rainbyte.studio.',
         ],
       },
@@ -156,7 +156,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
         id: 'who-we-are',
         heading: 'Ποιοι είμαστε',
         paragraphs: [
-          'Η Rainbyte Studio είναι ανεξάρτητο δημιουργικό και ψηφιακό studio με έδρα την Αθήνα, το οποίο διευθύνει ο Νίκος Καλογερογιάννης. Είμαστε υπεύθυνοι επεξεργασίας για τα προσωπικά δεδομένα που περιγράφονται εδώ.',
+          'Η Rainbyte Studio (διακριτικός τίτλος RAINBYTE) είναι ατομική επιχείρηση του Νικολάου Καλογερογιάννη (επωνυμία: ΚΑΛΟΓΕΡΟΓΙΑΝΝΗΣ ΝΙΚΟΛΑΟΣ ΤΟΥ ΔΗΜΗΤΡΙΟΥ), με αριθμό ΓΕΜΗ 153732409000, ΑΦΜ 137914552 και έδρα Φλέμινγκ 101, Πέραμα, Πειραιάς 18863. Είμαστε υπεύθυνοι επεξεργασίας για τα προσωπικά δεδομένα που περιγράφονται εδώ.',
           'Για οποιαδήποτε ερώτηση ή αίτημα σχετικά με το απόρρητο, γράψτε μας στο hello@rainbyte.studio.',
         ],
       },

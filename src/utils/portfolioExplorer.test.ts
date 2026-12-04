@@ -1317,6 +1317,11 @@ async function runSeoAndProductFeatureTests() {
     assert.ok(text.includes('14'), `${lang} policy states analytics retention`);
     assert.ok(SITE_CONTENT[lang].footer.privacyLink && CONSENT_COPY[lang].policyLink);
   }
+  for (const lang of ['en', 'el'] as const) {
+    const who = PRIVACY_COPY[lang].sections[0].paragraphs[0];
+    assert.ok(who.includes('153732409000') && who.includes('137914552') && who.includes('18863'), `${lang} controller details from GEMI`);
+  }
+  assert.ok(read('src/components/Footer.tsx').includes('BUSINESS_REGISTRY.gemiNumber'), 'Footer shows the GEMI number');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(read('index.html')), 'Fonts must be self-hosted');
   assert.ok(read('src/main.tsx').includes("@fontsource/manrope/400.css"));
   assert.ok(read('src/components/Footer.tsx').includes("onNavigate('privacy')"));
