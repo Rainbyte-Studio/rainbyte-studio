@@ -70,7 +70,30 @@ export interface RouteMeta {
   language: Language;
   /** Absolute URLs of every language version, for hreflang. */
   alternates: Record<Language, string>;
+  /** Not-found pages: `noindex`, no hreflang. */
+  noindex?: boolean;
 }
+
+const KNOWN_PAGES = new Set(['/', '/home', '/work', '/services', '/studio', '/contact', '/privacy']);
+
+/**
+ * HTTP status for a page URL: 200 for known pages and published projects,
+ * 404 otherwise (unknown paths and unknown or unpublished project slugs).
+ * Retired portfolio slugs are redirected before this is used.
+ */
+export const getRouteStatus = (pathname: string): 200 | 404 => {
+  const path = splitLocalePath((pathname || '/').split(/[?#]/)[0]).path.replace(/\/+$/, '') || '/';
+  if (KNOWN_PAGES.has(path)) return 200;
+  const projectMatch = path.match(PROJECT_ROUTE);
+  if (projectMatch) {
+    try {
+      if (findProject(decodeURIComponent(projectMatch[1]))) return 200;
+    } catch {
+      return 404;
+    }
+  }
+  return 404;
+};
 
 const absolute = (pathOrUrl: string) =>
   /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_ORIGIN}${pathOrUrl}`;
@@ -195,6 +218,8 @@ export const getRouteMeta = (pathname: string, fallbackLanguage: Language = 'en'
 
   if (projectMatch || path === '/work') {
     const meta = page('work', '/work');
+    // Unknown project: the Work page is shown, but the URL answers 404.
+    if (projectMatch) meta.noindex = true;
     meta.jsonLd = [
       {
         '@context': 'https://schema.org',
@@ -214,7 +239,10 @@ export const getRouteMeta = (pathname: string, fallbackLanguage: Language = 'en'
   if (path === '/studio') return page('studio', '/studio');
   if (path === '/contact') return page('contact', '/contact');
   if (path === '/privacy') return page('privacy', '/privacy');
-  return page('home', '/');
+  if (path === '/' || path === '/home') return page('home', '/');
+  const notFound = page('notFound', '/');
+  notFound.noindex = true;
+  return notFound;
 };
 
 /** Public, indexable routes (unprefixed); each exists in English and Greek. */
@@ -307,10 +335,15 @@ export const renderHeadForRoute = (template: string, meta: RouteMeta): string =>
     .replace(/\s*<meta\s+property="og:locale(?::alternate)?"[^>]*>/g, '');
 
   const otherLanguage: Language = meta.language === 'el' ? 'en' : 'el';
+  html = html.replace(/\s*<meta\s+name="robots"[^>]*>/g, '');
   const extra = [
-    `<link rel="alternate" hreflang="en" href="${escapeHtml(meta.alternates.en)}" />`,
-    `<link rel="alternate" hreflang="el" href="${escapeHtml(meta.alternates.el)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.alternates.en)}" />`,
+    ...(meta.noindex
+      ? ['<meta name="robots" content="noindex" />']
+      : [
+          `<link rel="alternate" hreflang="en" href="${escapeHtml(meta.alternates.en)}" />`,
+          `<link rel="alternate" hreflang="el" href="${escapeHtml(meta.alternates.el)}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.alternates.en)}" />`,
+        ]),
     `<meta property="og:locale" content="${OG_LOCALE[meta.language]}" />`,
     `<meta property="og:locale:alternate" content="${OG_LOCALE[otherLanguage]}" />`,
     `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,

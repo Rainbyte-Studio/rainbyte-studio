@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { INQUIRY_RECIPIENT_EMAIL } from './src/utils/inquirySubmission.ts';
 import { processServerInquirySubmission } from './src/server/inquirySubmission.ts';
 import { loadInquiryDelivery, type InquiryDelivery } from './src/server/inquiryDelivery.ts';
-import { getLegacyRedirect, getRouteMeta, renderHeadForRoute } from './src/seo/routeMeta.ts';
+import { getLegacyRedirect, getRouteMeta, getRouteStatus, renderHeadForRoute } from './src/seo/routeMeta.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,6 +20,8 @@ export async function createAppServer(options?: {
   isProduction?: boolean;
   mountViteInDev?: boolean;
   inquiryDelivery?: InquiryDelivery;
+  /** Built client directory (tests point this at a fixture). */
+  distPath?: string;
 }) {
   const isProduction =
     options?.isProduction ?? process.env.NODE_ENV === 'production';
@@ -32,6 +34,34 @@ export async function createAppServer(options?: {
   if (!Number.isSafeInteger(proxyHops) || proxyHops < 0) throw new Error('Invalid inquiry proxy hop count.');
   app.set('trust proxy', proxyHops);
 
+  // Security headers on every production response. The CSP is report-only
+  // while it is tuned; frame-ancestors is enforced. Extra framing origins can
+  // be allowed with FRAME_ANCESTORS (space-separated), like Yillee.
+  if (isProduction) {
+    const frameAncestors = ["'self'", ...(process.env.FRAME_ANCESTORS || '').split(/\s+/).filter(Boolean)].join(' ');
+    const reportOnlyCsp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
+      "font-src 'self' data:",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      'report-uri /api/csp-report',
+    ].join('; ');
+    app.use((_req: Request, res: Response, next: NextFunction) => {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()');
+      res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
+      res.setHeader('Content-Security-Policy-Report-Only', reportOnlyCsp);
+      next();
+    });
+  }
+
   // Apply strict no-store and nosniff headers to all /api/* routes
   app.use('/api', (_req: Request, res: Response, next: NextFunction) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -39,6 +69,29 @@ export async function createAppServer(options?: {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
   });
+
+  // CSP violation reports: logged without personal data (directive and blocked origin only).
+  app.post(
+    '/api/csp-report',
+    express.json({ limit: '8kb', type: ['application/csp-report', 'application/json', 'application/reports+json'] }),
+    (req: Request, res: Response) => {
+      const body = req.body as Record<string, unknown> | unknown[] | undefined;
+      const report = (Array.isArray(body) ? (body[0] as Record<string, unknown>)?.body : (body as Record<string, unknown>)?.['csp-report'] ?? body) as Record<string, unknown> | undefined;
+      const blocked = String(report?.['blocked-uri'] ?? report?.blockedURL ?? '');
+      let blockedOrigin = blocked;
+      try {
+        blockedOrigin = /^https?:/.test(blocked) ? new URL(blocked).origin : blocked.slice(0, 20);
+      } catch {
+        blockedOrigin = 'unparsable';
+      }
+      console.warn(JSON.stringify({
+        event: 'csp_violation',
+        directive: String(report?.['effective-directive'] ?? report?.effectiveDirective ?? '').slice(0, 60),
+        blocked: blockedOrigin,
+      }));
+      res.sendStatus(204);
+    }
+  );
 
   // Strict JSON body limit to prevent oversized payload abuse
   app.use('/api', express.json({ limit: '32kb' }));
@@ -155,7 +208,7 @@ export async function createAppServer(options?: {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(__dirname, 'dist');
+    const distPath = options?.distPath ?? path.join(__dirname, 'dist');
     // `index: false` so "/" also goes through the route-aware HTML below.
     app.use(express.static(distPath, { index: false }));
     let indexTemplate: string | null = null;
@@ -166,7 +219,8 @@ export async function createAppServer(options?: {
         // (title, description, canonical, Open Graph, JSON-LD) is injected here.
         const html = renderHeadForRoute(indexTemplate, getRouteMeta(req.path));
         res.setHeader('Cache-Control', 'no-cache');
-        res.type('html').send(html);
+        // Unknown pages get a real 404 (the app shows its not-found page).
+        res.status(getRouteStatus(req.path)).type('html').send(html);
       } catch {
         res.sendFile(path.join(distPath, 'index.html'));
       }

@@ -726,7 +726,8 @@ export function parseExplorerRoute(
     return { view: rawPath, category, search: searchParam };
   }
 
-  return { view: 'home', category: 'all', search: '' };
+  // Unknown path: a real "not found" page (the server answers 404).
+  return { view: 'notfound', category: 'all', search: '' };
 }
 
 /**

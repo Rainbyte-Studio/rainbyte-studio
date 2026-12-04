@@ -29,6 +29,8 @@ const StudioView = lazy(loadStudioView);
 const ContactView = lazy(loadContactView);
 const ProjectDetailView = lazy(loadProjectDetailView);
 const PrivacyView = lazy(loadPrivacyView);
+const loadNotFoundView = () => import('./views/NotFoundView').then((m) => ({ default: m.NotFoundView }));
+const NotFoundView = lazy(loadNotFoundView);
 
 const prefetchRouteViews = () => {
   [loadWorkView, loadProjectDetailView, loadServicesView, loadStudioView, loadContactView].forEach(
@@ -140,6 +142,8 @@ const AppShell: React.FC = () => {
 
   // Sync browser URL on initial mount (normalizes invalid params or legacy route hashes cleanly)
   useEffect(() => {
+    // A not-found URL stays as typed, so it can be corrected or reported.
+    if (initialRoute.view === 'notfound') return;
     const canonicalUrl = buildExplorerUrl(initialRoute.view, {
       projectId: initialRoute.projectId,
       category: initialRoute.category,
@@ -216,7 +220,9 @@ const AppShell: React.FC = () => {
   // The server injects the same metadata for crawlers (see src/seo/routeMeta.ts).
   useEffect(() => {
     const routePath =
-      currentView === 'project' && activeProjectId
+      currentView === 'notfound'
+        ? splitLocalePath(window.location.pathname).path
+        : currentView === 'project' && activeProjectId
         ? `/project/${activeProjectId}`
         : currentView === 'home'
         ? '/'
@@ -406,6 +412,7 @@ const AppShell: React.FC = () => {
           />
         )}
         {currentView === 'privacy' && <PrivacyView />}
+        {currentView === 'notfound' && <NotFoundView onNavigate={handleNavigate} />}
         {currentView === 'project' && (
           <ProjectDetailView
             projectId={activeProjectId}
