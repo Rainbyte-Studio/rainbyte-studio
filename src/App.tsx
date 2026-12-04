@@ -40,6 +40,8 @@ const RouteFallback: React.FC = () => (
 import { ProjectCategory } from './types/portfolio';
 import { InquiryLaunchContext } from './types/inquiry';
 import { getRouteMeta } from './seo/routeMeta';
+import { CONSENT_CHANGE_EVENT, loadAnalytics, readConsent, trackPageView } from './analytics/analytics';
+import { ConsentBanner } from './components/ConsentBanner';
 import type { Language } from './types/portfolio';
 import { localizePath, splitLocalePath } from './seo/locale';
 import { applyRouteMeta } from './seo/applyRouteMeta';
@@ -196,6 +198,18 @@ const AppShell: React.FC = () => {
     };
   }, []);
 
+  // Analytics loads only after consent (stored choice or banner Accept).
+  const [analyticsReady, setAnalyticsReady] = useState(
+    () => readConsent() === 'granted' && loadAnalytics()
+  );
+  useEffect(() => {
+    const onConsent = (event: Event) => {
+      // Becoming ready re-runs the metadata effect, which sends the page view.
+      setAnalyticsReady((event as CustomEvent<string>).detail === 'granted');
+    };
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsent);
+    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onConsent);
+  }, []);
   // Route-level SEO: title, description, canonical, Open Graph and JSON-LD.
   // The server injects the same metadata for crawlers (see src/seo/routeMeta.ts).
   useEffect(() => {
@@ -206,7 +220,9 @@ const AppShell: React.FC = () => {
         ? '/'
         : `/${currentView}`;
     applyRouteMeta(getRouteMeta(localizePath(routePath, language), language));
-  }, [currentView, activeProjectId, language]);
+    // After the URL and title are final for this page.
+    if (analyticsReady) trackPageView(language);
+  }, [currentView, activeProjectId, language, analyticsReady]);
 
   // Prefetch the code-split views once the page is idle.
   useEffect(() => {
@@ -405,6 +421,8 @@ const AppShell: React.FC = () => {
 
       {/* Signature Floating Liquid Glass Action Orb */}
       <RainbyteOrb currentView={currentView} onNavigate={handleNavigate} />
+
+      <ConsentBanner />
     </div>
   );
 };

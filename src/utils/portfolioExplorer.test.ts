@@ -58,6 +58,8 @@ import {
   renderHeadForRoute,
 } from '../seo/routeMeta.ts';
 import { PRODUCT_COPY } from '../data/productCopy.ts';
+import { CONSENT_COPY } from '../data/consentCopy.ts';
+import { GA_MEASUREMENT_ID, isAnalyticsHost, loadAnalytics, readConsent } from '../analytics/analytics.ts';
 import { formatAthensTime, formatAthensTimeManually, getAthensUtcOffsetHours } from './athensTime.ts';
 import { localizePath, splitLocalePath } from '../seo/locale.ts';
 
@@ -1239,7 +1241,47 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(read('src/context/LanguageContext.tsx').includes('splitLocalePath(window.location.pathname).explicit'),
     'A /el URL must open in Greek');
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (11 suites).');
+  // S12. Google Analytics only after consent (2026-12-04)
+  for (const lang of ['en', 'el'] as const) {
+    const c = CONSENT_COPY[lang];
+    assert.ok(c.title && c.body && c.accept && c.decline && c.regionLabel && c.footerLink, `${lang} consent copy`);
+  }
+  assert.ok(isAnalyticsHost('rainbyte.studio') && isAnalyticsHost('www.rainbyte.studio'));
+  assert.ok(!isAnalyticsHost('localhost') && !isAnalyticsHost('rainbyte-studio.run.app'), 'No analytics outside production');
+  assert.ok(!read('index.html').includes('googletagmanager'), 'index.html must not load Google tags before consent');
+
+  const g = globalThis as Record<string, unknown>;
+  const gaScripts: string[] = [];
+  const storage = new Map<string, string>();
+  g.window = {
+    location: { hostname: 'localhost', href: 'http://localhost/', pathname: '/', search: '' },
+    localStorage: { getItem: (k: string) => storage.get(k) ?? null, setItem: (k: string, v: string) => storage.set(k, v) },
+  };
+  g.document = { head: { appendChild: (el: { src: string }) => gaScripts.push(el.src) }, createElement: () => ({}), cookie: '', title: 't' };
+  assert.equal(readConsent(), null, 'No stored choice means no consent');
+  assert.equal(loadAnalytics(), false, 'Analytics must not load on non-production hosts');
+  assert.equal(gaScripts.length, 0);
+  (g.window as { location: { hostname: string } }).location.hostname = 'rainbyte.studio';
+  assert.equal(loadAnalytics(), true);
+  assert.deepEqual(gaScripts, [`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`]);
+  const layer = ((g.window as { dataLayer: IArguments[] }).dataLayer).map((a) => Array.from(a));
+  const consentDefault = layer.find((a) => a[0] === 'consent' && a[1] === 'default')?.[2] as Record<string, string>;
+  assert.equal(consentDefault.ad_storage, 'denied');
+  assert.equal(consentDefault.ad_user_data, 'denied');
+  assert.equal(consentDefault.ad_personalization, 'denied');
+  const config = layer.find((a) => a[0] === 'config')?.[2] as Record<string, unknown>;
+  assert.equal(config.send_page_view, false, 'Page views are sent manually after metadata');
+  delete g.window;
+  delete g.document;
+
+  const bannerSource = read('src/components/ConsentBanner.tsx');
+  assert.equal((bannerSource.match(/variant="glass"/g) || []).length, 2, 'Accept and Decline must have equal weight');
+  assert.ok(read('src/components/Footer.tsx').includes('openConsentSettings'), 'Footer must reopen cookie settings');
+  const appSrc = read('src/App.tsx');
+  assert.ok(appSrc.includes("readConsent() === 'granted' && loadAnalytics()"), 'Analytics loads only with stored consent');
+  assert.ok(appSrc.includes('<ConsentBanner />'));
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (12 suites).');
 }
 
 runPortfolioExplorerTests();
