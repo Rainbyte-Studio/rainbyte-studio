@@ -10,7 +10,7 @@ import { GlassButton } from './glass';
  * "Cookie settings" in the footer. Accept and Decline have equal weight, and
  * nothing is measured before Accept. Not modal: the page stays usable.
  */
-export const ConsentBanner: React.FC = () => {
+export const ConsentBanner: React.FC<{ onNavigate: (view: string) => void }> = ({ onNavigate }) => {
   const { language } = useLanguage();
   const copy = CONSENT_COPY[language];
   const [open, setOpen] = useState(() => readConsent() === null);
@@ -50,7 +50,16 @@ export const ConsentBanner: React.FC = () => {
         <Cookie aria-hidden="true" className="w-5 h-5 mt-0.5 shrink-0 text-[#0066DD] dark:text-[#64AAFF]" />
         <div className="min-w-0">
           <h2 className="type-h4 text-[#17181B] dark:text-[#F5F5F7] mb-1.5">{copy.title}</h2>
-          <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">{copy.body}</p>
+          <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">
+            {copy.body}{' '}
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="inline underline underline-offset-4 decoration-1 text-[#0066DD] dark:text-[#64AAFF] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            >
+              {copy.policyLink}
+            </button>
+          </p>
         </div>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2.5">

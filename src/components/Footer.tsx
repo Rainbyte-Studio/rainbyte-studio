@@ -6,6 +6,7 @@ import {
   LOGO_WHITE_PATH,
   LOGO_BLACK_PATH,
   PUBLISHED_PROJECTS,
+  BUSINESS_REGISTRY,
 } from '../data/projects';
 import { PRODUCT_COPY } from '../data/productCopy';
 import { CONSENT_COPY } from '../data/consentCopy';
@@ -197,6 +198,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         >
           <div className="text-center md:text-left flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
             <span>© {currentYear} {copy.rightsReserved}</span>
+            <span>
+              {language === 'el' ? 'ΓΕΜΗ' : 'GEMI'} {BUSINESS_REGISTRY.gemiNumber} · {language === 'el' ? 'ΑΦΜ' : 'Tax ID'} {BUSINESS_REGISTRY.taxId}
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="underline underline-offset-4 decoration-1 hover:text-[#0066DD] dark:hover:text-[#64AAFF] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            >
+              {copy.privacyLink}
+            </button>
             <button
               type="button"
               onClick={openConsentSettings}

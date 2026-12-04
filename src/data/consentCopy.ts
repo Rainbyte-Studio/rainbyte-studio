@@ -2,7 +2,7 @@ import type { Language } from '../types/portfolio.ts';
 
 export const CONSENT_COPY: Record<
   Language,
-  { title: string; body: string; accept: string; decline: string; regionLabel: string; footerLink: string }
+  { title: string; body: string; accept: string; decline: string; regionLabel: string; footerLink: string; policyLink: string }
 > = {
   en: {
     title: 'Analytics cookies',
@@ -12,6 +12,7 @@ export const CONSENT_COPY: Record<
     decline: 'Decline',
     regionLabel: 'Cookie consent',
     footerLink: 'Cookie settings',
+    policyLink: 'Privacy & cookies',
   },
   el: {
     title: 'Cookies ανάλυσης',
@@ -21,5 +22,6 @@ export const CONSENT_COPY: Record<
     decline: 'Απόρριψη',
     regionLabel: 'Συγκατάθεση cookies',
     footerLink: 'Ρυθμίσεις cookies',
+    policyLink: 'Απόρρητο & cookies',
   },
 };

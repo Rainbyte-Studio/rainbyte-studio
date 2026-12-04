@@ -8,6 +8,12 @@ export const CONTACT_EMAILS = {
   support: 'help@rainbyte.studio',
 } as const;
 
+/** Public business registry details (GEMI, verified 2026-12-04). */
+export const BUSINESS_REGISTRY = {
+  gemiNumber: '153732409000',
+  taxId: '137914552',
+} as const;
+
 export const STUDIO_EMAIL = CONTACT_EMAILS.general;
 export const SUPPORT_EMAIL = CONTACT_EMAILS.support;
 

@@ -14,6 +14,7 @@ export interface SiteContent {
     services: { title: string; description: string };
     studio: { title: string; description: string };
     contact: { title: string; description: string };
+    privacy: { title: string; description: string };
   };
   nav: {
     home: string;
@@ -282,6 +283,7 @@ export interface SiteContent {
     navTitle: string;
     /** Footer column with external links to the studio's own products. */
     productsTitle: string;
+    privacyLink: string;
     inquiriesTitle: string;
     generalEmailLabel: string;
     supportEmailLabel: string;
@@ -329,6 +331,11 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         title: 'Start a Project or Get in Touch — Rainbyte Studio',
         description:
           'Building a brand, website, application, or interactive experience? Start a conversation with Rainbyte Studio in Athens, Greece.',
+      },
+      privacy: {
+        title: 'Privacy & Cookies | Rainbyte Studio',
+        description:
+          'What personal data rainbyte.studio collects, why, where it goes, which cookies it uses and how to exercise your rights.',
       },
     },
     nav: {
@@ -743,6 +750,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       availabilityNote: 'Athens, Greece · Available for select projects & ongoing partnerships',
       navTitle: 'Explore',
       productsTitle: 'Our products',
+      privacyLink: 'Privacy & cookies',
       inquiriesTitle: 'Connect',
       generalEmailLabel: 'General Inquiries',
       supportEmailLabel: 'Customer & Technical Support',
@@ -788,6 +796,11 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         title: 'Επικοινωνία & Έναρξη Συνεργασίας — Rainbyte Studio',
         description:
           'Έχετε κάποια ιδέα για το brand, την ιστοσελίδα, την εφαρμογή ή το διαδραστικό σας project; Επικοινωνήστε με το Rainbyte Studio στην Αθήνα.',
+      },
+      privacy: {
+        title: 'Απόρρητο & Cookies | Rainbyte Studio',
+        description:
+          'Ποια προσωπικά δεδομένα συλλέγει το rainbyte.studio, γιατί, πού καταλήγουν, ποια cookies χρησιμοποιεί και πώς ασκείτε τα δικαιώματά σας.',
       },
     },
     nav: {
@@ -1202,6 +1215,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       availabilityNote: 'Αθήνα, Ελλάδα · Διαθέσιμοι για επιλεγμένα έργα & μακροχρόνιες συνεργασίες',
       navTitle: 'Πλοήγηση',
       productsTitle: 'Τα προϊόντα μας',
+      privacyLink: 'Απόρρητο & cookies',
       inquiriesTitle: 'Επικοινωνία',
       generalEmailLabel: 'Γενική Επικοινωνία',
       supportEmailLabel: 'Τεχνική Υποστήριξη',

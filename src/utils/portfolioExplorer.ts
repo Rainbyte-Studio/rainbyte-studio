@@ -16,7 +16,7 @@ export const VALID_CATEGORIES: ProjectCategory[] = [
   'interactive',
 ];
 
-const VALID_VIEWS = new Set(['home', 'work', 'services', 'studio', 'contact']);
+const VALID_VIEWS = new Set(['home', 'work', 'services', 'studio', 'contact', 'privacy']);
 
 const CATEGORY_URL_ALIASES: Record<string, ProjectCategory> = {
   all: 'all',
@@ -757,7 +757,7 @@ export function buildExplorerUrl(
     return qs ? `/work?${qs}` : '/work';
   }
 
-  if (['services', 'studio', 'contact'].includes(view)) {
+  if (['services', 'studio', 'contact', 'privacy'].includes(view)) {
     return `/${view}`;
   }
 

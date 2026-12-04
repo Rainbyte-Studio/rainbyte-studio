@@ -59,6 +59,7 @@ import {
 } from '../seo/routeMeta.ts';
 import { PRODUCT_COPY } from '../data/productCopy.ts';
 import { CONSENT_COPY } from '../data/consentCopy.ts';
+import { PRIVACY_COPY } from '../data/privacyCopy.ts';
 import { GA_MEASUREMENT_ID, isAnalyticsHost, loadAnalytics, readConsent } from '../analytics/analytics.ts';
 import { formatAthensTime, formatAthensTimeManually, getAthensUtcOffsetHours } from './athensTime.ts';
 import { localizePath, splitLocalePath } from '../seo/locale.ts';
@@ -1234,7 +1235,7 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   assert.ok(sitemap.includes('<loc>https://rainbyte.studio/el/work</loc>'));
   assert.ok(sitemap.includes('hreflang="x-default" href="https://rainbyte.studio/work"'));
-  assert.equal(getSitemapPaths().length, 2 * (5 + PUBLISHED_PROJECTS.length));
+  assert.equal(getSitemapPaths().length, 2 * (6 + PUBLISHED_PROJECTS.length));
 
   const appSource = read('src/App.tsx');
   assert.ok(appSource.includes('localizePath(nextUrl, urlLanguage)'), 'History URLs must carry the language prefix');
@@ -1279,9 +1280,55 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(read('src/components/Footer.tsx').includes('openConsentSettings'), 'Footer must reopen cookie settings');
   const appSrc = read('src/App.tsx');
   assert.ok(appSrc.includes("readConsent() === 'granted' && loadAnalytics()"), 'Analytics loads only with stored consent');
-  assert.ok(appSrc.includes('<ConsentBanner />'));
+  assert.ok(appSrc.includes('<ConsentBanner onNavigate={handleNavigate} />'));
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (12 suites).');
+  // S13. Privacy & cookies page, self-hosted fonts (2026-12-04)
+  assert.equal(parseExplorerRoute('/privacy', '', '', PROJECTS).view, 'privacy');
+  assert.equal(parseExplorerRoute('/el/privacy', '', '', PROJECTS).view, 'privacy');
+  assert.equal(buildExplorerUrl('privacy'), '/privacy');
+  assert.equal(getRouteMeta('/privacy').canonical, 'https://rainbyte.studio/privacy');
+  assert.equal(getRouteMeta('/el/privacy').title, SITE_CONTENT.el.seo.privacy.title);
+  assert.ok(getSitemapPaths().includes('/privacy') && getSitemapPaths().includes('/el/privacy'));
+  const [pEn, pEl] = [PRIVACY_COPY.en, PRIVACY_COPY.el];
+  assert.deepEqual(pEn.sections.map((x) => x.id), pEl.sections.map((x) => x.id), 'EN/EL privacy sections must match');
+  pEn.sections.forEach((sec, i) => {
+    assert.equal(sec.paragraphs.length, pEl.sections[i].paragraphs.length, `${sec.id} paragraph parity`);
+    assert.equal(sec.items?.length ?? 0, pEl.sections[i].items?.length ?? 0, `${sec.id} list parity`);
+  });
+  assert.deepEqual(pEn.storageRows.map((r) => r.name), pEl.storageRows.map((r) => r.name));
+  // Every storage key the code writes must be disclosed, and vice versa.
+  const disclosed = pEn.storageRows.flatMap((r) => r.name.split(',').map((n) => n.trim()));
+  const codeKeys = [
+    ['src/analytics/analytics.ts', 'rainbyte-analytics-consent'],
+    ['src/context/LanguageContext.tsx', 'rainbyte-language'],
+    ['src/context/ThemeContext.tsx', 'rainbyte-theme'],
+    ['src/components/demos/demoPlayback.tsx', 'rainbyte-demo-motion'],
+    ['src/components/ProjectInquiryWizard.tsx', 'rainbyte_inquiry_non_pii_draft_v1'],
+    ['src/App.tsx', 'rainbyte_work_explorer_state'],
+  ];
+  for (const [file, key] of codeKeys) {
+    assert.ok(read(file).includes(`'${key}'`), `${file} must still use ${key}`);
+    assert.ok(disclosed.includes(key), `${key} must be listed in the privacy policy`);
+  }
+  assert.ok(disclosed.includes(`_ga_${GA_MEASUREMENT_ID.slice(2)}`), 'GA cookie name must match the measurement ID');
+  for (const lang of ['en', 'el'] as const) {
+    const text = JSON.stringify(PRIVACY_COPY[lang]);
+    assert.ok(text.includes('hello@rainbyte.studio') && text.includes('dpa.gr'), `${lang} policy needs contact and authority`);
+    assert.ok(text.includes('14'), `${lang} policy states analytics retention`);
+    assert.ok(SITE_CONTENT[lang].footer.privacyLink && CONSENT_COPY[lang].policyLink);
+  }
+  for (const lang of ['en', 'el'] as const) {
+    const who = PRIVACY_COPY[lang].sections[0].paragraphs[0];
+    assert.ok(who.includes('153732409000') && who.includes('137914552') && who.includes('18863'), `${lang} controller details from GEMI`);
+  }
+  assert.ok(read('src/components/Footer.tsx').includes('BUSINESS_REGISTRY.gemiNumber'), 'Footer shows the GEMI number');
+  assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(read('index.html')), 'Fonts must be self-hosted');
+  assert.ok(read('src/main.tsx').includes("@fontsource/manrope/400.css"));
+  assert.ok(read('src/components/Footer.tsx').includes("onNavigate('privacy')"));
+  assert.ok(read('src/components/ConsentBanner.tsx').includes("onNavigate('privacy')"));
+  assert.ok(read('src/components/ProjectInquiryWizard.tsx').includes("localizePath('/privacy', language)"));
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (13 suites).');
 }
 
 runPortfolioExplorerTests();
