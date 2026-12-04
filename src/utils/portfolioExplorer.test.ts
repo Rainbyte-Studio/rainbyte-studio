@@ -59,6 +59,7 @@ import {
 } from '../seo/routeMeta.ts';
 import { PRODUCT_COPY } from '../data/productCopy.ts';
 import { formatAthensTime, formatAthensTimeManually, getAthensUtcOffsetHours } from './athensTime.ts';
+import { localizePath, splitLocalePath } from '../seo/locale.ts';
 
 function runPortfolioExplorerTests() {
   // Synthetic draft record. The public catalog currently holds no drafts, so
@@ -1049,6 +1050,9 @@ async function runSeoAndProductFeatureTests() {
     const res = await fetch(`http://127.0.0.1:${port}/project/playlab`, { redirect: 'manual' });
     assert.equal(res.status, 301);
     assert.equal(res.headers.get('location'), '/work');
+    const elRes = await fetch(`http://127.0.0.1:${port}/el/project/playlab`, { redirect: 'manual' });
+    assert.equal(elRes.status, 301);
+    assert.equal(elRes.headers.get('location'), '/el/work');
     const post = await fetch(`http://127.0.0.1:${port}/api/inquiries/status`);
     assert.equal(post.status, 200, 'API must stay unaffected by redirects');
   } finally {
@@ -1178,7 +1182,64 @@ async function runSeoAndProductFeatureTests() {
     assert.ok(pub.projectUrl?.startsWith('https://'), `${pub.id} needs an https public site for the footer`);
   }
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (10 suites).');
+  // S11. Greek locale URLs (/el) with hreflang (2026-12-04)
+  assert.deepEqual(splitLocalePath('/el'), { language: 'el', path: '/', explicit: true });
+  assert.deepEqual(splitLocalePath('/el/'), { language: 'el', path: '/', explicit: true });
+  assert.deepEqual(splitLocalePath('/el/work'), { language: 'el', path: '/work', explicit: true });
+  assert.equal(splitLocalePath('/elephant').explicit, false, '/elephant is not a Greek URL');
+  assert.equal(splitLocalePath('/work').language, 'en');
+  assert.equal(localizePath('/', 'el'), '/el');
+  assert.equal(localizePath('/work?category=web', 'el'), '/el/work?category=web');
+  assert.equal(localizePath('/el/work', 'en'), '/work');
+  assert.equal(localizePath('/el/work', 'el'), '/el/work', 'localizePath must not double the prefix');
+
+  const elRoute = parseExplorerRoute('/el/project/yillee', '', '', PROJECTS);
+  assert.equal(elRoute.view, 'project');
+  assert.equal(elRoute.projectId, 'yillee');
+  assert.equal(parseExplorerRoute('/el', '', '', PROJECTS).view, 'home');
+  assert.equal(parseExplorerRoute('/el/work', '?category=web', '', PROJECTS).view, 'work');
+  assert.equal(parseExplorerRoute('/el/services', '', '', PROJECTS).view, 'services');
+
+  const elHome = getRouteMeta('/el');
+  assert.equal(elHome.language, 'el');
+  assert.equal(elHome.canonical, 'https://rainbyte.studio/el');
+  assert.equal(elHome.title, SITE_CONTENT.el.seo.home.title);
+  assert.deepEqual(elHome.alternates, { en: 'https://rainbyte.studio', el: 'https://rainbyte.studio/el' });
+  assert.equal(getRouteMeta('/').language, 'en', 'Unprefixed URLs are English on the server');
+  assert.equal(getRouteMeta('/services').alternates.el, 'https://rainbyte.studio/el/services');
+  for (const project of PUBLISHED_PROJECTS) {
+    const meta = getRouteMeta(`/el/project/${project.slug}`);
+    assert.equal(meta.canonical, `https://rainbyte.studio/el/project/${project.slug}`);
+    assert.ok(meta.title.includes(project.el!.subtitle));
+    const crumbs = meta.jsonLd?.find((b) => b['@type'] === 'BreadcrumbList') as { itemListElement: { item: string }[] };
+    assert.equal(crumbs.itemListElement[1].item, 'https://rainbyte.studio/el/work');
+  }
+  assert.equal(getRouteMeta('/el/project/unknown').canonical, 'https://rainbyte.studio/el/work');
+  assert.equal(getLegacyRedirect('/el/project/playlab'), '/el/work');
+  assert.equal(getLegacyRedirect('/el/project/yillee'), null);
+
+  const elHtml = renderHeadForRoute(template, getRouteMeta('/el/project/yillee'));
+  assert.ok(elHtml.includes('<html lang="el"'), 'Greek pages must declare lang="el"');
+  assert.ok(elHtml.includes('<link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/yillee" />'));
+  assert.ok(elHtml.includes('<link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/yillee" />'));
+  assert.ok(elHtml.includes('<link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/yillee" />'));
+  assert.ok(elHtml.includes('<meta property="og:locale" content="el_GR" />'));
+  const enAgain = renderHeadForRoute(elHtml, getRouteMeta('/work'));
+  assert.ok(enAgain.includes('<html lang="en"'));
+  assert.equal((enAgain.match(/hreflang="el"/g) || []).length, 1, 'Re-rendering must not duplicate hreflang links');
+  assert.equal((enAgain.match(/property="og:locale"/g) || []).length, 1);
+
+  assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
+  assert.ok(sitemap.includes('<loc>https://rainbyte.studio/el/work</loc>'));
+  assert.ok(sitemap.includes('hreflang="x-default" href="https://rainbyte.studio/work"'));
+  assert.equal(getSitemapPaths().length, 2 * (5 + PUBLISHED_PROJECTS.length));
+
+  const appSource = read('src/App.tsx');
+  assert.ok(appSource.includes('localizePath(nextUrl, urlLanguage)'), 'History URLs must carry the language prefix');
+  assert.ok(read('src/context/LanguageContext.tsx').includes('splitLocalePath(window.location.pathname).explicit'),
+    'A /el URL must open in Greek');
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (11 suites).');
 }
 
 runPortfolioExplorerTests();

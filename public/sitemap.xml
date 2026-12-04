@@ -1,35 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rainbyte.studio/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/work</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/work" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/work" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/services</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/services" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/services" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/studio</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/studio" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/studio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/studio" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/contact" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/contact" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/project/yillee</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/yillee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/yillee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/yillee" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/project/heyroq</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/heyroq" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/heyroq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/heyroq" />
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://rainbyte.studio/project/alongby</loc>
-    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/alongby" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/alongby" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/alongby" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/work" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/work" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/services" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/services" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/studio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/studio" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/studio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/studio" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/contact" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/contact" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/project/yillee</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/yillee" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/yillee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/yillee" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/project/heyroq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/heyroq" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/heyroq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/heyroq" />
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://rainbyte.studio/el/project/alongby</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainbyte.studio/project/alongby" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://rainbyte.studio/el/project/alongby" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainbyte.studio/project/alongby" />
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

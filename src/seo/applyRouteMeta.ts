@@ -4,6 +4,7 @@ import {
   serializeJsonLd,
   type RouteMeta,
 } from './routeMeta';
+import { OG_LOCALE } from './locale';
 
 /** Mirrors renderHeadForRoute in the browser after client-side navigation. */
 
@@ -32,6 +33,26 @@ export const applyRouteMeta = (meta: RouteMeta) => {
   upsertMeta('name', 'twitter:description', meta.description);
   upsertMeta('name', 'twitter:image', meta.image);
   upsertMeta('name', 'twitter:image:alt', meta.imageAlt);
+
+  upsertMeta('property', 'og:locale', OG_LOCALE[meta.language]);
+  upsertMeta('property', 'og:locale:alternate', OG_LOCALE[meta.language === 'el' ? 'en' : 'el']);
+
+  // hreflang alternates for every language version (x-default is English).
+  const alternates: Array<[string, string]> = [
+    ['en', meta.alternates.en],
+    ['el', meta.alternates.el],
+    ['x-default', meta.alternates.en],
+  ];
+  for (const [hreflang, href] of alternates) {
+    let link = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = hreflang;
+      document.head.appendChild(link);
+    }
+    link.href = href;
+  }
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {

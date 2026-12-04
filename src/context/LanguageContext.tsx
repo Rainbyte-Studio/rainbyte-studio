@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Language } from '../types/portfolio';
+import { splitLocalePath } from '../seo/locale';
 
 interface LanguageContextValue {
   language: Language;
@@ -15,6 +16,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
+    // A `/el` URL is Greek whatever was stored before.
+    if (splitLocalePath(window.location.pathname).explicit) return 'el';
     try {
       // Storage access can throw (blocked cookies/site data, some private modes).
       const saved = window.localStorage.getItem(STORAGE_KEY);
