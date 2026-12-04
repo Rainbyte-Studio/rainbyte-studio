@@ -151,6 +151,9 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
     createIdempotencyKey()
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Email route shown with a submission error, so a failed online submission
+  // never leaves the visitor without a way to reach the studio.
+  const [failureMailtoUrl, setFailureMailtoUrl] = useState<string | undefined>(undefined);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] =
     useState<InquirySubmissionResponse | null>(null);
@@ -324,6 +327,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
     }
     setIdempotencyKey(createIdempotencyKey());
     setErrors({});
+    setFailureMailtoUrl(undefined);
     setSubmissionResult(null);
     setDraft({
       currentStep: 1,
@@ -352,6 +356,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
     if (isSubmitting) return;
 
     setErrors({});
+    setFailureMailtoUrl(undefined);
     setIsSubmitting(true);
 
     try {
@@ -378,6 +383,18 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
         websiteHoneypot: draft.websiteHoneypot || undefined,
       });
 
+      // Saved but delivery failed (HTTP 502): show the confirmation screen with
+      // the reference and the prefilled email fallback.
+      if (!response.ok && response.deliveryStatus === 'failed' && response.inquiryId && response.fallbackMailtoUrl) {
+        try {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch {
+          // Ignore
+        }
+        setSubmissionResult(response);
+        return;
+      }
+
       if (!response.ok && response.errors) {
         setErrors({
           ...response.errors,
@@ -389,6 +406,17 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
       }
 
       if (!response.ok) {
+        if (response.fallbackMailtoUrl) {
+          // Receipt not confirmed (HTTP 503): retry is safe, email is the alternative.
+          setFailureMailtoUrl(response.fallbackMailtoUrl);
+          setErrors({
+            form:
+              language === 'el'
+                ? 'Δεν μπορέσαμε να επιβεβαιώσουμε τη λήψη του αιτήματος. Δοκιμάστε ξανά ή στείλτε το με email.'
+                : 'We could not confirm receipt of your inquiry. Please try again or send it by email.',
+          });
+          return;
+        }
         setErrors({
           form:
             response.message ||
@@ -407,11 +435,12 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
 
       setSubmissionResult(response);
     } catch {
+      setFailureMailtoUrl(`mailto:${CONTACT_EMAILS.general}`);
       setErrors({
         form:
           language === 'el'
-            ? 'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Δοκιμάστε ξανά.'
-            : 'Unable to reach the server. Please try again.',
+            ? 'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Δοκιμάστε ξανά ή γράψτε μας με email.'
+            : 'Unable to reach the server. Please try again or email us.',
       });
     } finally {
       setIsSubmitting(false);
@@ -476,6 +505,8 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
   // Post-Submission Confirmation View
   if (submissionResult) {
     const isQueued = submissionResult.deliveryStatus === 'queued';
+    const isDeliveryFailed = submissionResult.deliveryStatus === 'failed';
+    const isUnconfigured = submissionResult.deliveryStatus === 'unconfigured';
     const isAutoDelivered =
       submissionResult.delivered &&
       submissionResult.deliveryStatus === 'delivered';
@@ -506,6 +537,8 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                     : 'Thanks for reaching out. Your project inquiry has been received.'
                   : isQueued
                   ? (language === 'el' ? 'Το αίτημά σας αποθηκεύτηκε' : 'Inquiry saved for delivery')
+                  : isDeliveryFailed
+                  ? (language === 'el' ? 'Στείλτε το αίτημά σας και με email' : 'Please also send your inquiry by email')
                   : language === 'el'
                   ? 'Το αίτημά σας είναι έτοιμο για αποστολή'
                   : 'Your Project Inquiry Is Ready to Send'}
@@ -522,6 +555,14 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
               ? (language === 'el'
                 ? 'Το αίτημά σας έχει αποθηκευτεί και θα προωθηθεί αυτόματα στην ομάδα μας.'
                 : 'Your inquiry is saved and will be forwarded automatically. You can keep the reference above.')
+              : isDeliveryFailed
+              ? (language === 'el'
+                ? 'Το αίτημά σας αποθηκεύτηκε, αλλά δεν μπορέσαμε να επιβεβαιώσουμε ότι έφτασε στην ομάδα μας. Για να είστε σίγουροι ότι θα το λάβουμε, στείλτε το και με email με το παρακάτω κουμπί. Το μήνυμα είναι ήδη συμπληρωμένο με τον κωδικό σας.'
+                : 'Your inquiry is saved, but we could not confirm that it reached our team. To be sure we receive it, please also send it by email with the button below. The message is already filled in with your reference.')
+              : isUnconfigured
+              ? (language === 'el'
+                ? 'Η online αποστολή δεν είναι διαθέσιμη αυτή τη στιγμή. Στείλτε το αίτημά σας με email με το παρακάτω κουμπί.'
+                : 'Online delivery is unavailable right now. Please send your inquiry by email with the button below.')
               : submissionResult.message}
           </p>
 
@@ -1681,6 +1722,20 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errors.form}</span>
               </p>
+            )}
+
+            {errors.form && failureMailtoUrl && (
+              <a
+                href={failureMailtoUrl}
+                className="type-button min-h-[44px] self-start inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#0066DD]/30 dark:border-[#64AAFF]/35 text-[#0066DD] dark:text-[#64AAFF] hover:bg-[#0066DD]/[0.06] dark:hover:bg-[#0A84FF]/[0.10] text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>
+                  {language === 'el'
+                    ? `Αποστολή μέσω Email (${CONTACT_EMAILS.general})`
+                    : `Send via Email (${CONTACT_EMAILS.general})`}
+                </span>
+              </a>
             )}
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-black/[0.08] dark:border-white/[0.10]">

@@ -800,6 +800,57 @@ async function runInquiryAndFinderTests() {
     'Thanks for reaching out. Your project inquiry has been received.'
   );
 
+  // 14d-2. Email fallback whenever receipt is not confirmed (2026-12-04)
+  const failedRes = await processServerInquirySubmission(
+    { ...validPayload, idempotencyKey: 'idemp-key-failed-3003' },
+    '10.0.0.4',
+    { async accept(record) { return { state: 'failed', inquiryId: record.inquiryId, createdAt: record.createdAt }; } }
+  );
+  assert.equal(failedRes.httpStatus, 502);
+  assert.equal(failedRes.body.ok, false);
+  assert.equal(failedRes.body.delivered, false);
+  assert.equal(failedRes.body.deliveryStatus, 'failed');
+  assert.ok(failedRes.body.inquiryId.startsWith('RB-'));
+  assert.ok(failedRes.body.fallbackMailtoUrl?.startsWith('mailto:hello@rainbyte.studio?'), '502 must offer the email fallback');
+  assert.ok(
+    decodeURIComponent(failedRes.body.fallbackMailtoUrl!).includes(failedRes.body.inquiryId),
+    'Email fallback must carry the inquiry reference'
+  );
+
+  const unconfirmedRes = await processServerInquirySubmission(
+    { ...validPayload, idempotencyKey: 'idemp-key-unconfirmed-3004' },
+    '10.0.0.5',
+    { async accept() { throw new Error('datastore unavailable'); } }
+  );
+  assert.equal(unconfirmedRes.httpStatus, 503);
+  assert.equal(unconfirmedRes.body.delivered, false);
+  assert.ok(unconfirmedRes.body.fallbackMailtoUrl?.startsWith('mailto:hello@rainbyte.studio?'), '503 must offer the email fallback');
+
+  const queuedRes = await processServerInquirySubmission(
+    { ...validPayload, idempotencyKey: 'idemp-key-queued-3005' },
+    '10.0.0.6',
+    { async accept(record) { return { state: 'queued', inquiryId: record.inquiryId, createdAt: record.createdAt }; } }
+  );
+  assert.equal(queuedRes.httpStatus, 202);
+  assert.equal(queuedRes.body.fallbackMailtoUrl, undefined, 'Queued inquiries are retried automatically; no email prompt');
+  assert.equal(deliveredRes.body.fallbackMailtoUrl, undefined, 'Delivered inquiries need no email fallback');
+
+  const conflictRes = await processServerInquirySubmission(
+    { ...validPayload, idempotencyKey: 'idemp-key-conflict-3006' },
+    '10.0.0.7',
+    { async accept() { return 'conflict'; } }
+  );
+  assert.equal(conflictRes.httpStatus, 409);
+  assert.equal(conflictRes.body.fallbackMailtoUrl, undefined);
+
+  const wizardSource = fs.readFileSync(path.join(process.cwd(), 'src/components/ProjectInquiryWizard.tsx'), 'utf8');
+  assert.ok(wizardSource.includes("response.deliveryStatus === 'failed'") && wizardSource.includes('isDeliveryFailed'),
+    'Wizard must show the confirmation screen with email fallback for failed delivery');
+  assert.ok(wizardSource.includes('failureMailtoUrl'), 'Wizard must offer email next to submission errors');
+  for (const phrase of ['Please also send your inquiry by email', 'Στείλτε το αίτημά σας και με email']) {
+    assert.ok(wizardSource.includes(phrase), `Missing bilingual failed-delivery copy: ${phrase}`);
+  }
+
   // 14e. Rate limiting enforcement (max 8 submissions per IP in 10-minute window)
   const rateLimitIp = '10.0.0.99';
   for (let i = 0; i < 8; i++) {

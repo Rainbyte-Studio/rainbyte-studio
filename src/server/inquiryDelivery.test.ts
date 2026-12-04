@@ -110,7 +110,11 @@ test('HTTP inquiry delivery persists retries and validates CRM acknowledgements'
 
     crmStatus = 409;
     const rejected = { ...payload, idempotencyKey: 'inq-' + crypto.randomUUID() };
-    assert.equal((await submit(rejected)).status, 502);
+    const rejectedResponse = await submit(rejected);
+    assert.equal(rejectedResponse.status, 502);
+    const rejectedBody = await rejectedResponse.json();
+    assert.ok(rejectedBody.fallbackMailtoUrl?.startsWith('mailto:hello@rainbyte.studio?'));
+    assert.ok(decodeURIComponent(rejectedBody.fallbackMailtoUrl).includes(rejectedBody.inquiryId));
     time += 3600_000;
     assert.equal((await drain()).status, 204);
     assert.equal((await submit(rejected)).status, 502);
