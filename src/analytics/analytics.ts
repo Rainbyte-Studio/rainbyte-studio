@@ -7,7 +7,13 @@
  * the page. Analytics only runs on the production hostname.
  */
 
-export const GA_MEASUREMENT_ID = 'G-5P3GYFCR4X';
+/**
+ * Standalone web stream "rainbyte.studio (website)" (created 2026-12-04).
+ * Its Google tag sends only to the rainbyte.studio GA4 property. Do not
+ * reuse G-5P3GYFCR4X: that ID belongs to a Google tag shared with a client
+ * site and a Google Ads account.
+ */
+export const GA_MEASUREMENT_ID = 'G-610C87RGLH';
 export const CONSENT_STORAGE_KEY = 'rainbyte-analytics-consent';
 export const CONSENT_CHANGE_EVENT = 'rainbyte:consent-change';
 export const OPEN_CONSENT_EVENT = 'rainbyte:open-consent';
