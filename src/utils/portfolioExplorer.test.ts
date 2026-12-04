@@ -1328,7 +1328,45 @@ async function runSeoAndProductFeatureTests() {
   assert.ok(read('src/components/ConsentBanner.tsx').includes("onNavigate('privacy')"));
   assert.ok(read('src/components/ProjectInquiryWizard.tsx').includes("localizePath('/privacy', language)"));
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (13 suites).');
+  // S14. Favicons, web manifest and site-wide structured data for Google (2026-12-04)
+  const pngSize = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    assert.equal(buf.toString('ascii', 1, 4), 'PNG', `${rel} must be a PNG`);
+    return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+  };
+  const expectedIcons: [string, number][] = [
+    ['public/favicon-96x96.png', 96],
+    ['public/apple-touch-icon.png', 180],
+    ['public/icon-192.png', 192],
+    ['public/icon-512.png', 512],
+    ['public/icon-512-maskable.png', 512],
+    ['public/assets/brand/rainbyte_logo_square.png', 512],
+  ];
+  for (const [rel, size] of expectedIcons) assert.deepEqual(pngSize(rel), [size, size], `${rel} must be ${size}x${size}`);
+  const ico = fs.readFileSync(path.join(root, 'public/favicon.ico'));
+  assert.equal(ico.readUInt16LE(2), 1, 'favicon.ico must be an icon file');
+  const icoSizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + i * 16] || 256);
+  assert.ok(icoSizes.includes(48) && icoSizes.includes(32) && icoSizes.includes(16), 'favicon.ico needs 16, 32 and 48 px (Google uses multiples of 48)');
+  assert.ok(read('public/favicon.svg').includes('prefers-color-scheme:dark'), 'SVG favicon adapts to dark mode');
+  const indexHtml = read('index.html');
+  for (const href of ['/favicon.ico', '/favicon.svg', '/favicon-96x96.png', '/apple-touch-icon.png', '/site.webmanifest']) {
+    assert.ok(indexHtml.includes(`href="${href}"`), `index.html must link ${href}`);
+  }
+  const manifest = JSON.parse(read('public/site.webmanifest'));
+  assert.equal(manifest.name, 'Rainbyte Studio');
+  for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, 'public', icon.src)), `${icon.src} exists`);
+  assert.ok(manifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable'));
+  const ld = JSON.parse(indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  const website = ld['@graph'].find((n: Record<string, unknown>) => n['@type'] === 'WebSite');
+  const org = ld['@graph'].find((n: Record<string, unknown>) => n['@type'] === 'ProfessionalService');
+  assert.equal(website.name, 'Rainbyte Studio', 'Google site name');
+  assert.equal(website.url, 'https://rainbyte.studio/');
+  assert.equal(org.logo, 'https://rainbyte.studio/assets/brand/rainbyte_logo_square.png');
+  assert.equal(org.taxID, '137914552');
+  assert.equal(org.identifier.value, '153732409000');
+  assert.ok(org.sameAs.length >= 3);
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (14 suites).');
 }
 
 runPortfolioExplorerTests();

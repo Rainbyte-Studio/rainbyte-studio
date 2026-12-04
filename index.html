@@ -21,6 +21,14 @@
     <!-- Canonical -->
     <link rel="canonical" href="https://rainbyte.studio" />
 
+    <!-- Icons: browser tabs, Google Search results, iOS home screen, Android -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Rainbyte" />
+
     <!-- Theme Color Metadata -->
     <meta name="theme-color" content="#F7F7F8" id="theme-color-meta" />
 
@@ -53,14 +61,35 @@
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://rainbyte.studio/#website",
+      "name": "Rainbyte Studio",
+      "alternateName": [
+        "Rainbyte",
+        "RAINBYTE"
+      ],
+      "url": "https://rainbyte.studio/",
+      "inLanguage": [
+        "en",
+        "el"
+      ],
+      "publisher": {
+        "@id": "https://rainbyte.studio/#organization"
+      }
+    },
+    {
       "@type": "ProfessionalService",
       "name": "Rainbyte Studio",
       "url": "https://rainbyte.studio",
       "email": "hello@rainbyte.studio",
       "sameAs": [
-        "https://www.behance.net/nkalogerogiannis"
+        "https://www.behance.net/nkalogerogiannis",
+        "https://www.linkedin.com/company/rainbytestudio/",
+        "https://www.instagram.com/rainbytestudio"
       ],
       "description": "An independent creative & digital studio in Greece building brands, websites, applications, games and interactive experiences.",
       "address": {
@@ -73,13 +102,19 @@
           "@type": "ContactPoint",
           "email": "hello@rainbyte.studio",
           "contactType": "sales",
-          "availableLanguage": ["English", "Greek"]
+          "availableLanguage": [
+            "English",
+            "Greek"
+          ]
         },
         {
           "@type": "ContactPoint",
           "email": "help@rainbyte.studio",
           "contactType": "customer support",
-          "availableLanguage": ["English", "Greek"]
+          "availableLanguage": [
+            "English",
+            "Greek"
+          ]
         }
       ],
       "founder": {
@@ -94,8 +129,21 @@
         "Games & Interactive Experiences",
         "Digital Strategy & Growth",
         "Hosting & Technical Support"
-      ]
+      ],
+      "@id": "https://rainbyte.studio/#organization",
+      "legalName": "KALOGEROGIANNIS NIKOLAOS TOU DIMITRIOU",
+      "alternateName": "RAINBYTE",
+      "logo": "https://rainbyte.studio/assets/brand/rainbyte_logo_square.png",
+      "image": "https://rainbyte.studio/og/rainbyte-studio.png",
+      "taxID": "137914552",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "GEMI",
+        "value": "153732409000"
+      }
     }
+  ]
+}
     </script>
   </head>
   <body class="bg-[#F7F7F8] dark:bg-[#101113] text-[#17181B] dark:text-[#F5F5F7] antialiased selection:bg-[#0066DD] selection:text-white dark:selection:bg-[#0A84FF] dark:selection:text-[#101113] min-h-screen transition-colors duration-300">
