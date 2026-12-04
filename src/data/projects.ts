@@ -55,7 +55,12 @@ export const PROJECTS: Project[] = [
     artKey: 'yillee',
     mediaKind: 'live-demo',
     status: 'beta',
+    // Owner confirmed 2026-12-04: the studio uses Yillee daily.
+    studioUse:
+      'Rainbyte Studio uses Yillee every day to run its own leads, quotes and projects. We develop the product on the same workflows we rely on ourselves.',
     el: {
+      studioUse:
+        'Το Rainbyte Studio χρησιμοποιεί καθημερινά το Yillee για τα δικά του leads, προσφορές και έργα. Αναπτύσσουμε το προϊόν πάνω στις ίδιες ροές εργασίας που χρησιμοποιούμε κι εμείς.',
       subtitle: 'Ένα ήρεμο CRM για web studios και ψηφιακές agencies',
       categoryLabel: 'Ψηφιακά Προϊόντα & Εφαρμογές',
       overview:

@@ -6,4 +6,5 @@ export { GlassModal } from './GlassModal';
 export { GlassThemeSwitcher } from './GlassThemeSwitcher';
 export { GlassMobileMenu } from './GlassMobileMenu';
 export { GlassNavbar } from './GlassNavbar';
+export { GlassWorkMenu } from './GlassWorkMenu';
 export { RainbyteOrb } from './RainbyteOrb';

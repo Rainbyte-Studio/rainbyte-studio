@@ -20,6 +20,7 @@ export interface LocalizedProjectContent {
   role?: string;
   timeline?: string;
   highlights?: string[];
+  studioUse?: string;
 }
 
 /** Public product stage. Leave undefined when not confirmed by the owner. */
@@ -71,6 +72,11 @@ export interface Project {
   timeline?: string;
   /** Key decisions / highlights for the case study. */
   highlights?: string[];
+  /**
+   * How Rainbyte Studio itself uses this product. Only set when the owner has
+   * confirmed real, current use; never aspirational.
+   */
+  studioUse?: string;
   el?: LocalizedProjectContent;
 }
 

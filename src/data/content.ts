@@ -22,6 +22,10 @@ export interface SiteContent {
     studio: string;
     contact: string;
     cta: string;
+    /** Accessible label of the Work products disclosure toggle. */
+    workMenuToggle: string;
+    /** Last item of the Work products menu, leading to /work. */
+    allWork: string;
     appearance: string;
     languageLabel: string;
     themeModes: {
@@ -106,6 +110,11 @@ export interface SiteContent {
       heading: string;
       intro: string;
       note: string;
+      /** Studio uses its own product (Yillee) daily; owner-confirmed 2026-12-04. */
+      ownProduct: {
+        text: string;
+        linkLabel: string;
+      };
       stages: {
         number: string;
         title: string;
@@ -327,6 +336,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       studio: 'Studio',
       contact: 'Contact',
       cta: "Let's Talk",
+      workMenuToggle: 'Show products',
+      allWork: 'All work',
       appearance: 'Appearance',
       languageLabel: 'Language',
       themeModes: {
@@ -481,6 +492,10 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         intro:
           'Every project brings its own context, timeline, and priorities. Rather than forcing clients through a rigid bureaucracy, we guide engagements through four adaptable stages:',
         note: 'This framework outlines our general working approach—each engagement is tailored to the specific scope, maturity, and needs of the project.',
+        ownProduct: {
+          text: 'We run the studio itself on Yillee, the CRM we build for web studios: our leads, quotes and projects are organised there every day.',
+          linkLabel: 'See Yillee',
+        },
         stages: [
           {
             number: '01',
@@ -779,6 +794,8 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       studio: 'Studio',
       contact: 'Επικοινωνία',
       cta: 'Ας Μιλήσουμε',
+      workMenuToggle: 'Εμφάνιση προϊόντων',
+      allWork: 'Όλα τα έργα',
       appearance: 'Εμφάνιση',
       languageLabel: 'Γλώσσα',
       themeModes: {
@@ -933,6 +950,10 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         intro:
           'Κάθε έργο έχει τις δικές του ανάγκες, προτεραιότητες και ιδιαιτερότητες. Αντί για τυποποιημένες διαδικασίες, οργανώνουμε τη συνεργασία μας μέσα από τέσσερα ευέλικτα στάδια:',
         note: 'Τα στάδια αυτά αποτυπώνουν τη γενική μεθοδολογία εργασίας μας και προσαρμόζονται στις πραγματικές απαιτήσεις κάθε έργου.',
+        ownProduct: {
+          text: 'Το ίδιο το studio λειτουργεί με το Yillee, το CRM που αναπτύσσουμε για web studios: εκεί οργανώνουμε καθημερινά τα leads, τις προσφορές και τα έργα μας.',
+          linkLabel: 'Δείτε το Yillee',
+        },
         stages: [
           {
             number: '01',

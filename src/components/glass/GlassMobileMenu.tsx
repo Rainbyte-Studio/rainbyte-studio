@@ -3,6 +3,8 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { SITE_CONTENT } from '../../data/content';
+import { PROJECTS } from '../../data/projects';
+import { getWorkMenuItems } from '../../utils/portfolioExplorer';
 import { GlassThemeSwitcher } from './GlassThemeSwitcher';
 import { GlassButton } from './GlassButton';
 
@@ -15,7 +17,8 @@ interface GlassMobileMenuProps {
   isOpen: boolean;
   navLinks: NavLinkItem[];
   currentView: string;
-  onNavigate: (viewId: string) => void;
+  activeProjectId?: string;
+  onNavigate: (viewId: string, projectId?: string) => void;
   onClose?: () => void;
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
@@ -24,6 +27,7 @@ export const GlassMobileMenu: React.FC<GlassMobileMenuProps> = ({
   isOpen,
   navLinks,
   currentView,
+  activeProjectId,
   onNavigate,
   onClose,
   triggerRef,
@@ -32,6 +36,7 @@ export const GlassMobileMenu: React.FC<GlassMobileMenuProps> = ({
   const copy = SITE_CONTENT[language].nav;
   const shouldReduceMotion = useReducedMotion();
   const menuRef = useRef<HTMLDivElement>(null);
+  const workItems = getWorkMenuItems(PROJECTS, language);
 
   useEffect(() => {
     if (isOpen) {
@@ -107,11 +112,11 @@ export const GlassMobileMenu: React.FC<GlassMobileMenuProps> = ({
                 currentView === link.id ||
                 (link.id === 'work' && currentView === 'project');
               return (
+                <React.Fragment key={link.id}>
                 <button
-                  key={link.id}
                   type="button"
                   onClick={() => onNavigate(link.id)}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={isActive && !(link.id === 'work' && activeProjectId) ? 'page' : undefined}
                   className={`text-left px-4 py-3 min-h-[44px] rounded-2xl type-nav transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF] ${
                     isActive
                       ? 'bg-[#0066DD]/[0.09] dark:bg-[#0A84FF]/[0.16] text-[#0066DD] dark:text-[#64AAFF] font-semibold'
@@ -123,6 +128,30 @@ export const GlassMobileMenu: React.FC<GlassMobileMenuProps> = ({
                     <span className="w-1.5 h-1.5 rounded-full bg-[#0066DD] dark:bg-[#64AAFF] shrink-0" />
                   )}
                 </button>
+                {link.id === 'work' && workItems.length > 0 && (
+                  <ul className="flex flex-col gap-0.5 ml-4 pl-3 border-l border-black/[0.08] dark:border-white/[0.10]">
+                    {workItems.map((item) => {
+                      const current = activeProjectId === item.id;
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('project', item.id)}
+                            aria-current={current ? 'page' : undefined}
+                            className={`w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF] ${
+                              current
+                                ? 'text-[#0066DD] dark:text-[#64AAFF] font-semibold bg-[#0066DD]/[0.09] dark:bg-[#0A84FF]/[0.16]'
+                                : 'text-[#5A5D65] dark:text-[#A1A4AE] hover:text-[#17181B] dark:hover:text-[#F5F5F7]'
+                            }`}
+                          >
+                            {item.title}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                </React.Fragment>
               );
             })}
           </nav>

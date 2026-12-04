@@ -7,14 +7,18 @@ import { SITE_CONTENT } from '../../data/content';
 import { GlassThemeSwitcher } from './GlassThemeSwitcher';
 import { GlassMobileMenu } from './GlassMobileMenu';
 import { GlassButton } from './GlassButton';
+import { GlassWorkMenu } from './GlassWorkMenu';
 
 interface GlassNavbarProps {
   currentView: string;
+  /** Open product page id, used to mark the current item in the Work menu. */
+  activeProjectId?: string;
   onNavigate: (view: string, projectId?: string) => void;
 }
 
 export const GlassNavbar: React.FC<GlassNavbarProps> = ({
   currentView,
+  activeProjectId,
   onNavigate,
 }) => {
   const { resolvedTheme } = useTheme();
@@ -42,10 +46,12 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
     { id: 'contact', label: copy.contact },
   ];
 
-  const handleNavClick = (viewId: string) => {
+  const handleNavClick = (viewId: string, projectId?: string) => {
     setMobileMenuOpen(false);
-    onNavigate(viewId);
+    onNavigate(viewId, projectId);
   };
+
+  const currentProjectId = currentView === 'project' ? activeProjectId : undefined;
 
   // Official Rainbyte Studio Logo: Black in Light Mode, White in Dark Mode
   const logoSrc = resolvedTheme === 'dark' ? LOGO_WHITE_PATH : LOGO_BLACK_PATH;
@@ -90,6 +96,17 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
               const isActive =
                 currentView === link.id ||
                 (link.id === 'work' && currentView === 'project');
+              if (link.id === 'work') {
+                return (
+                  <GlassWorkMenu
+                    key={link.id}
+                    label={link.label}
+                    isActive={isActive}
+                    activeProjectId={currentProjectId}
+                    onNavigate={handleNavClick}
+                  />
+                );
+              }
               return (
                 <button
                   key={link.id}
@@ -185,6 +202,7 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
         isOpen={mobileMenuOpen}
         navLinks={navLinks}
         currentView={currentView}
+        activeProjectId={currentProjectId}
         onNavigate={handleNavClick}
         onClose={() => setMobileMenuOpen(false)}
         triggerRef={mobileMenuTriggerRef}
