@@ -1,6 +1,7 @@
 import type { Language, Project } from '../types/portfolio.ts';
 import { PUBLISHED_PROJECTS } from '../data/projects.ts';
 import { SITE_CONTENT } from '../data/content.ts';
+import { HREFLANG, localizePath, OG_LOCALE, splitLocalePath } from './locale.ts';
 
 /**
  * Route-level metadata shared by the browser (document head updates) and the
@@ -42,7 +43,8 @@ const PROJECT_ROUTE = /^\/(?:project|work)\/([^/?#]+)\/?$/;
 
 /** Returns `/work` for a retired project URL, otherwise null. */
 export const getLegacyRedirect = (pathname: string): string | null => {
-  const match = pathname.match(PROJECT_ROUTE);
+  const { language, path } = splitLocalePath(pathname);
+  const match = path.match(PROJECT_ROUTE);
   if (!match) return null;
   let slug: string;
   try {
@@ -50,7 +52,7 @@ export const getLegacyRedirect = (pathname: string): string | null => {
   } catch {
     return null;
   }
-  return RETIRED_PROJECT_SLUGS.includes(slug) ? '/work' : null;
+  return RETIRED_PROJECT_SLUGS.includes(slug) ? localizePath('/work', language) : null;
 };
 
 export interface RouteMeta {
@@ -64,10 +66,25 @@ export interface RouteMeta {
   ogType: 'website' | 'article';
   /** Route-specific structured data (the site-wide organization lives in index.html). */
   jsonLd: Record<string, unknown>[] | null;
+  /** Page language, from the URL (`/el/...` is Greek). */
+  language: Language;
+  /** Absolute URLs of every language version, for hreflang. */
+  alternates: Record<Language, string>;
 }
 
 const absolute = (pathOrUrl: string) =>
   /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_ORIGIN}${pathOrUrl}`;
+
+/** Absolute URL of an unprefixed route in a language (home has no trailing slash). */
+const localeUrl = (route: string, language: Language) => {
+  const localized = localizePath(route, language);
+  return localized === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${localized}`;
+};
+
+const alternatesFor = (route: string): Record<Language, string> => ({
+  en: localeUrl(route, 'en'),
+  el: localeUrl(route, 'el'),
+});
 
 const truncate = (text: string, max = 160) => {
   if (text.length <= max) return text;
@@ -95,7 +112,8 @@ const projectMeta = (project: Project, language: Language): RouteMeta => {
   const loc = language === 'el' ? project.el : undefined;
   const subtitle = loc?.subtitle || project.subtitle;
   const overview = loc?.overview || project.overview;
-  const canonical = `${SITE_ORIGIN}/project/${project.slug}`;
+  const route = `/project/${project.slug}`;
+  const canonical = localeUrl(route, language);
 
   const app: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -115,12 +133,12 @@ const projectMeta = (project: Project, language: Language): RouteMeta => {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: localeUrl('/', language) },
       {
         '@type': 'ListItem',
         position: 2,
         name: language === 'el' ? 'Έργα' : 'Work',
-        item: `${SITE_ORIGIN}/work`,
+        item: localeUrl('/work', language),
       },
       { '@type': 'ListItem', position: 3, name: project.title, item: canonical },
     ],
@@ -134,6 +152,8 @@ const projectMeta = (project: Project, language: Language): RouteMeta => {
     imageAlt: `${project.title} — ${subtitle}`,
     ogType: 'article',
     jsonLd: [app, breadcrumbs],
+    language,
+    alternates: alternatesFor(route),
   };
 };
 
@@ -141,9 +161,13 @@ const projectMeta = (project: Project, language: Language): RouteMeta => {
  * Metadata for a pathname. Unknown or unpublished project slugs get the Work
  * page metadata, matching the client router's fallback.
  */
-export const getRouteMeta = (pathname: string, language: Language = 'en'): RouteMeta => {
+export const getRouteMeta = (pathname: string, fallbackLanguage: Language = 'en'): RouteMeta => {
+  // A `/el` prefix decides the language; unprefixed paths use the fallback
+  // (English on the server, which has no stored preference).
+  const locale = splitLocalePath((pathname || '/').split(/[?#]/)[0]);
+  const language: Language = locale.explicit ? locale.language : fallbackLanguage;
   const seo = SITE_CONTENT[language].seo;
-  const path = (pathname || '/').split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  const path = locale.path.replace(/\/+$/, '') || '/';
 
   const projectMatch = path.match(PROJECT_ROUTE);
   if (projectMatch) {
@@ -160,11 +184,13 @@ export const getRouteMeta = (pathname: string, language: Language = 'en'): Route
   const page = (key: keyof typeof seo, route: string, ogType: RouteMeta['ogType'] = 'website'): RouteMeta => ({
     title: seo[key].title,
     description: seo[key].description,
-    canonical: route === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${route}`,
+    canonical: localeUrl(route, language),
     image: absolute(DEFAULT_OG_IMAGE),
     imageAlt: SITE_NAME,
     ogType,
     jsonLd: null,
+    language,
+    alternates: alternatesFor(route),
   });
 
   if (projectMatch || path === '/work') {
@@ -178,7 +204,7 @@ export const getRouteMeta = (pathname: string, language: Language = 'en'): Route
         hasPart: PUBLISHED_PROJECTS.map((p) => ({
           '@type': 'WebApplication',
           name: p.title,
-          url: `${SITE_ORIGIN}/project/${p.slug}`,
+          url: localeUrl(`/project/${p.slug}`, language),
         })),
       },
     ];
@@ -190,8 +216,8 @@ export const getRouteMeta = (pathname: string, language: Language = 'en'): Route
   return page('home', '/');
 };
 
-/** Public, indexable URLs for sitemap.xml. */
-export const getSitemapPaths = (): string[] => [
+/** Public, indexable routes (unprefixed); each exists in English and Greek. */
+export const getSitemapRoutes = (): string[] => [
   '/',
   '/work',
   '/services',
@@ -200,14 +226,33 @@ export const getSitemapPaths = (): string[] => [
   ...PUBLISHED_PROJECTS.map((p) => `/project/${p.slug}`),
 ];
 
+/** Every public URL path in sitemap.xml: English routes, then their Greek versions. */
+export const getSitemapPaths = (): string[] => [
+  ...getSitemapRoutes(),
+  ...getSitemapRoutes().map((route) => localizePath(route, 'el')),
+];
+
+const sitemapLoc = (route: string, language: Language) => {
+  const localized = localizePath(route, language);
+  return localized === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${localized}`;
+};
+
 export const buildSitemapXml = (lastmod: string): string => {
-  const urls = getSitemapPaths()
-    .map((p) => {
-      const loc = p === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${p}`;
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
-    })
+  const languages: Language[] = ['en', 'el'];
+  const urls = languages
+    .flatMap((language) =>
+      getSitemapRoutes().map((route) => {
+        const links = [
+          ...languages.map(
+            (alt) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[alt]}" href="${sitemapLoc(route, alt)}" />`
+          ),
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${sitemapLoc(route, 'en')}" />`,
+        ].join('\n');
+        return `  <url>\n    <loc>${sitemapLoc(route, language)}</loc>\n${links}\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+      })
+    )
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -236,6 +281,7 @@ const setTagAttr = (html: string, selector: RegExp, attr: string, value: string)
  */
 export const renderHeadForRoute = (template: string, meta: RouteMeta): string => {
   let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  html = html.replace(/<html([^>]*?)\slang="[^"]*"/, `<html$1 lang="${HREFLANG[meta.language]}"`);
 
   const metaTags: Array<[RegExp, string, string]> = [
     [/<meta\s+name="description"[^>]*>/, 'content', meta.description],
@@ -254,9 +300,17 @@ export const renderHeadForRoute = (template: string, meta: RouteMeta): string =>
   // Drop any previous route-level image / JSON-LD tags, then add fresh ones.
   html = html
     .replace(/\s*<meta\s+(?:property|name)="(?:og:image|og:image:[a-z]+|twitter:image|twitter:image:alt)"[^>]*>/g, '')
-    .replace(/\s*<script type="application\/ld\+json" data-route-jsonld>[\s\S]*?<\/script>/g, '');
+    .replace(/\s*<script type="application\/ld\+json" data-route-jsonld>[\s\S]*?<\/script>/g, '')
+    .replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>/g, '')
+    .replace(/\s*<meta\s+property="og:locale(?::alternate)?"[^>]*>/g, '');
 
+  const otherLanguage: Language = meta.language === 'el' ? 'en' : 'el';
   const extra = [
+    `<link rel="alternate" hreflang="en" href="${escapeHtml(meta.alternates.en)}" />`,
+    `<link rel="alternate" hreflang="el" href="${escapeHtml(meta.alternates.el)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.alternates.en)}" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[meta.language]}" />`,
+    `<meta property="og:locale:alternate" content="${OG_LOCALE[otherLanguage]}" />`,
     `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
     `<meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />`,
     `<meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />`,

@@ -1,3 +1,4 @@
+import { splitLocalePath } from '../seo/locale.ts';
 import type {
   ContactFormData,
   Language,
@@ -673,7 +674,8 @@ export function parseExplorerRoute(
   projects: Project[]
 ): ParsedExplorerRoute {
   const publishedProjects = getPublishedProjects(projects);
-  let rawPath = pathname.replace(/^\/+|\/+$/g, '').trim();
+  // The `/el` language prefix is not part of the route.
+  let rawPath = splitLocalePath(pathname).path.replace(/^\/+|\/+$/g, '').trim();
   let queryString = search.startsWith('?') ? search.slice(1) : search;
 
   const cleanHash = hash.replace(/^#\/?/, '').trim();

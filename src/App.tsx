@@ -40,6 +40,8 @@ const RouteFallback: React.FC = () => (
 import { ProjectCategory } from './types/portfolio';
 import { InquiryLaunchContext } from './types/inquiry';
 import { getRouteMeta } from './seo/routeMeta';
+import type { Language } from './types/portfolio';
+import { localizePath, splitLocalePath } from './seo/locale';
 import { applyRouteMeta } from './seo/applyRouteMeta';
 import { PUBLISHED_PROJECTS } from './data/projects';
 import { SITE_CONTENT } from './data/content';
@@ -81,22 +83,30 @@ function writeStoredWorkState(state: StoredWorkExplorerState): void {
   }
 }
 
+// Language of the URLs written to history. Routes are built unprefixed
+// (buildExplorerUrl) and get the `/el` prefix here; AppShell keeps this in
+// step with the active language.
+let urlLanguage: Language = 'en';
+
 function pushUrlIfChanged(nextUrl: string): void {
+  const target = localizePath(nextUrl, urlLanguage);
   const currentUrl = `${window.location.pathname}${window.location.search}`;
-  if (currentUrl !== nextUrl || window.location.hash) {
-    window.history.pushState(null, '', nextUrl);
+  if (currentUrl !== target || window.location.hash) {
+    window.history.pushState(null, '', target);
   }
 }
 
 function replaceUrlIfChanged(nextUrl: string): void {
+  const target = localizePath(nextUrl, urlLanguage);
   const currentUrl = `${window.location.pathname}${window.location.search}`;
-  if (currentUrl !== nextUrl || window.location.hash) {
-    window.history.replaceState(null, '', nextUrl);
+  if (currentUrl !== target || window.location.hash) {
+    window.history.replaceState(null, '', target);
   }
 }
 
 const AppShell: React.FC = () => {
-  const { language } = useLanguage();
+  const { language, setLanguage } = useLanguage();
+  urlLanguage = language;
 
   const initialRoute = parseExplorerRoute(
     window.location.pathname,
@@ -134,9 +144,20 @@ const AppShell: React.FC = () => {
     replaceUrlIfChanged(canonicalUrl);
   }, []);
 
+  // Switching language moves to the same page in the other language
+  // (`/work` <-> `/el/work`) without adding a history entry.
+  useEffect(() => {
+    const { path } = splitLocalePath(window.location.pathname);
+    replaceUrlIfChanged(`${path}${window.location.search}`);
+  }, [language]);
+
   // Listen to browser Back / Forward (popstate) and route hashchange
   useEffect(() => {
     const syncFromLocation = () => {
+      // The URL decides the language when moving through history.
+      const urlLocale = splitLocalePath(window.location.pathname).language;
+      urlLanguage = urlLocale;
+      setLanguage(urlLocale);
       const parsed = parseExplorerRoute(
         window.location.pathname,
         window.location.search,
@@ -184,7 +205,7 @@ const AppShell: React.FC = () => {
         : currentView === 'home'
         ? '/'
         : `/${currentView}`;
-    applyRouteMeta(getRouteMeta(routePath, language));
+    applyRouteMeta(getRouteMeta(localizePath(routePath, language), language));
   }, [currentView, activeProjectId, language]);
 
   // Prefetch the code-split views once the page is idle.
