@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import {
   CONTACT_EMAILS,
   PROJECTS,
@@ -54,6 +55,7 @@ import {
   buildSitemapXml,
   getLegacyRedirect,
   getRouteMeta,
+  getRouteStatus,
   getSitemapPaths,
   renderHeadForRoute,
 } from '../seo/routeMeta.ts';
@@ -1366,7 +1368,68 @@ async function runSeoAndProductFeatureTests() {
   assert.equal(org.identifier.value, '153732409000');
   assert.ok(org.sameAs.length >= 3);
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (14 suites).');
+  // S15. Real 404s and security headers (2026-12-04)
+  assert.equal(parseExplorerRoute('/asdf', '', '', PROJECTS).view, 'notfound');
+  assert.equal(parseExplorerRoute('/el/asdf', '', '', PROJECTS).view, 'notfound');
+  assert.equal(parseExplorerRoute('/', '', '', PROJECTS).view, 'home');
+  for (const ok of ['/', '/el', '/home', '/work', '/el/work', '/services', '/studio', '/contact', '/privacy', '/el/privacy', '/project/yillee', '/el/project/heyroq', '/work/alongby', '/services/']) {
+    assert.equal(getRouteStatus(ok), 200, `${ok} must be 200`);
+  }
+  for (const missing of ['/asdf', '/el/asdf', '/project/unknown', '/el/project/unknown', '/project/draft-fixture', '/project/%E0%A4%A', '/wp-admin', '/index.php']) {
+    assert.equal(getRouteStatus(missing), 404, `${missing} must be 404`);
+  }
+  const nf = getRouteMeta('/asdf');
+  assert.ok(nf.noindex && nf.title === SITE_CONTENT.en.seo.notFound.title);
+  assert.equal(getRouteMeta('/el/asdf').title, SITE_CONTENT.el.seo.notFound.title);
+  assert.ok(getRouteMeta('/project/unknown').noindex, 'Unknown project shows Work but is noindex');
+  assert.ok(!getRouteMeta('/work').noindex && !getRouteMeta('/').noindex);
+  const nfHtml = renderHeadForRoute(template, nf);
+  assert.ok(nfHtml.includes('<meta name="robots" content="noindex" />'));
+  assert.ok(!nfHtml.includes('hreflang='), 'Not-found pages carry no hreflang');
+  const backToOk = renderHeadForRoute(nfHtml, getRouteMeta('/work'));
+  assert.ok(!backToOk.includes('name="robots"'), 'robots noindex must not leak into other pages');
+
+  const fixtureDist = fs.mkdtempSync(path.join(os.tmpdir(), 'rainbyte-dist-'));
+  fs.writeFileSync(path.join(fixtureDist, 'index.html'), template);
+  const prodApp = await createAppServer({ isProduction: true, mountViteInDev: false, distPath: fixtureDist });
+  const prodServer = prodApp.listen(0);
+  try {
+    const { port } = prodServer.address() as { port: number };
+    const get = (p: string) => fetch(`http://127.0.0.1:${port}${p}`, { redirect: 'manual' });
+    const home = await get('/');
+    assert.equal(home.status, 200);
+    assert.equal(home.headers.get('strict-transport-security'), 'max-age=31536000');
+    assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(home.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+    assert.ok(home.headers.get('permissions-policy')?.includes('camera=()'));
+    assert.ok(home.headers.get('content-security-policy')?.startsWith("frame-ancestors 'self'"));
+    const ro = home.headers.get('content-security-policy-report-only') || '';
+    assert.ok(ro.includes("default-src 'self'") && ro.includes('https://www.googletagmanager.com') && ro.includes('report-uri /api/csp-report'));
+    const missing = await get('/asdf');
+    assert.equal(missing.status, 404);
+    assert.ok((await missing.text()).includes('noindex'));
+    const elMissing = await get('/el/asdf');
+    assert.equal(elMissing.status, 404);
+    assert.ok((await elMissing.text()).includes('<html lang="el"'));
+    assert.equal((await get('/project/unknown')).status, 404);
+    assert.equal((await get('/el/privacy')).status, 200);
+    assert.equal((await get('/project/playlab')).status, 301, 'Retired slugs still redirect');
+    const apiMissing = await get('/api/nope');
+    assert.equal(apiMissing.status, 404);
+    assert.ok(apiMissing.headers.get('content-type')?.includes('application/json'));
+    const csp = await fetch(`http://127.0.0.1:${port}/api/csp-report`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/csp-report' },
+      body: JSON.stringify({ 'csp-report': { 'effective-directive': 'script-src', 'blocked-uri': 'https://evil.example/x.js?token=secret' } }),
+    });
+    assert.equal(csp.status, 204);
+  } finally {
+    prodServer.close();
+    fs.rmSync(fixtureDist, { recursive: true, force: true });
+  }
+  assert.ok(read('src/App.tsx').includes("<NotFoundView onNavigate={handleNavigate} />"));
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (15 suites).');
 }
 
 runPortfolioExplorerTests();

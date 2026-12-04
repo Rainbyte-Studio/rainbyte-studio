@@ -37,8 +37,15 @@ export const applyRouteMeta = (meta: RouteMeta) => {
   upsertMeta('property', 'og:locale', OG_LOCALE[meta.language]);
   upsertMeta('property', 'og:locale:alternate', OG_LOCALE[meta.language === 'el' ? 'en' : 'el']);
 
+  // Not-found pages: noindex and no hreflang.
+  document.head.querySelectorAll('meta[name="robots"]').forEach((node) => node.remove());
+  if (meta.noindex) {
+    upsertMeta('name', 'robots', 'noindex');
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+  }
+
   // hreflang alternates for every language version (x-default is English).
-  const alternates: Array<[string, string]> = [
+  const alternates: Array<[string, string]> = meta.noindex ? [] : [
     ['en', meta.alternates.en],
     ['el', meta.alternates.el],
     ['x-default', meta.alternates.en],

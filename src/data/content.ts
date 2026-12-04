@@ -15,6 +15,7 @@ export interface SiteContent {
     studio: { title: string; description: string };
     contact: { title: string; description: string };
     privacy: { title: string; description: string };
+    notFound: { title: string; description: string };
   };
   nav: {
     home: string;
@@ -336,6 +337,10 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         title: 'Privacy & Cookies | Rainbyte Studio',
         description:
           'What personal data rainbyte.studio collects, why, where it goes, which cookies it uses and how to exercise your rights.',
+      },
+      notFound: {
+        title: 'Page not found | Rainbyte Studio',
+        description: 'This page does not exist. Explore the work, services and studio of Rainbyte Studio.',
       },
     },
     nav: {
@@ -801,6 +806,10 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         title: 'Απόρρητο & Cookies | Rainbyte Studio',
         description:
           'Ποια προσωπικά δεδομένα συλλέγει το rainbyte.studio, γιατί, πού καταλήγουν, ποια cookies χρησιμοποιεί και πώς ασκείτε τα δικαιώματά σας.',
+      },
+      notFound: {
+        title: 'Η σελίδα δεν βρέθηκε | Rainbyte Studio',
+        description: 'Αυτή η σελίδα δεν υπάρχει. Δείτε τα έργα, τις υπηρεσίες και το studio της Rainbyte Studio.',
       },
     },
     nav: {
