@@ -5,7 +5,9 @@ import {
   CONTACT_EMAILS,
   LOGO_WHITE_PATH,
   LOGO_BLACK_PATH,
+  PUBLISHED_PROJECTS,
 } from '../data/projects';
+import { PRODUCT_COPY } from '../data/productCopy';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONTENT } from '../data/content';
@@ -21,6 +23,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { language, setLanguage } = useLanguage();
   const copy = SITE_CONTENT[language].footer;
   const navCopy = SITE_CONTENT[language].nav;
+  const productCopy = PRODUCT_COPY[language];
+  // Published products with a public site; drafts never appear.
+  const footerProducts = PUBLISHED_PROJECTS.filter((p) => p.projectUrl);
   const [logoError, setLogoError] = useState(false);
 
   const logoSrc = resolvedTheme === 'dark' ? LOGO_WHITE_PATH : LOGO_BLACK_PATH;
@@ -32,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-14 md:py-20">
         {/* Studio Details Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12">
           {/* Col 1: Studio info & Official Logo */}
           <div className="sm:col-span-2 min-w-0">
             <div className="mb-4">
@@ -85,7 +90,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Col 3: Direct Connect */}
+          {/* Col 3: Our products (external sites) */}
+          {footerProducts.length > 0 && (
+            <div className="min-w-0">
+              <div className="type-eyebrow text-[#17181B] dark:text-[#F5F5F7] mb-4">
+                {copy.productsTitle}
+              </div>
+              <ul className="space-y-2.5">
+                {footerProducts.map((product) => (
+                  <li key={product.id}>
+                    <a
+                      href={product.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex flex-col rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+                    >
+                      <span className="type-nav inline-flex items-center gap-1.5 group-hover:text-[#0066DD] dark:group-hover:text-[#64AAFF] transition-colors">
+                        {product.title}
+                        <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                      </span>
+                      <span className="font-mono text-xs text-[#767A84] dark:text-[#7D818C]">
+                        {new URL(product.projectUrl!).hostname}
+                      </span>
+                      <span className="sr-only"> {productCopy.opensProductSite}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Col 4: Direct Connect */}
           <div className="min-w-0">
             <div className="type-eyebrow text-[#17181B] dark:text-[#F5F5F7] mb-4">
               {copy.inquiriesTitle}
