@@ -1249,6 +1249,8 @@ async function runSeoAndProductFeatureTests() {
     const c = CONSENT_COPY[lang];
     assert.ok(c.title && c.body && c.accept && c.decline && c.regionLabel && c.footerLink, `${lang} consent copy`);
   }
+  assert.equal(GA_MEASUREMENT_ID, 'G-610C87RGLH', 'Use the standalone rainbyte.studio stream');
+  assert.ok(!read('src/analytics/analytics.ts').includes("= 'G-5P3GYFCR4X'"), 'Never load the shared Google tag');
   assert.ok(isAnalyticsHost('rainbyte.studio') && isAnalyticsHost('www.rainbyte.studio'));
   assert.ok(!isAnalyticsHost('localhost') && !isAnalyticsHost('rainbyte-studio.run.app'), 'No analytics outside production');
   assert.ok(!read('index.html').includes('googletagmanager'), 'index.html must not load Google tags before consent');
