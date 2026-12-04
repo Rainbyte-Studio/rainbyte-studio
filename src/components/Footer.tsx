@@ -8,6 +8,8 @@ import {
   PUBLISHED_PROJECTS,
 } from '../data/projects';
 import { PRODUCT_COPY } from '../data/productCopy';
+import { CONSENT_COPY } from '../data/consentCopy';
+import { openConsentSettings } from '../analytics/analytics';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONTENT } from '../data/content';
@@ -193,8 +195,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           id="site-footer-bottom"
           className="pt-8 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-4 type-meta text-[#5A5D65] dark:text-[#A1A4AE]"
         >
-          <div className="text-center md:text-left">
-            © {currentYear} {copy.rightsReserved}
+          <div className="text-center md:text-left flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
+            <span>© {currentYear} {copy.rightsReserved}</span>
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="underline underline-offset-4 decoration-1 hover:text-[#0066DD] dark:hover:text-[#64AAFF] cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+            >
+              {CONSENT_COPY[language].footerLink}
+            </button>
           </div>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 max-w-full">
             <div className="inline-flex items-center p-1 rounded-full liquid-glass gap-0.5">
