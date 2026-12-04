@@ -324,7 +324,11 @@ const AppShell: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F7F8] dark:bg-[#101113] text-[#17181B] dark:text-[#F5F5F7] font-sans transition-colors duration-300">
       {/* Floating Liquid Glass Navigation Bar */}
-      <GlassNavbar currentView={currentView} onNavigate={handleNavigate} />
+      <GlassNavbar
+        currentView={currentView}
+        activeProjectId={activeProjectId}
+        onNavigate={handleNavigate}
+      />
 
       {/* Main View Area */}
       <main className="flex-1">

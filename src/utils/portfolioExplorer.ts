@@ -98,6 +98,27 @@ export function getPublishedProjects(projects: Project[]): Project[] {
   return projects.filter(isProjectPublished);
 }
 
+export interface WorkMenuItem {
+  id: string;
+  title: string;
+  subtitle: string;
+}
+
+/**
+ * Items of the navbar Work menu: published projects only, in catalog order,
+ * with the localized subtitle. Unpublished projects never appear.
+ */
+export function getWorkMenuItems(
+  projects: Project[],
+  language: 'en' | 'el'
+): WorkMenuItem[] {
+  return getPublishedProjects(projects).map((p) => ({
+    id: p.id,
+    title: p.title,
+    subtitle: (language === 'el' && p.el?.subtitle) || p.subtitle,
+  }));
+}
+
 /**
  * Returns the verified categories a project belongs to.
  * Supports single-category and multi-category projects.

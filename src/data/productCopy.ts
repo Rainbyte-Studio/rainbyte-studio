@@ -9,6 +9,7 @@ export const PRODUCT_COPY = {
     roleLabel: 'Studio role',
     timelineLabel: 'Timeline',
     highlightsHeading: 'Key decisions',
+    studioUseHeading: 'Used by our own studio',
     viewDemo: 'Demo',
     viewScreenshots: 'Screenshots',
     mediaSwitchLabel: 'Choose preview',
@@ -25,6 +26,7 @@ export const PRODUCT_COPY = {
     roleLabel: 'Ρόλος studio',
     timelineLabel: 'Χρονοδιάγραμμα',
     highlightsHeading: 'Βασικές αποφάσεις',
+    studioUseHeading: 'Το χρησιμοποιούμε κι εμείς',
     viewDemo: 'Demo',
     viewScreenshots: 'Στιγμιότυπα',
     mediaSwitchLabel: 'Επιλογή προεπισκόπησης',
@@ -42,5 +44,6 @@ export const getLocalizedCaseStudy = (project: Project, language: Language) => {
     role: loc?.role || project.role,
     timeline: loc?.timeline || project.timeline,
     highlights: loc?.highlights?.length ? loc.highlights : project.highlights || [],
+    studioUse: loc?.studioUse || project.studioUse,
   };
 };

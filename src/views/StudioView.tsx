@@ -15,7 +15,7 @@ interface StudioViewProps {
   onNavigate: (view: string, projectId?: string) => void;
 }
 
-export const StudioView: React.FC<StudioViewProps> = () => {
+export const StudioView: React.FC<StudioViewProps> = ({ onNavigate }) => {
   const { language } = useLanguage();
   const copy = SITE_CONTENT[language].studio;
   const principlesList = language === 'el' ? STUDIO_PRINCIPLES_EL : STUDIO_PRINCIPLES;
@@ -154,6 +154,17 @@ export const StudioView: React.FC<StudioViewProps> = () => {
 
         <p className="type-meta text-[#5A5D65] dark:text-[#A1A4AE]">
           {copy.approach.note}
+        </p>
+
+        <p className="type-body text-[#5A5D65] dark:text-[#A1A4AE] mt-6 max-w-[70ch]">
+          {copy.approach.ownProduct.text}{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('project', 'yillee')}
+            className="inline font-semibold text-[#0066DD] dark:text-[#64AAFF] underline underline-offset-4 decoration-1 hover:decoration-2 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+          >
+            {copy.approach.ownProduct.linkLabel}
+          </button>
         </p>
       </section>
 

@@ -25,6 +25,7 @@ import {
   getProjectCoverFitClass,
   getPublishedProjects,
   getRelatedProjects,
+  getWorkMenuItems,
   isProjectPublished,
   parseExplorerRoute,
 } from './portfolioExplorer';
@@ -1056,7 +1057,44 @@ async function runSeoAndProductFeatureTests() {
     'LanguageContext must read localStorage inside try/catch (blocked storage must not blank the page)'
   );
 
-  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (7 suites).');
+  // S8. Work products menu and "used by our own studio" (2026-12-04)
+  for (const lang of ['en', 'el'] as const) {
+    const items = getWorkMenuItems(PROJECTS, lang);
+    assert.deepEqual(
+      items.map((i) => i.id),
+      PUBLISHED_PROJECTS.map((p) => p.id),
+      `${lang} Work menu must list exactly the published projects, in catalog order`
+    );
+    for (const item of items) assert.ok(item.subtitle.trim(), `${lang} ${item.id} menu subtitle`);
+    const nav = SITE_CONTENT[lang].nav;
+    assert.ok(nav.workMenuToggle.trim() && nav.allWork.trim(), `${lang} Work menu copy`);
+    const own = SITE_CONTENT[lang].studio.approach.ownProduct;
+    assert.ok(own.text.includes('Yillee') && own.linkLabel.includes('Yillee'), `${lang} Studio own-product line`);
+    assert.ok(PRODUCT_COPY[lang].studioUseHeading.trim(), `${lang} studio-use heading`);
+  }
+  const unpublishedProbe = { ...PROJECTS[0], id: 'draft-probe', published: false, visibility: 'draft' } as Project;
+  assert.ok(
+    !getWorkMenuItems([...PROJECTS, unpublishedProbe], 'en').some((i) => i.id === 'draft-probe'),
+    'Unpublished projects must never appear in the Work menu'
+  );
+  const yillee = PROJECTS.find((p) => p.id === 'yillee')!;
+  assert.ok(yillee.studioUse && yillee.el?.studioUse, 'Yillee studio-use copy must exist in EN and EL');
+  for (const p of PROJECTS.filter((x) => x.id !== 'yillee')) {
+    assert.equal(p.studioUse, undefined, `${p.id} has no owner-confirmed studio use`);
+  }
+  const workMenuSource = read('src/components/glass/GlassWorkMenu.tsx');
+  assert.ok(workMenuSource.includes('aria-expanded') && workMenuSource.includes('aria-controls'));
+  assert.ok(!workMenuSource.includes('role="menu"'), 'Work menu is a disclosure of links, not role=menu');
+  assert.ok(workMenuSource.includes("go('work')"), 'Work label must still navigate to /work');
+  assert.ok(read('src/components/glass/GlassNavbar.tsx').includes('<GlassWorkMenu'));
+  assert.ok(read('src/components/glass/GlassMobileMenu.tsx').includes('getWorkMenuItems'));
+  assert.ok(read('src/views/StudioView.tsx').includes("onNavigate('project', 'yillee')"));
+  for (const file of ['GlassNavbar.tsx', 'GlassMobileMenu.tsx', 'GlassWorkMenu.tsx']) {
+    assert.ok(!/app\.yillee\.com|yillee\.com/.test(read(`src/components/glass/${file}`)), `${file}: no external Yillee/login link in navigation`);
+  }
+  assert.ok(read('src/views/ProjectDetailView.tsx').includes('caseStudy.studioUse'));
+
+  console.log('All SEO, redirect, pause-control, product feature and regression tests passed (8 suites).');
 }
 
 runPortfolioExplorerTests();

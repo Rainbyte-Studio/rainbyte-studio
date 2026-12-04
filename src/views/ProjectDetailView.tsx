@@ -398,6 +398,17 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               </div>
             )}
 
+            {caseStudy.studioUse && (
+              <div className="rounded-3xl border border-[#0066DD]/20 dark:border-[#64AAFF]/25 bg-[#0066DD]/[0.05] dark:bg-[#0A84FF]/[0.08] p-5 sm:p-6 max-w-[65ch]">
+                <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-2">
+                  {productCopy.studioUseHeading}
+                </h3>
+                <p className="type-body text-[#5A5D65] dark:text-[#A1A4AE]">
+                  {caseStudy.studioUse}
+                </p>
+              </div>
+            )}
+
             {creativeObjective && (
               <div>
                 <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-3">
