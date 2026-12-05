@@ -85,13 +85,15 @@ export function createInquiryDelivery(options: {
     // Transfer only fields needed by the existing CRM Lead model.
     const { inquiryId, idempotencyKey, createdAt, source, selectedServices, referenceProjectId,
       projectDescription, desiredOutcomes, referenceUrl, projectOrigin, budgetRange, timeline,
-      contactName, contactEmail, company, phone } = record;
+      contactName, contactEmail, company, phone, marketingConsentAccepted, consentVersion } = record;
     const body = JSON.stringify({
       event: 'rainbyte.project_inquiry.created',
       schemaVersion: '2026-11-v1',
       record: { inquiryId, idempotencyKey, createdAt, source, selectedServices, referenceProjectId,
         projectDescription, desiredOutcomes, referenceUrl, projectOrigin, budgetRange, timeline,
-        contactName, contactEmail, company, phone },
+        contactName, contactEmail, company, phone,
+        // Optional opt-in to studio news; Yillee records only an explicit true.
+        marketingConsentAccepted: marketingConsentAccepted === true, consentVersion },
     });
     const timestamp = String(Math.floor(now() / 1000));
     const signature = createHmac('sha256', signingSecret).update(timestamp + '.').update(body).digest('hex');
