@@ -7,6 +7,10 @@ const COLLECTION = 'inquiry_outbox';
 const LEASE_MS = 60_000;
 const MAX_ATTEMPTS = 12;
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+/** A queued inquiry older than this is reported as a stale backlog. */
+export const STALE_BACKLOG_MS = 30 * 60_000;
+/** Retries from this attempt on are reported as delayed deliveries. */
+const DELAYED_ATTEMPT = 3;
 export type DeliveryState = 'queued' | 'delivered' | 'failed';
 type Outcome = { state: 'delivered' } | { state: 'retry' | 'failed'; code: string };
 type Entry = {
@@ -35,6 +39,33 @@ export function isValidWebhookDestinationUrl(rawUrl?: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Operational log line. Cloud Run (Cloud Logging) reads `severity` from JSON
+ * output, so log-based alert policies can match on severity and `event`.
+ * Only references, counts and codes: never contact details or project text.
+ */
+export function logOperation(severity: 'INFO' | 'WARNING' | 'ERROR', event: string, fields: Record<string, unknown> = {}) {
+  const line = JSON.stringify({ severity, event, ...fields });
+  if (severity === 'ERROR') console.error(line);
+  else if (severity === 'WARNING') console.warn(line);
+  else console.info(line);
+}
+
+/** Summarises due queue entries that have waited longer than the stale threshold. */
+export function staleBacklogSummary(entries: { state?: string; createdAt?: string; inquiryId?: string }[], nowMs: number) {
+  const stale = entries.filter((entry) => {
+    const created = Date.parse(entry.createdAt ?? '');
+    return entry.state === 'queued' && Number.isFinite(created) && nowMs - created > STALE_BACKLOG_MS;
+  });
+  if (!stale.length) return undefined;
+  const oldest = Math.min(...stale.map((entry) => Date.parse(entry.createdAt!)));
+  return {
+    count: stale.length,
+    oldestAgeMinutes: Math.floor((nowMs - oldest) / 60_000),
+    inquiryIds: stale.map((entry) => entry.inquiryId ?? '').slice(0, 10),
+  };
 }
 
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -106,13 +137,17 @@ export function createInquiryDelivery(options: {
       if (entry.attempts >= MAX_ATTEMPTS) {
         tx.update(ref, { state: 'failed', dueAt: FieldValue.delete(), failureCode: 'retry_limit',
           expiresAt: new Date(now() + RETENTION_MS) });
-        return 'failed';
+        return { terminal: entry.inquiryId, attempts: entry.attempts } as const;
       }
       const attemptNumber = entry.attempts + 1;
       tx.update(ref, { attempts: attemptNumber, dueAt: now() + LEASE_MS });
       return { record: entry.record, attemptNumber };
     });
     if (typeof claim === 'string') return claim;
+    if ('terminal' in claim) {
+      logOperation('ERROR', 'inquiry_delivery_failed', { inquiryId: claim.terminal, attempts: claim.attempts, code: 'retry_limit' });
+      return 'failed';
+    }
 
     const outcome = await deliver(claim.record);
     const state = await db.runTransaction(async (tx) => {
@@ -134,8 +169,14 @@ export function createInquiryDelivery(options: {
         expiresAt: new Date(now() + RETENTION_MS) });
       return 'failed';
     });
-    console.info(JSON.stringify({ event: 'inquiry_delivery', inquiryId: claim.record.inquiryId,
-      state, attempt: claim.attemptNumber, code: outcome.state === 'delivered' ? 'confirmed' : outcome.code }));
+    const code = outcome.state === 'delivered' ? 'confirmed' : outcome.code;
+    const fields = { inquiryId: claim.record.inquiryId, state, attempt: claim.attemptNumber, code };
+    logOperation('INFO', 'inquiry_delivery', fields);
+    if (state === 'failed' && outcome.state !== 'delivered') {
+      logOperation('ERROR', 'inquiry_delivery_failed', { inquiryId: fields.inquiryId, attempts: fields.attempt, code });
+    } else if (state === 'queued' && outcome.state === 'retry' && claim.attemptNumber >= DELAYED_ATTEMPT) {
+      logOperation('WARNING', 'inquiry_delivery_delayed', { inquiryId: fields.inquiryId, attempts: fields.attempt, code });
+    }
     return state;
   }
 
@@ -161,13 +202,15 @@ export function createInquiryDelivery(options: {
         try {
           state = await attempt(id);
         } catch {
-          console.error(JSON.stringify({ event: 'inquiry_attempt_interrupted', inquiryId: accepted.inquiryId }));
+          logOperation('ERROR', 'inquiry_attempt_interrupted', { inquiryId: accepted.inquiryId });
         }
       }
       return { state, inquiryId: accepted.inquiryId, createdAt: accepted.createdAt };
     },
     async drain() {
       const due = await outbox.where('dueAt', '<=', now()).orderBy('dueAt').limit(10).get();
+      const stale = staleBacklogSummary(due.docs.map((doc) => doc.data() as Entry), now());
+      if (stale) logOperation('ERROR', 'inquiry_backlog_stale', stale);
       const results = await Promise.allSettled(due.docs.map((doc) => attempt(doc.id)));
       if (results.some((result) => result.status === 'rejected')) throw new Error('Inquiry drain interrupted');
     },
