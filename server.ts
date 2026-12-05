@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INQUIRY_RECIPIENT_EMAIL } from './src/utils/inquirySubmission.ts';
 import { processServerInquirySubmission } from './src/server/inquirySubmission.ts';
-import { loadInquiryDelivery, type InquiryDelivery } from './src/server/inquiryDelivery.ts';
+import { loadInquiryDelivery, logOperation, type InquiryDelivery } from './src/server/inquiryDelivery.ts';
 import { getLegacyRedirect, getRouteMeta, getRouteStatus, renderHeadForRoute } from './src/seo/routeMeta.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -85,6 +85,7 @@ export async function createAppServer(options?: {
         blockedOrigin = 'unparsable';
       }
       console.warn(JSON.stringify({
+        severity: 'WARNING',
         event: 'csp_violation',
         directive: String(report?.['effective-directive'] ?? report?.effectiveDirective ?? '').slice(0, 60),
         blocked: blockedOrigin,
@@ -168,7 +169,7 @@ export async function createAppServer(options?: {
       await delivery.drain();
       res.sendStatus(204);
     } catch {
-      console.error(JSON.stringify({ event: 'inquiry_drain_interrupted' }));
+      logOperation('ERROR', 'inquiry_drain_interrupted');
       res.sendStatus(503);
     }
   });
