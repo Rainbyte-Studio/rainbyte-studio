@@ -1,8 +1,7 @@
 import React from 'react';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONTENT } from '../data/content';
-import { CONTACT_EMAILS } from '../data/projects';
 import { GlassButton, GlassPanel } from './glass';
 
 interface ContactCTAProps {
@@ -48,7 +47,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ currentView, onNavigate 
             {copy.description}
           </p>
         </div>
-        <div className="w-full sm:w-auto shrink-0 flex flex-col sm:items-end gap-2.5">
+        <div className="w-full sm:w-auto shrink-0">
           <GlassButton
             variant="primary"
             size="lg"
@@ -61,13 +60,6 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ currentView, onNavigate 
             <span>{copy.ctaLabel}</span>
             <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </GlassButton>
-          <a
-            href={`mailto:${CONTACT_EMAILS.general}`}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0066DD] dark:text-[#64AAFF] hover:underline px-1"
-          >
-            <Mail className="w-3.5 h-3.5 shrink-0" />
-            <span>{CONTACT_EMAILS.general}</span>
-          </a>
         </div>
       </GlassPanel>
     </section>
