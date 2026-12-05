@@ -658,7 +658,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     onNavigate('project', previousProject.id);
                   }
                 }}
-                aria-label={`${copy.previousProjectEyebrow}: ${previousProject.title}`}
                 className="group p-5 sm:p-7 md:p-8 rounded-3xl bg-white dark:bg-[#1A1B1E] border border-black/[0.08] dark:border-white/[0.10] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 transition-all flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -696,7 +695,6 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                     onNavigate('project', nextProject.id);
                   }
                 }}
-                aria-label={`${copy.nextProjectEyebrow}: ${nextProject.title}`}
                 className="group p-5 sm:p-7 md:p-8 rounded-3xl bg-white dark:bg-[#1A1B1E] border border-black/[0.08] dark:border-white/[0.10] hover:border-[#0066DD]/35 dark:hover:border-[#64AAFF]/40 transition-all flex flex-col justify-between gap-4 md:text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
               >
                 <div className="flex items-center md:justify-end justify-between gap-3">

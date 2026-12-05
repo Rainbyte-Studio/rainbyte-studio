@@ -77,6 +77,8 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
               <img
                 src={logoSrc}
                 alt="Rainbyte Studio"
+                width={362}
+                height={409}
                 onError={() => setLogoError(true)}
                 className="h-6 sm:h-7 md:h-8 w-auto object-contain"
               />
@@ -176,9 +178,9 @@ export const GlassNavbar: React.FC<GlassNavbarProps> = ({
             <button
               type="button"
               onClick={() => setLanguage(language === 'en' ? 'el' : 'en')}
-              aria-label={copy.languageLabel}
               className="min-w-[40px] min-h-[40px] px-2.5 rounded-full text-xs font-semibold bg-[#0066DD]/[0.09] dark:bg-[#0A84FF]/[0.16] text-[#0066DD] dark:text-[#64AAFF] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
             >
+              <span className="sr-only">{copy.languageLabel}: </span>
               {language === 'en' ? 'EL' : 'EN'}
             </button>
             <GlassThemeSwitcher variant="compact" />

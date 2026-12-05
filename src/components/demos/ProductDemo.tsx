@@ -388,7 +388,7 @@ const HeyroqDemo: React.FC<{ phase: number; language: Language }> = ({
             key={chip}
             className={`h-6 px-2.5 rounded-full text-[10px] font-semibold flex items-center transition-colors duration-500 ${
               (selected ? idx === 1 : idx === 0)
-                ? 'bg-[var(--pd-heyroq)] text-white'
+                ? 'bg-[var(--pd-heyroq-text)] text-white'
                 : 'pd-glass text-[var(--pd-text)]'
             }`}
           >

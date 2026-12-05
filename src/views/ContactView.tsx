@@ -227,9 +227,9 @@ export const ContactView: React.FC<ContactViewProps> = ({
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-[#0066DD] dark:text-[#64AAFF] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <h4 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
+                <h2 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
                   {copy.sidebar.locationTitle}
-                </h4>
+                </h2>
                 <span className="type-meta text-[#5A5D65] dark:text-[#A1A4AE] block mt-0.5">
                   {copy.sidebar.locationTimezone}
                 </span>
@@ -251,9 +251,9 @@ export const ContactView: React.FC<ContactViewProps> = ({
               <span className="type-eyebrow text-[#5A5D65] dark:text-[#A1A4AE] block mb-1.5">
                 {copy.sidebar.channelsEyebrow}
               </span>
-              <h4 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
+              <h2 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
                 {copy.sidebar.channelsTitle}
-              </h4>
+              </h2>
             </div>
             <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">
               {copy.sidebar.channelsBody}

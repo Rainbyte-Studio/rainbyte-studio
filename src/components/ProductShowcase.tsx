@@ -50,10 +50,10 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
       <button
         type="button"
         onClick={() => onOpenProject(active.id)}
-        aria-label={`${featuredLabel}: ${active.title} — ${subtitle}`}
         className="absolute inset-0 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF] rounded-3xl"
       >
-        <div className="absolute inset-0 pb-[88px] sm:pb-[96px]">
+        <span className="sr-only">{`${featuredLabel}: ${active.title} — ${subtitle}`}</span>
+        <div className="absolute inset-0 pb-[88px] sm:pb-[96px]" aria-hidden="true">
           <ProductDemo
             key={active.id}
             productKey={active.artKey as 'yillee' | 'heyroq' | 'alongby'}
@@ -82,7 +82,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
           {!reduced && (
             <DemoPlaybackButton className="pointer-events-auto" />
           )}
-          <div className="pointer-events-auto flex items-center gap-1.5">
+          <div className="pointer-events-auto flex items-center">
             {items.map((item, idx) => {
               const isActive = idx === index % items.length;
               return (
@@ -92,7 +92,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
                   onClick={() => setIndex(idx)}
                   aria-label={item.title}
                   aria-current={isActive ? 'true' : undefined}
-                  className="w-6 h-6 -mx-1 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
+                  className="w-6 h-6 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066DD] dark:focus-visible:ring-[#64AAFF]"
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${

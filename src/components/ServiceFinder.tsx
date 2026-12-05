@@ -184,7 +184,7 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({
                   ? 'Διαδραστικός Οδηγός Υπηρεσιών'
                   : 'Interactive Service Finder'}
               </span>
-              <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7]">
+              <h2 className="type-h3 text-[#17181B] dark:text-[#F5F5F7]">
                 {step === 1 &&
                   (language === 'el'
                     ? '1. Τι θέλετε να δημιουργήσετε;'
@@ -197,7 +197,7 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({
                   (language === 'el'
                     ? '3. Η Προτεινόμενη Κατεύθυνση Έργου'
                     : '3. Your Recommended Project Direction')}
-              </h3>
+              </h2>
             </div>
           </div>
 
@@ -464,9 +464,9 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({
                         : 'Primary Recommended Service'}
                     </span>
                   </div>
-                  <h4 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-1">
+                  <h3 className="type-h3 text-[#17181B] dark:text-[#F5F5F7] mb-1">
                     {recommendation.primaryService.title[language]}
-                  </h4>
+                  </h3>
                   <p className="type-meta-category text-[#0066DD] dark:text-[#64AAFF] mb-3">
                     {recommendation.primaryService.subtitle[language]}
                   </p>
@@ -540,11 +540,11 @@ export const ServiceFinder: React.FC<ServiceFinderProps> = ({
             {recommendation.recommendedProjects.length > 0 && (
               <div>
                 <div className="mb-4">
-                  <h4 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
+                  <h3 className="type-h4 text-[#17181B] dark:text-[#F5F5F7]">
                     {language === 'el'
                       ? 'Σχετικά Έργα από το Portfolio μας'
                       : 'Relevant Portfolio Projects'}
-                  </h4>
+                  </h3>
                   <p className="type-body-sm text-[#5A5D65] dark:text-[#A1A4AE]">
                     {language === 'el'
                       ? 'Επιλεγμένα δημοσιευμένα έργα της Rainbyte Studio που σχετίζονται με τις ανάγκες σας.'
