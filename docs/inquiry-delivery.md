@@ -2,6 +2,8 @@
 
 The Express backend validates the request and commits it to the website's Firestore outbox. It attempts delivery immediately and returns 200 only after a matching Yillee acknowledgement. HTTP 202 means the request is saved for automatic retry. HTTP 502 identifies a saved inquiry whose delivery requires intervention, and HTTP 503 means receipt could not be confirmed. Retrying with identical details and the same key is safe after an ambiguous response. HTTP 409 means the key is already bound to different details. HTTP 422 reports validation errors and HTTP 429 includes Retry-After.
 
+The signed record sent to Yillee includes `marketingConsentAccepted` (true only when the visitor ticked the optional studio-news box) and the `consentVersion` they saw (PR #20). Yillee stores the opt-in on the Lead only when it is explicitly true and keeps it out of the duplicate fingerprint (Yillee 0.3.2).
+
 ## Staging and release
 
 1. Verify the target Yillee workspace and deploy the compatible receiver to staging. Use its existing POST /api/v1/webhooks/rainbyte-inquiries route. Configure Yillee's RAINBYTE_WORKSPACE_ID and two distinct runtime credentials, YILLEE_CRM_API_KEY and YILLEE_CRM_WEBHOOK_SECRET. Each credential must be at least 32 characters.

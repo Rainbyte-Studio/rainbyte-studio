@@ -14,8 +14,10 @@ Status words: **verified** means observed on the live site, **reported** means s
 | Inquiry outbox | Website-owned Cloud Firestore database (`inquiry_outbox` collection) | configured, delivery unverified |
 | Retry job | Cloud Scheduler calls `POST /api/internal/inquiries/drain` about every minute; responses were 204 for the 7 days before 2026-12-05 | verified 2026-12-05 |
 | CRM | Yillee, a separate application and repository. The website never stores leads beyond the outbox | verified |
-| Analytics | GA4 stream `G-610C87RGLH`, loaded only after visitor consent, page views only | verified |
-| Search | Google Search Console Domain property, sitemap `/sitemap.xml` | verified |
+| Analytics | GA4 stream `G-610C87RGLH`, loaded only after visitor consent. Sends page views and Core Web Vitals events (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`). `gtag.js` is injected after the window `load` event, once the browser is idle | verified 2026-12-05 |
+| Compression and caching | The app compresses responses itself (`compression` middleware: brotli, else gzip). Cloud Run does not. Files under `/assets` are content-hashed and served `public, max-age=31536000, immutable`. HTML is `no-cache` | verified 2026-12-05 |
+| Uptime | Cloud Monitoring uptime check `rainbyte.studio home` (HTTPS `/`, every 5 minutes, body must contain `Rainbyte Studio`) | verified 2026-12-05 |
+| Search | Google Search Console Domain property `sc-domain:rainbyte.studio`, sitemap `/sitemap.xml` (18 URLs, resubmitted 2026-12-05) | verified |
 
 ## 2. Release
 
@@ -49,7 +51,9 @@ The seven delivery variables are all-or-nothing: all empty disables automated de
 | `GET /el/privacy` | 200, Greek title |
 | Response headers | `Strict-Transport-Security`, `Content-Security-Policy: frame-ancestors 'self'`, `Content-Security-Policy-Report-Only`, `Referrer-Policy`, `Permissions-Policy` |
 | `/favicon.ico`, `/site.webmanifest`, `/sitemap.xml` | 200 |
-| Consent | No request to Google before "Accept"; after it, only `G-610C87RGLH` |
+| Consent | No request to Google before "Accept"; after it, only `G-610C87RGLH`, and `gtag.js` starts after the `load` event |
+| Compression | `/assets/index-*.css` and `.js` answer with `Content-Encoding: br` (or `gzip`) and `Cache-Control: public, max-age=31536000, immutable`; `/` answers `no-cache` |
+| PageSpeed (mobile) | Home and `/work` stay near the baseline in section 9. A drop in FCP usually means compression or caching was lost |
 | `GET /api/inquiries/status` | `automatedDeliveryConfigured: true` |
 | Search Console | Resubmit the sitemap when URLs change |
 
@@ -102,6 +106,8 @@ Notification channels: email `Rainbyte studio email` and the Google Cloud mobile
 
 Also keep Cloud Scheduler's own failure notifications enabled for the drain job.
 
+**Website rainbyte.studio is down** (created 2026-12-05): alert on the uptime check `rainbyte.studio home` when it fails for 5 minutes. It uses the same two channels.
+
 ## 6. Incident playbook
 
 **An inquiry failed or the backlog is stale**
@@ -124,5 +130,26 @@ Visitors are not lost while this happens: queued inquiries stay in the outbox, a
 
 ## 8. Planned follow-ups
 
+- Re-check Greek page indexing in Search Console (indexing for `/el` and `/el/work` requested 2026-12-05).
 - Enforce the Content Security Policy (move it from report-only) after a few weeks without `csp_violation` logs.
 - Enable the Firestore TTL policy on `inquiry_outbox.expiresAt` once the 30-day retention is confirmed.
+
+## 9. Performance baseline
+
+PageSpeed Insights, mobile (emulated Moto G Power, slow 4G). Scores are Performance / Accessibility / Best Practices / SEO. Single runs vary by a few points.
+
+| Date | Page | Scores | FCP | LCP | CLS |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-05, before PR #25 | `/` | 70 / 96 / 100 / 100 | 4.1 s | 5.1 s | 0 |
+| 2026-12-05, after PR #25 | `/` | 93 / 100 / 100 / 100 | 1.8 s | 2.8 s | 0 |
+| 2026-12-05, after PR #27 | `/` | 96 / 100 / 100 / 100 | 1.8 s | 1.8 s | 0 |
+| 2026-12-05, after PR #25 | `/work` | 92 / 100 / 100 / 100 | 1.8 s | 2.9 s | 0 |
+
+What keeps it there:
+
+- Response compression and long caching of `/assets` (PR #25). Without them the CSS (96 KB) and JS (298 KB) went out uncompressed.
+- Font subsets with per-language preloads and metric-matched fallback faces (PRs #21, #22), which keep the font swap from shifting the layout.
+- A full-height route fallback while lazy views load (PR #23), so the footer CTA does not flash into view.
+- Third-party code waits: `gtag.js` loads only with consent and after the page is idle (PR #27). PageSpeed never consents, so it never measures GA.
+
+Field data: Core Web Vitals from consenting visitors arrive in GA4 as events (PR #26). They are visible in Reports > Engagement > Events. Register `metric_value` and `metric_rating` as custom definitions to see averages.
