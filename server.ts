@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import compression from 'compression';
 import crypto from 'node:crypto';
 import express, {
   type NextFunction,
@@ -30,6 +31,9 @@ export async function createAppServer(options?: {
   const delivery = options?.inquiryDelivery ?? loadInquiryDelivery(isProduction);
   const app = express();
   app.disable('x-powered-by');
+  // Cloud Run does not compress responses itself: without this the CSS and
+  // JS bundles go out at full size and delay first paint on mobile.
+  app.use(compression());
   const proxyHops = Number(process.env.INQUIRY_TRUST_PROXY_HOPS || 0);
   if (!Number.isSafeInteger(proxyHops) || proxyHops < 0) throw new Error('Invalid inquiry proxy hop count.');
   app.set('trust proxy', proxyHops);
@@ -211,7 +215,18 @@ export async function createAppServer(options?: {
   } else {
     const distPath = options?.distPath ?? path.join(__dirname, 'dist');
     // `index: false` so "/" also goes through the route-aware HTML below.
-    app.use(express.static(distPath, { index: false }));
+    app.use(
+      express.static(distPath, {
+        index: false,
+        setHeaders(res, filePath) {
+          // Vite puts content-hashed files in /assets, so a changed file always
+          // gets a new URL and browsers can keep the old one for a year.
+          if (path.relative(distPath, filePath).split(path.sep)[0] === 'assets') {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          }
+        },
+      }),
+    );
     let indexTemplate: string | null = null;
     app.get('*', (req: Request, res: Response) => {
       try {

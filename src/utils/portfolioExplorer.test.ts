@@ -1405,6 +1405,9 @@ async function runSeoAndProductFeatureTests() {
 
   const fixtureDist = fs.mkdtempSync(path.join(os.tmpdir(), 'rainbyte-dist-'));
   fs.writeFileSync(path.join(fixtureDist, 'index.html'), template);
+  fs.mkdirSync(path.join(fixtureDist, 'assets'));
+  fs.writeFileSync(path.join(fixtureDist, 'assets', 'index-abc123.css'), 'body{color:#17181b}'.repeat(200));
+  fs.writeFileSync(path.join(fixtureDist, 'robots.txt'), 'User-agent: *\n');
   const prodApp = await createAppServer({ isProduction: true, mountViteInDev: false, distPath: fixtureDist });
   const prodServer = prodApp.listen(0);
   try {
@@ -1419,6 +1422,14 @@ async function runSeoAndProductFeatureTests() {
     assert.ok(home.headers.get('content-security-policy')?.startsWith("frame-ancestors 'self'"));
     const ro = home.headers.get('content-security-policy-report-only') || '';
     assert.ok(ro.includes("default-src 'self'") && ro.includes('https://www.googletagmanager.com') && ro.includes('report-uri /api/csp-report'));
+    // Bundles are compressed and hashed assets are cached long-term; HTML is not.
+    const zipped = await fetch(`http://127.0.0.1:${port}/assets/index-abc123.css`, { headers: { 'Accept-Encoding': 'br, gzip' } });
+    assert.equal(zipped.status, 200);
+    assert.ok(['br', 'gzip'].includes(zipped.headers.get('content-encoding') || ''), 'CSS must be compressed');
+    assert.equal(zipped.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+    assert.equal((await zipped.text()).length, 'body{color:#17181b}'.length * 200);
+    assert.equal(home.headers.get('cache-control'), 'no-cache', 'HTML must revalidate');
+    assert.ok(!(await get('/robots.txt')).headers.get('cache-control')?.includes('immutable'), 'Only /assets is immutable');
     const missing = await get('/asdf');
     assert.equal(missing.status, 404);
     assert.ok((await missing.text()).includes('noindex'));
