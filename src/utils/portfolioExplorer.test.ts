@@ -62,7 +62,7 @@ import {
 import { PRODUCT_COPY } from '../data/productCopy.ts';
 import { CONSENT_COPY } from '../data/consentCopy.ts';
 import { PRIVACY_COPY } from '../data/privacyCopy.ts';
-import { GA_MEASUREMENT_ID, isAnalyticsHost, loadAnalytics, readConsent } from '../analytics/analytics.ts';
+import { CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID, isAnalyticsHost, loadAnalytics, readConsent, sendWebVital } from '../analytics/analytics.ts';
 import { formatAthensTime, formatAthensTimeManually, getAthensUtcOffsetHours } from './athensTime.ts';
 import { localizePath, splitLocalePath } from '../seo/locale.ts';
 
@@ -1276,6 +1276,16 @@ async function runSeoAndProductFeatureTests() {
   assert.equal(consentDefault.ad_personalization, 'denied');
   const config = layer.find((a) => a[0] === 'config')?.[2] as Record<string, unknown>;
   assert.equal(config.send_page_view, false, 'Page views are sent manually after metadata');
+  // Core Web Vitals go to GA4 only while consent is stored as granted.
+  const lcp = { name: 'LCP', value: 2400.4, delta: 2400.4, id: 'v5-1', rating: 'good' };
+  assert.equal(sendWebVital(lcp), false, 'No web vitals without stored consent');
+  storage.set(CONSENT_STORAGE_KEY, 'granted');
+  assert.equal(sendWebVital(lcp), true);
+  assert.equal(sendWebVital({ name: 'CLS', value: 0.0123, delta: 0.0123, id: 'v5-2', rating: 'good' }), true);
+  const vitals = ((g.window as { dataLayer: IArguments[] }).dataLayer).map((a) => Array.from(a)).filter((a) => a[0] === 'event');
+  assert.deepEqual(vitals.map((a) => [a[1], (a[2] as Record<string, unknown>).value, (a[2] as Record<string, unknown>).metric_rating]), [['LCP', 2400, 'good'], ['CLS', 12, 'good']]);
+  storage.set(CONSENT_STORAGE_KEY, 'denied');
+  assert.equal(sendWebVital(lcp), false, 'Nothing is sent after consent is withdrawn');
   delete g.window;
   delete g.document;
 

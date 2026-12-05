@@ -5,6 +5,9 @@
  * consent banner. Advertising signals stay denied. Page views are sent
  * manually after route metadata is applied, so titles and language match
  * the page. Analytics only runs on the production hostname.
+ *
+ * With the same consent, Core Web Vitals (LCP, INP, CLS, FCP, TTFB) from real
+ * visits are sent as GA4 events, so field performance can be read in GA4.
  */
 
 /**
@@ -65,7 +68,43 @@ export function loadAnalytics(): boolean {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
   document.head.appendChild(script);
   loaded = true;
+  void startWebVitals();
   return true;
+}
+
+let vitalsStarted = false;
+
+const consentActive = () => loaded && readConsent() === 'granted';
+
+/**
+ * Reports Core Web Vitals as GA4 events (event name = metric name), following
+ * Google's web-vitals recipe. web-vitals reads buffered performance entries,
+ * so LCP and FCP are still reported when consent comes after the page loaded.
+ * Each report checks consent again, so nothing is sent after a withdrawal.
+ */
+export function sendWebVital(metric: { name: string; value: number; delta: number; id: string; rating: string }): boolean {
+  if (!consentActive()) return false;
+  const w = window as unknown as AnalyticsWindow;
+  w.gtag?.('event', metric.name, {
+    value: Math.round(metric.name === 'CLS' ? metric.delta * 1000 : metric.delta),
+    metric_id: metric.id,
+    metric_value: metric.value,
+    metric_delta: metric.delta,
+    metric_rating: metric.rating,
+    non_interaction: true,
+  });
+  return true;
+}
+
+async function startWebVitals(): Promise<void> {
+  if (vitalsStarted) return;
+  vitalsStarted = true;
+  try {
+    const { onCLS, onFCP, onINP, onLCP, onTTFB } = await import('web-vitals');
+    for (const on of [onCLS, onFCP, onINP, onLCP, onTTFB]) on(sendWebVital);
+  } catch {
+    // Measurement is optional: a failed chunk load must not affect the page.
+  }
 }
 
 export function trackPageView(language: string): void {
