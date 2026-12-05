@@ -41,6 +41,20 @@ export function readConsent(): ConsentChoice | null {
 
 let loaded = false;
 
+type IdleWindow = Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+
+/**
+ * Runs `task` after the window load event, when the browser is idle (at most
+ * 2 s later), so third-party scripts never compete with first paint or LCP.
+ */
+export function whenPageIdle(task: () => void): void {
+  const w = window as IdleWindow;
+  const idle = () =>
+    typeof w.requestIdleCallback === 'function' ? w.requestIdleCallback(task, { timeout: 2000 }) : setTimeout(task, 200);
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+}
+
 export function loadAnalytics(): boolean {
   if (typeof window === 'undefined' || !isAnalyticsHost(window.location.hostname)) return false;
   const w = window as unknown as AnalyticsWindow;
@@ -63,10 +77,14 @@ export function loadAnalytics(): boolean {
   });
   w.gtag('js', new Date());
   w.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  // Commands above queue in dataLayer; gtag.js (about 150 KB compressed)
+  // replays them when it arrives, so it can wait until the page is idle.
+  whenPageIdle(() => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    document.head.appendChild(script);
+  });
   loaded = true;
   void startWebVitals();
   return true;

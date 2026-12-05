@@ -1262,12 +1262,23 @@ async function runSeoAndProductFeatureTests() {
     location: { hostname: 'localhost', href: 'http://localhost/', pathname: '/', search: '' },
     localStorage: { getItem: (k: string) => storage.get(k) ?? null, setItem: (k: string, v: string) => storage.set(k, v) },
   };
-  g.document = { head: { appendChild: (el: { src: string }) => gaScripts.push(el.src) }, createElement: () => ({}), cookie: '', title: 't' };
+  g.document = { head: { appendChild: (el: { src: string }) => gaScripts.push(el.src) }, createElement: () => ({}), cookie: '', title: 't', readyState: 'loading' };
+  const loadListeners: Array<() => void> = [];
+  const idleTasks: Array<() => void> = [];
+  Object.assign(g.window as object, {
+    addEventListener: (type: string, cb: () => void) => { if (type === 'load') loadListeners.push(cb); },
+    requestIdleCallback: (cb: () => void) => idleTasks.push(cb),
+  });
   assert.equal(readConsent(), null, 'No stored choice means no consent');
   assert.equal(loadAnalytics(), false, 'Analytics must not load on non-production hosts');
   assert.equal(gaScripts.length, 0);
   (g.window as { location: { hostname: string } }).location.hostname = 'rainbyte.studio';
   assert.equal(loadAnalytics(), true);
+  // gtag.js waits for window load and then an idle moment; commands queue meanwhile.
+  assert.equal(gaScripts.length, 0, 'gtag.js must not load before the page has loaded');
+  loadListeners.forEach((cb) => cb());
+  assert.equal(gaScripts.length, 0, 'gtag.js waits for an idle moment after load');
+  idleTasks.splice(0).forEach((cb) => cb());
   assert.deepEqual(gaScripts, [`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`]);
   const layer = ((g.window as { dataLayer: IArguments[] }).dataLayer).map((a) => Array.from(a));
   const consentDefault = layer.find((a) => a[0] === 'consent' && a[1] === 'default')?.[2] as Record<string, string>;
