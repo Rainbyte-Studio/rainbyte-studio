@@ -39,7 +39,7 @@ const prefetchRouteViews = () => {
 };
 
 const RouteFallback: React.FC = () => (
-  <div className="min-h-[70vh]" aria-busy="true" />
+  <div className="min-h-[100svh]" aria-busy="true" />
 );
 import { ProjectCategory } from './types/portfolio';
 import { InquiryLaunchContext } from './types/inquiry';
