@@ -6,6 +6,11 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      // Keep fonts as separate cacheable files: inlining them as base64 made
+      // the render-blocking stylesheet much larger. Other small assets inline as usual.
+      assetsInlineLimit: (file: string) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

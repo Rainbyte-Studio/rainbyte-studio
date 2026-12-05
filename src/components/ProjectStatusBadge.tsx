@@ -5,7 +5,7 @@ import { PRODUCT_COPY } from '../data/productCopy';
 
 const TONE: Record<string, string> = {
   live: 'bg-[#0D8A52]/10 text-[#0D8A52] dark:bg-[#34D399]/15 dark:text-[#34D399]',
-  beta: 'bg-[#B45309]/10 text-[#B45309] dark:bg-[#FBBF24]/15 dark:text-[#FBBF24]',
+  beta: 'bg-[#B45309]/10 text-[#92400E] dark:bg-[#FBBF24]/15 dark:text-[#FBBF24]',
   'in-development': 'bg-black/[0.06] text-[#5A5D65] dark:bg-white/[0.08] dark:text-[#A1A4AE]',
 };
 

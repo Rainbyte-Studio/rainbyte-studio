@@ -9,7 +9,7 @@
   --pd-line-strong: rgba(23, 24, 27, 0.16);
   --pd-text: #17181b;
   --pd-muted: #5a5d65;
-  --pd-caption: #767a84;
+  --pd-caption: #6b6f79;
   --pd-success: #0d8a52;
 
   --pd-yillee: #0066dd;
@@ -124,7 +124,7 @@
   border-color: rgba(245, 245, 247, 0.10);
 }
 
-.pd-pill-warning { background: rgba(180, 83, 9, 0.10); color: #b45309; }
+.pd-pill-warning { background: rgba(180, 83, 9, 0.10); color: #92400e; }
 .pd-pill-success { background: rgba(13, 138, 82, 0.10); color: #0d8a52; }
 .pd-pill-info { background: rgba(0, 102, 221, 0.10); color: #0066dd; }
 .pd-pill-neutral { background: rgba(23, 24, 27, 0.06); color: #5a5d65; }

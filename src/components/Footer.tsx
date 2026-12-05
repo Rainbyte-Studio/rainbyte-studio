@@ -48,6 +48,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <img
                   src={logoSrc}
                   alt="Rainbyte Studio"
+                  width={362}
+                  height={409}
                   onError={() => setLogoError(true)}
                   className="h-8 md:h-9 w-auto object-contain"
                 />
@@ -112,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                         {product.title}
                         <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                       </span>
-                      <span className="font-mono text-xs text-[#767A84] dark:text-[#7D818C]">
+                      <span className="font-mono text-xs text-[#6B6F79] dark:text-[#7D818C]">
                         {new URL(product.projectUrl!).hostname}
                       </span>
                       <span className="sr-only"> {productCopy.opensProductSite}</span>

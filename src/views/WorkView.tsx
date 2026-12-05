@@ -288,6 +288,7 @@ export const WorkView: React.FC<WorkViewProps> = ({
         role="tabpanel"
         aria-labelledby={`portfolio-tab-${activeCategory}`}
       >
+        <h2 className="sr-only">{language === 'el' ? 'Έργα' : 'Projects'}</h2>
         {filteredProjects.length > 0 ? (
           <motion.div
             layout={!shouldReduceMotion}

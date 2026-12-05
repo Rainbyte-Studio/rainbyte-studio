@@ -1327,7 +1327,9 @@ async function runSeoAndProductFeatureTests() {
   }
   assert.ok(read('src/components/Footer.tsx').includes('BUSINESS_REGISTRY.gemiNumber'), 'Footer shows the GEMI number');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(read('index.html')), 'Fonts must be self-hosted');
-  assert.ok(read('src/main.tsx').includes("@fontsource/manrope/400.css"));
+  for (const subset of ['@fontsource/manrope/latin-400.css', '@fontsource/manrope/greek-400.css', '@fontsource/space-grotesk/latin-700.css', '@fontsource/jetbrains-mono/greek-400.css']) {
+    assert.ok(read('src/main.tsx').includes(subset), `self-hosted font subset ${subset}`);
+  }
   assert.ok(read('src/components/Footer.tsx').includes("onNavigate('privacy')"));
   assert.ok(read('src/components/ConsentBanner.tsx').includes("onNavigate('privacy')"));
   assert.ok(read('src/components/ProjectInquiryWizard.tsx').includes("localizePath('/privacy', language)"));
