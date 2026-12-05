@@ -9,14 +9,13 @@ Status words: **verified** means observed on the live site, **reported** means s
 | Part | Detail | Status |
 | --- | --- | --- |
 | Application | Express server (`server.ts`) serving the built Vite client from `dist/` and the `/api` routes | verified |
-| Hosting | Google Cloud (`server: Google Frontend` response header). The exact Cloud Run service and project are not yet recorded here | verified / service unknown |
+| Hosting | Cloud Run service `rainbyte-studio`, project `rainbyte`, region `us-west1`, deployed from source, public ingress | verified 2026-12-05 |
 | DNS | Cloudflare | reported |
 | Inquiry outbox | Website-owned Cloud Firestore database (`inquiry_outbox` collection) | configured, delivery unverified |
+| Retry job | Cloud Scheduler calls `POST /api/internal/inquiries/drain` about every minute; responses were 204 for the 7 days before 2026-12-05 | verified 2026-12-05 |
 | CRM | Yillee, a separate application and repository. The website never stores leads beyond the outbox | verified |
 | Analytics | GA4 stream `G-610C87RGLH`, loaded only after visitor consent, page views only | verified |
 | Search | Google Search Console Domain property, sitemap `/sitemap.xml` | verified |
-
-Record the Cloud Run service name, region and project ID in this table once confirmed.
 
 ## 2. Release
 
@@ -68,11 +67,11 @@ The server writes one-line JSON logs with a `severity` field, which Cloud Loggin
 | `inquiry_drain_interrupted` | ERROR | The drain worker failed (often Firestore access) |
 | `csp_violation` | WARNING | Report-only CSP would have blocked something (directive and origin only) |
 
-### Alert policies to create (Cloud Monitoring, owner action)
+### Alert policies (Cloud Monitoring, project `rainbyte`)
 
-Create an email notification channel for the studio first, then these log-based alert policies in the website's Google Cloud project. Replace `SERVICE` with the Cloud Run service name.
+Notification channels: email `Rainbyte studio email` and the Google Cloud mobile app. Policies 1 and the drain-error policy below were created on 2026-12-05 (one notification per hour at most, auto-close after 7 days). Policies 2 and 3 are optional and not created yet. `SERVICE` is `rainbyte-studio`.
 
-1. **Inquiry delivery needs attention**, notify on every match, auto-close after 1 day:
+1. **Website inquiry delivery needs attention** (created; also matches `inquiry_attempt_interrupted`):
 
    ```
    resource.type="cloud_run_revision"
@@ -88,7 +87,9 @@ Create an email notification channel for the studio first, then these log-based 
    jsonPayload.event="inquiry_delivery_delayed"
    ```
 
-3. **Drain scheduler stopped**: create a log-based counter metric on the request log and alert when it is absent for 10 minutes:
+**Website inquiry retry worker is failing** (created): any drain response other than 204, with the filter `httpRequest.requestUrl:"/api/internal/inquiries/drain" httpRequest.status!=204` on the same resource.
+
+3. **Drain scheduler stopped** (optional): create a log-based counter metric on the request log and alert when it is absent for 10 minutes:
 
    ```
    resource.type="cloud_run_revision"
@@ -125,4 +126,3 @@ Visitors are not lost while this happens: queued inquiries stay in the outbox, a
 
 - Enforce the Content Security Policy (move it from report-only) after a few weeks without `csp_violation` logs.
 - Enable the Firestore TTL policy on `inquiry_outbox.expiresAt` once the 30-day retention is confirmed.
-- Record the Cloud Run service, region and project in section 1.
