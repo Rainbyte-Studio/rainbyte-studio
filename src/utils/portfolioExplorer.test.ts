@@ -1327,6 +1327,16 @@ async function runSeoAndProductFeatureTests() {
   }
   assert.ok(read('src/components/Footer.tsx').includes('BUSINESS_REGISTRY.gemiNumber'), 'Footer shows the GEMI number');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(read('index.html')), 'Fonts must be self-hosted');
+  {
+    const fontTemplate = '<html lang="en"><head><title>x</title>' +
+      '<link rel="preload" as="font" href="/assets/manrope-latin-400.woff2" crossorigin data-font-lang="en">' +
+      '<link rel="preload" as="font" href="/assets/manrope-greek-400.woff2" crossorigin data-font-lang="el"></head></html>';
+    const enFonts = renderHeadForRoute(fontTemplate, getRouteMeta('/work'));
+    const elFonts = renderHeadForRoute(fontTemplate, getRouteMeta('/el/work'));
+    assert.ok(enFonts.includes('manrope-latin-400') && !enFonts.includes('manrope-greek-400'), 'English pages preload Latin fonts only');
+    assert.ok(elFonts.includes('manrope-greek-400') && !elFonts.includes('manrope-latin-400'), 'Greek pages preload Greek fonts only');
+    assert.ok(read('src/index.css').includes("'Manrope Fallback'"), 'metric-matched fallback for Manrope');
+  }
   for (const subset of ['@fontsource/manrope/latin-400.css', '@fontsource/manrope/greek-400.css', '@fontsource/space-grotesk/latin-700.css', '@fontsource/jetbrains-mono/greek-400.css']) {
     assert.ok(read('src/main.tsx').includes(subset), `self-hosted font subset ${subset}`);
   }

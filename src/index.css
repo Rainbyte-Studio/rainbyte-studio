@@ -1,13 +1,39 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
+/*
+ * Metric-matched local fallbacks (Arial / Liberation Sans) shown until the
+ * self-hosted fonts load, so text does not reflow when they swap in.
+ * Values from @capsizecss/metrics (average width and vertical metrics).
+ * Both cover Latin only: Greek keeps its previous fallbacks (Manrope, then system-ui).
+ * The critical weights are also preloaded per language (vite.config.ts, renderHeadForRoute).
+ */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 103.19%;
+  ascent-override: 103.31%;
+  descent-override: 29.07%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 109.69%;
+  ascent-override: 89.71%;
+  descent-override: 26.62%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122;
+}
+
 @layer base {
   :root {
     color-scheme: light;
 
     /* Typography System Tokens */
-    --font-display: 'Space Grotesk', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Space Grotesk Fallback', 'Manrope', 'Manrope Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     /* Official Yillee-Inspired Light Mode Palette */
@@ -84,7 +110,7 @@
 
   /* Greek (:lang(el)) Font Metric Normalization */
   :root:lang(el) {
-    --font-display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   .dark,
