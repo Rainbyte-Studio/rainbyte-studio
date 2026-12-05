@@ -334,6 +334,10 @@ export const renderHeadForRoute = (template: string, meta: RouteMeta): string =>
     .replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>/g, '')
     .replace(/\s*<meta\s+property="og:locale(?::alternate)?"[^>]*>/g, '');
 
+  // Keep only the font preloads for this page's language.
+  const otherFontLang: Language = meta.language === 'el' ? 'en' : 'el';
+  html = html.replace(new RegExp(`\\s*<link[^>]*data-font-lang="${otherFontLang}"[^>]*>`, 'g'), '');
+
   const otherLanguage: Language = meta.language === 'el' ? 'en' : 'el';
   html = html.replace(/\s*<meta\s+name="robots"[^>]*>/g, '');
   const extra = [
