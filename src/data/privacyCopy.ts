@@ -47,7 +47,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
     intro:
       'This page explains what personal data rainbyte.studio collects, why, where it goes and what choices you have. We keep it short and only describe what the website actually does.',
     lastUpdatedLabel: 'Last updated',
-    lastUpdated: '4 December 2026',
+    lastUpdated: '5 December 2026',
     sections: [
       {
         id: 'who-we-are',
@@ -95,7 +95,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
         id: 'analytics',
         heading: 'Analytics (Google Analytics)',
         paragraphs: [
-          'Only if you accept analytics cookies, we use Google Analytics 4, provided by Google Ireland Limited, to understand how the site is used: which pages are visited, the page title and language, the referring site, device and browser type, and approximate location (country or city, derived from your IP address, which Google Analytics does not store). Nothing is loaded and no analytics cookie is set before you accept.',
+          'Only if you accept analytics cookies, we use Google Analytics 4, provided by Google Ireland Limited, to understand how the site is used: which pages are visited, the page title and language, the referring site, device and browser type, how quickly the page loads and responds (Core Web Vitals), and approximate location (country or city, derived from your IP address, which Google Analytics does not store). Nothing is loaded and no analytics cookie is set before you accept.',
           'Advertising features are switched off on our side: the signals for ad storage, ad user data and ad personalization are always sent as denied, so this data is not used for advertising. Analytics data is kept for 14 months. Google may process data outside the EU, including in the United States, under the EU–US Data Privacy Framework and the European Commission’s standard contractual clauses.',
           'You can change your choice at any time with the “Cookie settings” button below or in the footer. If you withdraw consent, measurement stops and the analytics cookies are removed from your browser.',
         ],
@@ -150,7 +150,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
     intro:
       'Σε αυτή τη σελίδα εξηγούμε ποια προσωπικά δεδομένα συλλέγει το rainbyte.studio, γιατί, πού καταλήγουν και ποιες επιλογές έχετε. Την κρατάμε σύντομη και περιγράφουμε μόνο ό,τι κάνει πραγματικά η ιστοσελίδα.',
     lastUpdatedLabel: 'Τελευταία ενημέρωση',
-    lastUpdated: '4 Δεκεμβρίου 2026',
+    lastUpdated: '5 Δεκεμβρίου 2026',
     sections: [
       {
         id: 'who-we-are',
@@ -198,7 +198,7 @@ export const PRIVACY_COPY: Record<Language, PrivacyCopy> = {
         id: 'analytics',
         heading: 'Στατιστικά (Google Analytics)',
         paragraphs: [
-          'Μόνο αν αποδεχτείτε τα cookies ανάλυσης, χρησιμοποιούμε το Google Analytics 4 της Google Ireland Limited για να καταλαβαίνουμε πώς χρησιμοποιείται το site: ποιες σελίδες επισκέπτονται, τον τίτλο και τη γλώσσα της σελίδας, τον ιστότοπο προέλευσης, τον τύπο συσκευής και browser και την κατά προσέγγιση τοποθεσία (χώρα ή πόλη, από τη διεύθυνση IP, την οποία το Google Analytics δεν αποθηκεύει). Πριν από την αποδοχή δεν φορτώνεται τίποτα και δεν μπαίνει κανένα cookie ανάλυσης.',
+          'Μόνο αν αποδεχτείτε τα cookies ανάλυσης, χρησιμοποιούμε το Google Analytics 4 της Google Ireland Limited για να καταλαβαίνουμε πώς χρησιμοποιείται το site: ποιες σελίδες επισκέπτονται, τον τίτλο και τη γλώσσα της σελίδας, τον ιστότοπο προέλευσης, τον τύπο συσκευής και browser, πόσο γρήγορα φορτώνει και ανταποκρίνεται η σελίδα (Core Web Vitals) και την κατά προσέγγιση τοποθεσία (χώρα ή πόλη, από τη διεύθυνση IP, την οποία το Google Analytics δεν αποθηκεύει). Πριν από την αποδοχή δεν φορτώνεται τίποτα και δεν μπαίνει κανένα cookie ανάλυσης.',
           'Οι διαφημιστικές λειτουργίες είναι απενεργοποιημένες από την πλευρά μας: τα σήματα για αποθήκευση διαφημίσεων, δεδομένα χρήστη για διαφημίσεις και εξατομίκευση διαφημίσεων στέλνονται πάντα ως «άρνηση», οπότε τα δεδομένα αυτά δεν χρησιμοποιούνται για διαφήμιση. Τα δεδομένα στατιστικών διατηρούνται για 14 μήνες. Η Google μπορεί να επεξεργάζεται δεδομένα εκτός ΕΕ, μεταξύ άλλων στις ΗΠΑ, βάσει του Πλαισίου Προστασίας Δεδομένων ΕΕ–ΗΠΑ και των τυποποιημένων συμβατικών ρητρών της Ευρωπαϊκής Επιτροπής.',
           'Μπορείτε να αλλάξετε την επιλογή σας οποτεδήποτε με το κουμπί «Ρυθμίσεις cookies» παρακάτω ή στο footer. Αν ανακαλέσετε τη συγκατάθεση, η μέτρηση σταματά και τα cookies ανάλυσης αφαιρούνται από τον browser σας.',
         ],
