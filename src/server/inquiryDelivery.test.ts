@@ -82,6 +82,8 @@ test('HTTP inquiry delivery persists retries and validates CRM acknowledgements'
     assert.equal(sent.contactName, 'Test Visitor');
     assert.equal(sent.contactEmail, 'visitor@example.test');
     assert.equal(sent.privacyConsentAccepted, undefined);
+    assert.equal(sent.marketingConsentAccepted, false);
+    assert.equal(sent.consentVersion, '2026-11-v1');
     assert.equal((await submit({ ...payload, projectDescription: payload.projectDescription + ' Changed.' })).status, 409);
     assert.equal((await drain()).status, 204);
     assert.equal(requests.length, 1);
