@@ -568,7 +568,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       },
       founder: {
         roleLabel: 'Creative Direction & Development',
-        name: 'Nikos Kalogerogiannis',
+        name: 'Nikolaos Kalogerogiannis',
         location: 'Athens, Greece',
         bio: 'Designer and creative developer leading Rainbyte Studio’s work across brand identity, web design and development, digital products, and games & interactive experiences.',
       },
@@ -644,7 +644,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       resetFiltersLabel: 'Show All Projects',
       attributionTitle: 'Verified Portfolio & Case Studies',
       attributionBody:
-        'All projects represent real creative and technical work by Rainbyte Studio and Nikos Kalogerogiannis.',
+        'All projects represent real creative and technical work by Rainbyte Studio and Nikolaos Kalogerogiannis.',
     },
     projectDetail: {
       backToWork: 'Back to Work',
@@ -1037,7 +1037,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       },
       founder: {
         roleLabel: 'Δημιουργική Κατεύθυνση & Ανάπτυξη',
-        name: 'Νίκος Καλογερογιάννης',
+        name: 'Νικόλαος Καλογερόγιαννης',
         location: 'Αθήνα, Ελλάδα',
         bio: 'Designer και creative developer, υπεύθυνος για τον σχεδιασμό οπτικής ταυτότητας, την αρχιτεκτονική UX/UI, την ανάπτυξη ιστοσελίδων και τις διαδραστικές εμπειρίες & παιχνίδια του Rainbyte Studio.',
       },
@@ -1113,7 +1113,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       resetFiltersLabel: 'Όλα τα έργα',
       attributionTitle: 'Επιβεβαιωμένο Αρχείο Έργων',
       attributionBody:
-        'Όλα τα έργα αποτελούν πραγματικές υλοποιήσεις και δημοσιευμένες μελέτες του Rainbyte Studio και του Νίκου Καλογερογιάννη.',
+        'Όλα τα έργα αποτελούν πραγματικές υλοποιήσεις και δημοσιευμένες μελέτες του Rainbyte Studio και του Νικολάου Καλογερόγιαννη.',
     },
     projectDetail: {
       backToWork: 'Επιστροφή στα Έργα',

@@ -1475,6 +1475,12 @@ async function runSeoAndProductFeatureTests() {
   }
   assert.ok(read('src/App.tsx').includes("<NotFoundView onNavigate={handleNavigate} />"));
 
+  // Owner requests 2026-12-05: no email under the Contact CTA; founder name in full.
+  assert.ok(!read('src/components/ContactCTA.tsx').includes('mailto:'), 'The Contact CTA shows no email address');
+  assert.equal(SITE_CONTENT.en.studio.founder.name, 'Nikolaos Kalogerogiannis');
+  assert.equal(SITE_CONTENT.el.studio.founder.name, 'Νικόλαος Καλογερόγιαννης');
+  assert.ok(read('index.html').includes('"name": "Nikolaos Kalogerogiannis"'), 'JSON-LD founder name matches the Studio page');
+
   console.log('All SEO, redirect, pause-control, product feature and regression tests passed (15 suites).');
 }
 
